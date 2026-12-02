@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --holz-ink: #09090b;
+    --holz-charcoal: #141413;
+    --holz-stone: #faf9f6;
+    --holz-sand: #f2efe9;
+    --holz-bronze: #b58e63;
+    --holz-bronze-dark: #8c6740;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: hidden;
+    overflow-x: clip;
+    background-color: var(--holz-stone);
+    color: var(--holz-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Continuous Review River marquee */
+@keyframes river-continuous {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-river-continuous {
+  display: flex;
+  width: max-content;
+  animation: river-continuous 46s linear infinite;
+  will-change: transform;
+}
+
+.animate-river-continuous:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle scroll cue animation */
+@keyframes scroll-line-drop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scroll-line-drop 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Editorial reveal utility */
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-river-continuous {
+    animation: none;
+  }
+  .animate-scroll-line {
+    animation: none;
+  }
+  .reveal-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
