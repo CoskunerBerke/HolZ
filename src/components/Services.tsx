@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, X } from 'lucide-react'
+import { ArrowUpRight, Box, Check, Image as ImageIcon, X } from 'lucide-react'
 import { COLLECTIONS, type CollectionItem } from '../data/siteData'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import { ProductStudio3D } from '../three/ProductStudio3D'
 
 interface ServicesProps {
   onSelectCollectionForInquiry?: (collectionTitle: string) => void
@@ -10,11 +11,15 @@ interface ServicesProps {
 export function Services({ onSelectCollectionForInquiry }: ServicesProps) {
   const { ref, visible } = useScrollReveal<HTMLElement>()
   const [selected, setSelected] = useState<CollectionItem | null>(null)
+  const [viewTab, setViewTab] = useState<'3d' | 'photos'>('3d')
   const [activePhotoIndex, setActivePhotoIndex] = useState(0)
+  const [selectedColor, setSelectedColor] = useState<string | undefined>(undefined)
 
   const openModal = (item: CollectionItem) => {
     setSelected(item)
+    setViewTab('3d')
     setActivePhotoIndex(0)
+    setSelectedColor(item.swatches[0]?.hex)
   }
 
   const handleInquiryClick = (title: string) => {
@@ -45,15 +50,15 @@ export function Services({ onSelectCollectionForInquiry }: ServicesProps) {
         >
           <div className="max-w-2xl">
             <p className="font-display text-xs font-semibold tracking-[0.24em] uppercase text-[#8C6740]">
-              Ürünler &amp; Koleksiyonlar
+              Ürünler &amp; 3D Koleksiyonlar
             </p>
             <h2 className="mt-3.5 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
               Mekana özel ölçülendirilen zamansız mobilya koleksiyonları.
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-zinc-600">
-            Tüm ürünlerimiz Ankara Siteler’deki showroom’umuzda gerçek malzeme örnekleriyle
-            incelenebilir; ölçü, ahşap cila tonu ve kumaş tercihinize göre özel üretilebilir.
+            Her koleksiyonun üzerine tıklayarak 360° 3D modelini döndürebilir, canlı kumaş ve ahşap
+            renklerini deneyebilir ve gerçek showroom fotoğraflarını inceleyebilirsiniz.
           </p>
         </div>
 
@@ -75,6 +80,10 @@ export function Services({ onSelectCollectionForInquiry }: ServicesProps) {
                 />
                 <div className="absolute left-0 top-0 bg-zinc-950/85 px-3 py-1.5 font-display text-xs font-semibold tracking-[0.2em] text-[#C5A072]">
                   {item.number}
+                </div>
+                <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-zinc-950/80 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-white backdrop-blur-sm">
+                  <Box className="h-3 w-3 text-[#C5A072]" />
+                  <span>3D İncele</span>
                 </div>
               </div>
 
@@ -99,7 +108,7 @@ export function Services({ onSelectCollectionForInquiry }: ServicesProps) {
                 <div className="mt-5 flex items-center justify-between gap-2 border-t border-stone-200 pt-4 text-xs text-zinc-500">
                   <span className="truncate">{item.materialLine}</span>
                   <span className="shrink-0 font-medium text-zinc-900 underline-offset-4 group-hover:underline">
-                    {item.angles.length} Açı İncele
+                    3D &amp; Fotoğraflar
                   </span>
                 </div>
               </div>
@@ -108,7 +117,7 @@ export function Services({ onSelectCollectionForInquiry }: ServicesProps) {
         </div>
       </div>
 
-      {/* Architectural Collection Detail Modal (Smart Portrait + Landscape Framing) */}
+      {/* Architectural Collection Detail Modal with Interactive 3D Studio + Real Photos */}
       {selected && activeAngle && (
         <div
           role="dialog"
@@ -130,58 +139,126 @@ export function Services({ onSelectCollectionForInquiry }: ServicesProps) {
               <X className="h-4 w-4" />
             </button>
 
-            {/* Photo Switcher Column */}
+            {/* Left Column: Interactive 3D Model Studio OR Real Showroom Photos */}
             <div className="flex flex-col bg-zinc-950 lg:col-span-7">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
-                {activeAngle.portrait ? (
-                  <>
-                    <img
-                      src={activeAngle.image}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-xl"
-                    />
-                    <img
-                      src={activeAngle.image}
-                      alt={`${selected.title} — ${activeAngle.label}`}
-                      className="relative z-10 mx-auto h-full w-auto max-w-full object-contain"
-                    />
-                  </>
-                ) : (
-                  <img
-                    src={activeAngle.image}
-                    alt={`${selected.title} — ${activeAngle.label}`}
-                    className="h-full w-full object-cover object-center"
-                  />
-                )}
-                <div className="absolute bottom-3 left-3 z-20 bg-zinc-950/80 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-                  {activeAngle.label}
+              {/* View Switcher Bar */}
+              <div className="flex items-center justify-between border-b border-white/10 bg-zinc-950 px-4 py-2.5">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setViewTab('3d')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${
+                      viewTab === '3d'
+                        ? 'bg-white text-zinc-950'
+                        : 'text-white/70 hover:text-white'
+                    }`}
+                  >
+                    <Box className="h-3.5 w-3.5" />
+                    <span>3D Model (360°)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewTab('photos')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${
+                      viewTab === 'photos'
+                        ? 'bg-white text-zinc-950'
+                        : 'text-white/70 hover:text-white'
+                    }`}
+                  >
+                    <ImageIcon className="h-3.5 w-3.5" />
+                    <span>Gerçek Fotoğraflar ({selected.angles.length})</span>
+                  </button>
                 </div>
               </div>
 
-              <div className="flex gap-2 overflow-x-auto border-t border-stone-200 bg-white p-2.5">
-                {selected.angles.map((angle, idx) => (
-                  <button
-                    key={angle.image}
-                    type="button"
-                    onClick={() => setActivePhotoIndex(idx)}
-                    className={`relative h-16 w-24 shrink-0 overflow-hidden border transition-all cursor-pointer ${
-                      activePhotoIndex === idx
-                        ? 'border-zinc-950 opacity-100 ring-1 ring-zinc-950'
-                        : 'border-stone-200 opacity-60 hover:opacity-100'
-                    }`}
-                  >
+              {viewTab === '3d' ? (
+                <div className="aspect-[4/3] w-full bg-[#121211]">
+                  <ProductStudio3D
+                    modelKey={selected.modelKey}
+                    accentColor={selectedColor}
+                  />
+                </div>
+              ) : (
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
+                  {activeAngle.portrait ? (
+                    <>
+                      <img
+                        src={activeAngle.image}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-xl"
+                      />
+                      <img
+                        src={activeAngle.image}
+                        alt={`${selected.title} — ${activeAngle.label}`}
+                        className="relative z-10 mx-auto h-full w-auto max-w-full object-contain"
+                      />
+                    </>
+                  ) : (
                     <img
-                      src={angle.image}
-                      alt={angle.label}
-                      className="h-full w-full object-cover"
+                      src={activeAngle.image}
+                      alt={`${selected.title} — ${activeAngle.label}`}
+                      className="h-full w-full object-cover object-center"
                     />
-                  </button>
-                ))}
+                  )}
+                  <div className="absolute bottom-3 left-3 z-20 bg-zinc-950/80 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                    {activeAngle.label}
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Strip: Swatches in 3D Mode, Photo Thumbnails in Photos Mode */}
+              <div className="border-t border-stone-200 bg-white p-3">
+                {viewTab === '3d' ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="mr-1 text-[10.5px] font-semibold tracking-[0.14em] uppercase text-zinc-500">
+                      3D Doku:
+                    </span>
+                    {selected.swatches.map((swatch) => (
+                      <button
+                        key={swatch.name}
+                        type="button"
+                        onClick={() => setSelectedColor(swatch.hex)}
+                        className={`inline-flex items-center gap-2 border px-2.5 py-1.5 text-xs transition-colors cursor-pointer ${
+                          selectedColor === swatch.hex
+                            ? 'border-zinc-950 bg-stone-100 font-semibold text-zinc-950'
+                            : 'border-stone-200 text-zinc-600 hover:border-zinc-400'
+                        }`}
+                      >
+                        <span
+                          className="h-3.5 w-3.5 border border-black/15"
+                          style={{ backgroundColor: swatch.hex }}
+                        />
+                        <span>{swatch.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex gap-2 overflow-x-auto">
+                    {selected.angles.map((angle, idx) => (
+                      <button
+                        key={angle.image}
+                        type="button"
+                        onClick={() => setActivePhotoIndex(idx)}
+                        className={`relative h-14 w-20 shrink-0 overflow-hidden border transition-all cursor-pointer ${
+                          activePhotoIndex === idx
+                            ? 'border-zinc-950 opacity-100 ring-1 ring-zinc-950'
+                            : 'border-stone-200 opacity-60 hover:opacity-100'
+                        }`}
+                      >
+                        <img
+                          src={angle.image}
+                          alt={angle.label}
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Specification Column */}
+            {/* Right Specification Column */}
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
               <div>
                 <div className="font-display text-xs font-semibold tracking-[0.22em] text-[#8C6740]">

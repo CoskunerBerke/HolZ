@@ -1,12 +1,13 @@
-# Holz Concept — Kurumsal Web Sitesi
+# Holz Concept — 3D İnteraktif Showroom & Kurumsal Web Sitesi
 
-Ankara Siteler (**Önder Mah. Karacakaya Cad. No:174, Altındağ / Ankara**) merkezli **Holz Concept** (`Mimarlık · Üretim · Proje · Tasarım`) için geliştirilmiş yeni nesil kurumsal showroom ve ürün vitrini.
+Ankara Siteler (**Altınpark, Karacakaya Cd. No:174, 06160 Altındağ / Ankara**) merkezli **Holz Concept** (`Mimarlık · Üretim · Proje · Tasarım`) için geliştirilmiş gerçek zamanlı **Three.js / React Three Fiber 3D WebGL Showroom** ve kurumsal vitrin.
 
 ## Öne Çıkan Özellikler
-- **Scroll-Scrubbed Mimari Hero:** Sessiz ve kesintisiz oynayan HD showroom videosu, kaydırmaya duyarlı 4 aşamalı mimari sahne geçişleri (CAD plan çizgileri, yatay/dikey perde geçişleri ve gün batımı atmosfer geçişi).
-- **Sektörel Renk ve Tipografi Sistemi:** Koyu antrasit (`#09090B`), kırık beyaz / taş (`#FAF9F6`) ve sıcak masif ceviz / bronz (`#B58E63`) editoryal palet.
-- **Gerçek Showroom Medyası:** Holz Concept showroom’una ait yüksek çözünürlüklü ürün ve mekan fotoğrafları, etkileşimli koleksiyon detay modalları ve canlı showroom turu videosu.
-- **6 Net Kurumsal Bölüm:** `Navbar`, `Hero`, `AboutWorkshop` (`01–04` Mimarlık/Üretim/Proje/Tasarım), `Services` (`01–06` koleksiyonlar), `ReviewRiver` (kesintisiz akan yorum şeridi), `WorkshopGallery` (2x2 + tam ekran arşiv) ve `ContactSection` (3 alanlı randevu formu + gömülü Google Haritası) + mobil `MobileQuickBar`.
+- **Gerçek Zamanlı 3D Mimari Showroom & 3D Dron Girişi:** Cam giriş kapılarının 3D açılmasıyla birlikte showroom içine süzülen 60fps `CatmullRomCurve3` 3D dron uçuşu, ardından tüm 3D mobilyalar etrafında kesintisiz 3D dron yörüngesi.
+- **8 Adet Etkileşimli 3D Mobilya Modeli (PBR Malzemeler):** Masif ceviz dokusu, Calacatta mermer zemin, dokuma bukle kumaş, konyak hakiki deri, doğal traverten taş, fırçalı pirinç ve füme cam materyallerle modellenmiş 8 gerçek showroom parçası.
+- **Tıklayınca 3D Yaklaşma, 360° Çevirme & Canlı Renk Seçici:** Herhangi bir 3D mobilyaya tıklandığında kamera pürüzsüzce ürüne uçar, 360° `OrbitControls` açılır, canlı kumaş/deri/ahşap renkleri 3D üzerinde anında denenebilir, örnek fiyat ve gerçek showroom fotoğrafları karşılaştırılabilir.
+- **Koleksiyon 3D Stüdyosu (`#urunler`):** 01–06 koleksiyon kartlarının her biri kendi 360° stüdyo aydınlatmalı 3D ürün modeli ve yüksek çözünürlüklü showroom fotoğraflarını sunar.
+- **Gerçek Google Haritalar Yorum Nehri (`#yorumlar`):** HOLZ Google Haritalar kaydındaki (`4.8 / 5`, 29 değerlendirme) gerçek müşteri yorumları sağdan sola kesintisiz akan nehir olarak sunulur.
 
 ## Geliştirme ve Derleme
 ```bash

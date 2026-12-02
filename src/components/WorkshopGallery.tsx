@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, Expand, Play, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
 import { GALLERY_ITEMS } from '../data/siteData'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
@@ -7,7 +7,6 @@ export function WorkshopGallery() {
   const { ref, visible } = useScrollReveal<HTMLElement>()
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
   const [showAllArchive, setShowAllArchive] = useState(false)
-  const [activeVideoClip, setActiveVideoClip] = useState<'giris' | 'ic-tur' | null>(null)
 
   const featuredItems = GALLERY_ITEMS.filter((item) => item.featured)
   const archiveItems = GALLERY_ITEMS.filter((item) => !item.featured)
@@ -44,27 +43,18 @@ export function WorkshopGallery() {
         >
           <div className="max-w-2xl">
             <p className="font-display text-xs font-semibold tracking-[0.24em] uppercase text-[#8C6740]">
-              Showroom Galerisi &amp; Dron Turu
+              Showroom Galerisi
             </p>
             <h2 className="mt-3.5 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
-              Karacakaya Caddesi showroom’umuzdan gerçek kareler.
+              Karacakaya Caddesi showroom’umuzdan yüksek çözünürlüklü kareler.
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => setActiveVideoClip('ic-tur')}
-              className="inline-flex items-center gap-2.5 border border-zinc-950 bg-zinc-950 px-5 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-zinc-800 whitespace-nowrap cursor-pointer"
-            >
-              <Play className="h-3.5 w-3.5 fill-current text-[#C5A072]" />
-              <span>İç Mekan Dron Turu</span>
-            </button>
-
-            <button
-              type="button"
               onClick={() => setShowAllArchive((prev) => !prev)}
-              className="inline-flex items-center gap-2 border border-stone-300 bg-white px-5 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-zinc-900 transition-colors hover:border-zinc-950 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-2 border border-zinc-950 bg-zinc-950 px-5 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-zinc-800 whitespace-nowrap cursor-pointer"
             >
               <span>
                 {showAllArchive
@@ -111,7 +101,7 @@ export function WorkshopGallery() {
           ))}
         </div>
 
-        {/* Expanded Full Archive (Uses ALL remaining landscape & portrait showroom/detail photos properly!) */}
+        {/* Expanded Full Archive (All 14 Landscape & Portrait Real Showroom Photos) */}
         {showAllArchive && (
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {archiveItems.map((item) => (
@@ -167,7 +157,7 @@ export function WorkshopGallery() {
         )}
       </div>
 
-      {/* Full-Screen Photo Lightbox (All 14 Showroom & Detail Photos) */}
+      {/* Full-Screen Photo Lightbox */}
       {lightboxIndex !== null && (
         <div
           role="dialog"
@@ -235,79 +225,6 @@ export function WorkshopGallery() {
           >
             <ChevronRight className="h-5 w-5" />
           </button>
-        </div>
-      )}
-
-      {/* Dual-Clip Drone Showroom Tour Video Modal */}
-      {activeVideoClip && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Holz Concept Dron Showroom Turu"
-          onClick={() => setActiveVideoClip(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/90 p-4 backdrop-blur-sm"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl border border-white/15 bg-zinc-950 p-4"
-          >
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveVideoClip('giris')}
-                  className={`px-3.5 py-1.5 font-display text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${
-                    activeVideoClip === 'giris'
-                      ? 'bg-white text-zinc-950'
-                      : 'border border-white/20 text-white/75 hover:text-white'
-                  }`}
-                >
-                  01 · Giriş Uçuşu
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveVideoClip('ic-tur')}
-                  className={`px-3.5 py-1.5 font-display text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${
-                    activeVideoClip === 'ic-tur'
-                      ? 'bg-white text-zinc-950'
-                      : 'border border-white/20 text-white/75 hover:text-white'
-                  }`}
-                >
-                  02 · İç Showroom Turu
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveVideoClip(null)}
-                aria-label="Videoyu kapat"
-                className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white hover:bg-white/10 cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="aspect-video w-full overflow-hidden bg-black">
-              <video
-                key={activeVideoClip}
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls
-                poster="/images/showroom-panorama.jpg"
-                className="h-full w-full object-cover"
-              >
-                <source
-                  src={
-                    activeVideoClip === 'giris'
-                      ? '/videos/drone-giris.mp4'
-                      : '/videos/drone-ic-tur.mp4'
-                  }
-                  type="video/mp4"
-                />
-              </video>
-            </div>
-          </div>
         </div>
       )}
     </section>

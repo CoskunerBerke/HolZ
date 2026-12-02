@@ -1,32 +1,40 @@
-export interface DroneAngle {
+export type FurnitureModelKey =
+  | 'siena'
+  | 'vega'
+  | 'nero'
+  | 'prisma'
+  | 'milano'
+  | 'aurelia'
+  | 'forma'
+  | 'vetroPietra'
+
+export interface MaterialSwatch {
+  name: string
+  hex: string
+}
+
+export interface ProductPhotoAngle {
   image: string
   label: string
   portrait?: boolean
 }
 
-export interface DroneProduct {
+export interface Showroom3DProduct {
   id: string
   code: string
-  zoneIndex: number
+  modelKey: FurnitureModelKey
   name: string
   category: string
   price: string
-  priceNote: string
   dimensions: string
   materials: string
   description: string
-  hotspot: { x: number; y: number }
   thumbnail: string
-  angles: DroneAngle[]
-}
-
-export interface DroneZone {
-  id: string
-  code: string
-  title: string
-  subtitle: string
-  image: string
-  alt: string
+  cameraPos: [number, number, number]
+  cameraTarget: [number, number, number]
+  labelPos: [number, number, number]
+  swatches: MaterialSwatch[]
+  realPhotos: ProductPhotoAngle[]
 }
 
 export interface PillarItem {
@@ -38,13 +46,15 @@ export interface PillarItem {
 export interface CollectionItem {
   id: string
   number: string
+  modelKey: FurnitureModelKey
   title: string
   priceRange: string
   shortDescription: string
   detailDescription: string
   materialLine: string
   image: string
-  angles: DroneAngle[]
+  swatches: MaterialSwatch[]
+  angles: ProductPhotoAngle[]
   specs: string[]
 }
 
@@ -95,50 +105,30 @@ export const NAV_LINKS = [
   { label: 'İletişim', href: '#iletisim' },
 ] as const
 
-export const DRONE_ZONES: DroneZone[] = [
-  {
-    id: 'ana-salon',
-    code: '01',
-    title: 'Ana Salon Vitrini',
-    subtitle: 'Masif ceviz bazalı oturma grupları, çift katlı sehpa ve pirinç aydınlatma',
-    image: '/images/showroom-panorama.jpg',
-    alt: 'Holz Concept ana salon showroom panoraması',
-  },
-  {
-    id: 'yemek-tv',
-    code: '02',
-    title: 'Konyak Salon, Yemek & TV',
-    subtitle: 'Hakiki deri koltuklar, heykelsi oval yemek masası ve mimari TV duvar ünitesi',
-    image: '/images/yemek-tv-genis.jpg',
-    alt: 'Holz Concept konyak deri oturma grubu, yemek odası ve TV ünitesi alanı',
-  },
-  {
-    id: 'traverten-kose',
-    code: '03',
-    title: 'Traverten & Füme Cam Köşesi',
-    subtitle: 'Doğal taş silindir sehpalar ve deri gazetelikli füme cam tasarım serisi',
-    image: '/images/sehpa-deri-cam.jpg',
-    alt: 'Holz Concept füme cam yan sehpa ve doğal traverten sehpa köşesi',
-  },
-]
-
-export const DRONE_PRODUCTS: DroneProduct[] = [
+export const SHOWROOM_3D_PRODUCTS: Showroom3DProduct[] = [
   {
     id: 'siena-krem-koltuk',
     code: '01',
-    zoneIndex: 0,
+    modelKey: 'siena',
     name: 'Siena Masif Ceviz & Krem Koltuk',
     category: 'Oturma Grubu',
     price: '₺148.500',
-    priceNote: 'Örnek showroom fiyatı · Özel ölçü ve kumaş seçimine göre güncellenir',
-    dimensions: '265 × 105 × 78 cm (Özel ölçü üretilebilir)',
-    materials: 'Masif ceviz alt baza · Leke tutmayan krem dokuma · Hakiki kahve deri kırlent',
+    dimensions: '276 × 104 × 78 cm (Özel ölçü üretilebilir)',
+    materials: 'Masif ceviz alt baza · İthal krem bukle kumaş · Hakiki espresso deri kırlent',
     description:
-      'Geniş kapitone oturum derinliği, fırınlanmış gürgen iskeleti ve tek parça masif ceviz alt kasasıyla salonun odak parçası.',
-    hotspot: { x: 36, y: 46 },
+      'Geniş kapitone oturum derinliği, fırınlanmış gürgen iskeleti ve tek parça masif ceviz alt kasasıyla Holz Concept ana salonunun imza koltuğu.',
     thumbnail: '/images/koltuk-krem-ceviz.jpg',
-    angles: [
-      { image: '/images/koltuk-krem-ceviz.jpg', label: 'Ön Görünüm' },
+    cameraPos: [-0.45, 1.48, 1.25],
+    cameraTarget: [-2.2, 0.45, -2.5],
+    labelPos: [-2.1, 1.25, -2.5],
+    swatches: [
+      { name: 'Krem Bukle', hex: '#E6DDD0' },
+      { name: 'Taş Keten', hex: '#C9C1B6' },
+      { name: 'Vizon Nubuk', hex: '#9E8D7D' },
+      { name: 'Antrasit', hex: '#43464C' },
+    ],
+    realPhotos: [
+      { image: '/images/koltuk-krem-ceviz.jpg', label: 'Showroom Ön Görünüm' },
       { image: '/images/ceviz-baza-detay.jpg', label: 'Masif Ceviz Baza', portrait: true },
       { image: '/images/deri-yastik-detay.jpg', label: 'Deri Kırlent & Dikiş' },
       { image: '/images/kumas-deri-detay.jpg', label: 'Kumaş Dokusu' },
@@ -148,59 +138,78 @@ export const DRONE_PRODUCTS: DroneProduct[] = [
   {
     id: 'vega-antrasit-koltuk',
     code: '02',
-    zoneIndex: 0,
+    modelKey: 'vega',
     name: 'Vega Antrasit Modüler Koltuk',
     category: 'Oturma Grubu',
     price: '₺156.000',
-    priceNote: 'Örnek showroom fiyatı · Köşe veya 3+3 kombinasyon seçeneği',
-    dimensions: '275 × 108 × 78 cm (Modüler yapı)',
-    materials: 'Antrasit nubuk dokulu kumaş · Masif ceviz kasa · Taba hakiki deri bel yastığı',
+    dimensions: '276 × 104 × 78 cm (3’lü veya köşe modüler)',
+    materials: 'Antrasit nubuk kumaş · Masif ceviz baza · Taba hakiki deri yastık',
     description:
-      'Pirinç çerçeveli ayna seperatörler önünde konumlanan antrasit dokulu modern oturma modülü; derin ve destekli sırt ergonomisiyle.',
-    hotspot: { x: 75, y: 49 },
+      'Pirinç çerçeveli ayna seperatörler önünde konumlanan antrasit dokulu modern oturma modülü; derin oturum ergonomisi ve masif ahşap tabanıyla.',
     thumbnail: '/images/koltuk-antrasit-ayna.jpg',
-    angles: [
-      { image: '/images/koltuk-antrasit-ayna.jpg', label: 'Açısal Görünüm' },
-      { image: '/images/salon-genel.jpg', label: 'Salon Yerleşimi' },
+    cameraPos: [-0.35, 1.48, 0.35],
+    cameraTarget: [2.7, 0.48, -1.3],
+    labelPos: [2.7, 1.25, -1.3],
+    swatches: [
+      { name: 'Antrasit Nubuk', hex: '#4A4D53' },
+      { name: 'Koyu Grafit', hex: '#303236' },
+      { name: 'Sıcak Gri', hex: '#8A867F' },
+      { name: 'Krem Bukle', hex: '#E3DACD' },
+    ],
+    realPhotos: [
+      { image: '/images/koltuk-antrasit-ayna.jpg', label: 'Açısal Showroom Görünümü' },
+      { image: '/images/salon-genel.jpg', label: 'Salon Kompozisyonu' },
       { image: '/images/minder-doku-detay.jpg', label: 'Minder İşçiliği' },
     ],
   },
   {
     id: 'nero-ceviz-orta-sehpa',
     code: '03',
-    zoneIndex: 0,
+    modelKey: 'nero',
     name: 'Nero Çift Katlı Ceviz Orta Sehpa',
     category: 'Orta Sehpa',
     price: '₺44.800',
-    priceNote: 'Örnek showroom fiyatı · Üçlü modül seti dahildir',
-    dimensions: '145 × 115 × 34 cm (Kademeli 3 parça)',
-    materials: 'Doğal hareli ceviz kaplama · Mat antrasit lake çerçeve · Deri taban plaka',
+    dimensions: '142 × 138 × 36 cm (3 parçalı kademeli set)',
+    materials: 'Hareli doğal ceviz kaplama · Mat antrasit lake kenarlık · Deri sunum tablası',
     description:
-      'İç içe geçen organik köşeli çift katmanlı ceviz tabla ve tamamlayıcı yan modülüyle geniş salonlar için mimari merkez sehpa.',
-    hotspot: { x: 49, y: 58 },
+      'İç içe geçen organik köşeli çift katmanlı ceviz yüzeyler ve tamamlayıcı yan modülüyle geniş salonlar için mimari merkez sehpa seti.',
     thumbnail: '/images/salon-genel.jpg',
-    angles: [
-      { image: '/images/salon-genel.jpg', label: 'Kompozisyon' },
-      { image: '/images/aksesuar-detay.jpg', label: 'Üst Yüzey Detayı' },
-      { image: '/images/showroom-panorama.jpg', label: 'Geniş Açı' },
+    cameraPos: [1.2, 1.48, 0.95],
+    cameraTarget: [-0.2, 0.38, -1.05],
+    labelPos: [-0.2, 0.92, -1.05],
+    swatches: [
+      { name: 'Doğal Ceviz', hex: '#8E623D' },
+      { name: 'Koyu Füme Ceviz', hex: '#5A3E2A' },
+      { name: 'Sıcak Meşe', hex: '#B4885D' },
+    ],
+    realPhotos: [
+      { image: '/images/salon-genel.jpg', label: 'Showroom Kompozisyonu' },
+      { image: '/images/aksesuar-detay.jpg', label: 'Üst Yüzey & Aksesuar' },
+      { image: '/images/showroom-panorama.jpg', label: 'Geniş Salon Perspektifi' },
     ],
   },
   {
     id: 'prisma-pirinc-avize',
     code: '04',
-    zoneIndex: 0,
+    modelKey: 'prisma',
     name: 'Prisma Pirinç Sarkıt Aydınlatma',
     category: 'Aydınlatma & Aksesuar',
     price: '₺32.500',
-    priceNote: 'Örnek showroom fiyatı · 4’lü kademeli sarkıt seti',
-    dimensions: 'Ø 75 cm × 165 cm (Tavana göre ayarlanabilir)',
-    materials: 'El işçiliği delikli pirinç kafes · Sıcak 2700K ambiyans ışık',
+    dimensions: 'Ø 76 × 185 cm (Tavana göre ayarlanabilir)',
+    materials: 'El işçiliği delikli pirinç kafes · 2700K sıcak ambiyans ışık',
     description:
-      'Geometrik elmas formlu delikli pirinç gövdesiyle yüksek tavanlı salonlara sıcak ışık gölgeleri katan özel showroom tasarımı.',
-    hotspot: { x: 50, y: 24 },
+      'Dörtlü kademeli geometrik elmas prizma pirinç gövdesiyle yüksek tavanlı salonlara sıcak ışık gölgeleri kazandıran özel tasarım sarkıt avize.',
     thumbnail: '/images/avize-tam-boy.jpg',
-    angles: [
-      { image: '/images/avize-tam-boy.jpg', label: 'Tam Boy Görünüm', portrait: true },
+    cameraPos: [1.65, 2.25, 0.95],
+    cameraTarget: [-0.2, 2.28, -1.1],
+    labelPos: [-0.2, 2.95, -1.1],
+    swatches: [
+      { name: 'Fırçalı Pirinç', hex: '#D4AF6A' },
+      { name: 'Eskitme Bronz', hex: '#9E7B4F' },
+      { name: 'Şampanya Altın', hex: '#E3C892' },
+    ],
+    realPhotos: [
+      { image: '/images/avize-tam-boy.jpg', label: 'Tam Boy Avize', portrait: true },
       { image: '/images/salon-dikey-vitrin.jpg', label: 'Salon Uyumu', portrait: true },
       { image: '/images/salon-genel.jpg', label: 'Genel Ambiyans' },
     ],
@@ -208,19 +217,26 @@ export const DRONE_PRODUCTS: DroneProduct[] = [
   {
     id: 'milano-konyak-koltuk',
     code: '05',
-    zoneIndex: 1,
+    modelKey: 'milano',
     name: 'Milano Konyak Deri Salon Takımı',
     category: 'Oturma Grubu',
     price: '₺189.000',
-    priceNote: 'Örnek showroom fiyatı · İki adet 3’lü koltuk seti',
-    dimensions: '250 × 100 × 80 cm',
-    materials: 'Taba konyak hakiki deri dış gövde · Keten bukle minder · Pirinç konik ayak',
+    dimensions: '252 × 96 × 80 cm',
+    materials: 'Konyak hakiki deri dış gövde · Keten bukle minderler · Pirinç konik ayak',
     description:
-      'Kavisli konyak deri dış kabuk ile nefes alan açık keten minderlerin kontrastını birleştiren imza salon takımı.',
-    hotspot: { x: 25, y: 58 },
+      'Kavisli konyak deri dış kabuk ile açık keten minderlerin kontrastını birleştiren, pirinç konik ayaklı imza modern salon takımı.',
     thumbnail: '/images/salon-konyak-genis.jpg',
-    angles: [
-      { image: '/images/salon-konyak-genis.jpg', label: 'Ön & Sırt Detayı' },
+    cameraPos: [-0.55, 1.38, 4.45],
+    cameraTarget: [-2.65, 0.52, 2.35],
+    labelPos: [-2.65, 1.25, 2.35],
+    swatches: [
+      { name: 'Konyak Taba Deri', hex: '#9B562B' },
+      { name: 'Espresso Deri', hex: '#4B2E1E' },
+      { name: 'Karamel Deri', hex: '#B57242' },
+      { name: 'Siyah Deri', hex: '#262524' },
+    ],
+    realPhotos: [
+      { image: '/images/salon-konyak-genis.jpg', label: 'Konyak Deri Ön & Sırt' },
       { image: '/images/yemek-tv-genis.jpg', label: 'Geniş Salon Kurgusu' },
       { image: '/images/mimari-proje.jpg', label: 'Üst Perspektif' },
     ],
@@ -228,98 +244,78 @@ export const DRONE_PRODUCTS: DroneProduct[] = [
   {
     id: 'aurelia-oval-yemek',
     code: '06',
-    zoneIndex: 1,
+    modelKey: 'aurelia',
     name: 'Aurelia Oval Yemek Odası Takımı',
     category: 'Yemek Odası',
     price: '₺134.500',
-    priceNote: 'Örnek showroom fiyatı · Masa + 6 sandalye + konsol opsiyonu',
-    dimensions: '220 × 105 × 76 cm (6–8 kişilik)',
-    materials: 'Mat antrasit doğal kaplama · Silindir kaide ayak · Bukle & taba deri sandalyeler',
+    dimensions: '225 × 108 × 76 cm (6–8 kişilik)',
+    materials: 'Mat koyu espresso tabla · Çift silindir kaide · Bukle & konyak deri sandalyeler',
     description:
-      'Yumuşak oval tabla formu, heykelsi çift sütun kaidesi ve sarıcı sırt destekli tasarım sandalyeleriyle modern yemek alanı.',
-    hotspot: { x: 43, y: 42 },
+      'Yumuşak oval masa formu, heykelsi çift sütun kaidesi ve sarıcı sırt destekli altı adet tasarım sandalyesiyle eksiksiz davet alanı.',
     thumbnail: '/images/yemek-tv-genis.jpg',
-    angles: [
-      { image: '/images/yemek-tv-genis.jpg', label: 'Yemek Alanı' },
-      { image: '/images/tv-duvar-unite.jpg', label: 'Konsol & Masa Uyumu' },
+    cameraPos: [0.55, 1.62, 4.55],
+    cameraTarget: [2.6, 0.65, 2.3],
+    labelPos: [2.6, 1.48, 2.3],
+    swatches: [
+      { name: 'Krem Bukle Sandalye', hex: '#E2DDD4' },
+      { name: 'Taş Gri Bukle', hex: '#B6B1A8' },
+      { name: 'Konyak Deri', hex: '#9B562B' },
+    ],
+    realPhotos: [
+      { image: '/images/yemek-tv-genis.jpg', label: 'Showroom Yemek Alanı' },
+      { image: '/images/tv-duvar-unite.jpg', label: 'Masa & Konsol Uyumu' },
       { image: '/images/mimari-proje.jpg', label: 'Genel Yerleşim' },
     ],
   },
   {
     id: 'forma-tv-duvar',
     code: '07',
-    zoneIndex: 1,
+    modelKey: 'forma',
     name: 'Forma Mimari TV & Duvar Sistemi',
     category: 'TV Ünitesi',
     price: '₺96.000',
-    priceNote: 'Örnek showroom fiyatı · Duvar genişliğine göre projelendirilir',
-    dimensions: '380 × 48 × 245 cm (Özel ölçü imalat)',
-    materials: 'Mat taş gri ipek lake · Füme cam kapak · Gizli LED niş raflar',
+    dimensions: '440 × 44 × 264 cm (Duvar ölçüsüne özel)',
+    materials: 'Taş gri mat lake · Akustik çıtalı pano · Füme cam vitrin & sıcak LED',
     description:
-      'TV panelini, sergileme nişlerini ve kapalı depolama dolaplarını tek bir mimari duvarda toplayan özel ölçü duvar sistemi.',
-    hotspot: { x: 76, y: 36 },
+      'TV panelini, LED aydınlatmalı sergileme nişlerini ve füme cam vitrin dolabını tek bir mimari duvarda birleştiren özel ölçü duvar sistemi.',
     thumbnail: '/images/tv-duvar-unite.jpg',
-    angles: [
+    cameraPos: [-2.15, 1.55, 1.3],
+    cameraTarget: [-6.0, 1.25, 1.3],
+    labelPos: [-5.65, 2.35, 1.3],
+    swatches: [
+      { name: 'Taş Gri Lake', hex: '#7F807A' },
+      { name: 'Sıcak Kaşmir', hex: '#B2AA9E' },
+      { name: 'Mat Antrasit', hex: '#3D3E40' },
+    ],
+    realPhotos: [
       { image: '/images/tv-duvar-unite.jpg', label: 'Tam Duvar Görünümü' },
       { image: '/images/salon-konyak-genis.jpg', label: 'Salon İle Bütünlük' },
       { image: '/images/yemek-tv-genis.jpg', label: 'Açısal Görünüm' },
     ],
   },
   {
-    id: 'kubo-kademeli-sehpa',
+    id: 'vetro-pietra-sehpa',
     code: '08',
-    zoneIndex: 1,
-    name: 'Kubo Kademeli Orta Sehpa',
-    category: 'Orta Sehpa',
-    price: '₺38.900',
-    priceNote: 'Örnek showroom fiyatı · 3 modüllü kademeli takım',
-    dimensions: '130 × 110 × 36 cm',
-    materials: 'Koyu meşe üst tabla · Taş gri mat lake modüller · Gizli çekmece',
-    description:
-      'İki alçak puf/sergi platformu ve ana çekmeceli gövdesiyle konyak salon takımıyla birebir bütünleşen modern orta sehpa.',
-    hotspot: { x: 56, y: 56 },
-    thumbnail: '/images/mimari-proje.jpg',
-    angles: [
-      { image: '/images/mimari-proje.jpg', label: 'Üstten Görünüm' },
-      { image: '/images/tv-duvar-unite.jpg', label: 'Ön Görünüm' },
-    ],
-  },
-  {
-    id: 'vetro-fume-yan-sehpa',
-    code: '09',
-    zoneIndex: 2,
-    name: 'Vetro Füme Cam & Deri Yan Sehpa',
-    category: 'Yan Sehpa',
-    price: '₺21.800',
-    priceNote: 'Örnek showroom fiyatı · Stoktan hızlı teslimat',
-    dimensions: '68 × 38 × 56 cm',
-    materials: 'Temperli füme cam · Mat siyah metal konstrüksiyon · Saraç dikişli taba deri gazetelik',
-    description:
-      'Koltuk koluna paralel konumlanan, taba hakiki deri dergilik askısı ve füme temperli cam üst tablasıyla seçkin yan sehpa.',
-    hotspot: { x: 47, y: 50 },
-    thumbnail: '/images/sehpa-deri-cam.jpg',
-    angles: [
-      { image: '/images/sehpa-deri-cam.jpg', label: 'Üstten Yakın Plan' },
-      { image: '/images/sehpa-katalog.jpg', label: 'Traverten İle Kombin' },
-    ],
-  },
-  {
-    id: 'pietra-traverten-sehpa',
-    code: '10',
-    zoneIndex: 2,
-    name: 'Pietra Doğal Traverten Sehpa Seti',
+    modelKey: 'vetroPietra',
+    name: 'Vetro Füme Cam & Pietra Traverten Set',
     category: 'Yan Sehpa & Dekorasyon',
-    price: '₺27.400',
-    priceNote: 'Örnek showroom fiyatı · İkili doğal taş silindir set',
-    dimensions: 'Ø 48 × 46 cm & Ø 42 × 38 cm',
-    materials: 'Doğal damarlı cilasız traverten blok taş',
+    price: '₺49.200',
+    dimensions: 'Vetro: 72 × 40 × 55 cm · Pietra: Ø 52 & Ø 46 cm',
+    materials: 'Temperli füme cam · Taba deri gazetelik · Doğal blok traverten taş',
     description:
-      'Her parçası kendine özgü doğal taş damarlarına sahip, mekanlara heykelsi ağırlık kazandıran ikili silindir traverten sehpa.',
-    hotspot: { x: 82, y: 60 },
-    thumbnail: '/images/sehpa-katalog.jpg',
-    angles: [
-      { image: '/images/sehpa-katalog.jpg', label: 'Doğal Taş & Katalog' },
-      { image: '/images/sehpa-deri-cam.jpg', label: 'Köşe Kompozisyonu' },
+      'Saraç dikişli hakiki deri dergilik askılı füme cam yan sehpa ile ikili doğal traverten silindir sehpaların mimari kombinasyonu.',
+    thumbnail: '/images/sehpa-deri-cam.jpg',
+    cameraPos: [0.3, 1.25, 4.95],
+    cameraTarget: [0.15, 0.42, 3.15],
+    labelPos: [0.15, 1.05, 3.15],
+    swatches: [
+      { name: 'Konyak Deri Askı', hex: '#9B562B' },
+      { name: 'Espresso Deri', hex: '#492D1D' },
+      { name: 'Siyah Deri', hex: '#232325' },
+    ],
+    realPhotos: [
+      { image: '/images/sehpa-deri-cam.jpg', label: 'Vetro Füme Cam & Deri' },
+      { image: '/images/sehpa-katalog.jpg', label: 'Pietra Traverten & Katalog' },
     ],
   },
 ]
@@ -355,14 +351,21 @@ export const COLLECTIONS: CollectionItem[] = [
   {
     id: 'oturma-gruplari',
     number: '01',
+    modelKey: 'siena',
     title: 'Oturma Grupları',
     priceRange: '₺148.500’den başlayan fiyatlarla',
     shortDescription:
       'Masif ceviz bazalı, konyak hakiki deri detaylı ve modüler ölçülendirilebilen modern koltuk takımları.',
     detailDescription:
       'Fırınlanmış gürgen iskelet, yüksek yoğunluklu oturum süngerleri, masif ceviz alt kasa ve hakiki deri detaylarla üretilen oturma gruplarımız; salonunuzun ölçüsüne ve seçtiğiniz kumaşa göre Ankara Siteler’de özel olarak üretilir.',
-    materialLine: 'Masif ceviz kasa · İthal kumaş & hakiki deri',
+    materialLine: '3D Model · Masif ceviz · İthal kumaş & deri',
     image: '/images/koltuk-krem-ceviz.jpg',
+    swatches: [
+      { name: 'Krem Bukle', hex: '#E6DDD0' },
+      { name: 'Antrasit Nubuk', hex: '#6E7075' },
+      { name: 'Taş Keten', hex: '#C9C1B6' },
+      { name: 'Vizon', hex: '#A7998B' },
+    ],
     angles: [
       { image: '/images/koltuk-krem-ceviz.jpg', label: 'Siena Krem & Ceviz' },
       { image: '/images/koltuk-antrasit-ayna.jpg', label: 'Vega Antrasit' },
@@ -380,14 +383,20 @@ export const COLLECTIONS: CollectionItem[] = [
   {
     id: 'yemek-odasi',
     number: '02',
+    modelKey: 'aurelia',
     title: 'Yemek Odası Takımları',
     priceRange: '₺134.500’den başlayan fiyatlarla',
     shortDescription:
       'Heykelsi kaide ayaklı oval ve lineer yemek masaları, konsollar ve bukle/deri tasarım sandalyeler.',
     detailDescription:
       'Doğal ahşap kaplama ve mat ipek lake yüzeyleri pirinç detaylarla buluşturan yemek odası serimiz; ergonomik sırt sarımlı bukle ve taba deri sandalyelerle eksiksiz bir davet alanı oluşturur.',
-    materialLine: 'Doğal kaplama · Lake konsol · Bukle & deri sandalye',
+    materialLine: '3D Model · Doğal kaplama · Bukle & deri sandalye',
     image: '/images/yemek-tv-genis.jpg',
+    swatches: [
+      { name: 'Krem Bukle', hex: '#E2DDD4' },
+      { name: 'Taş Gri', hex: '#B6B1A8' },
+      { name: 'Konyak Deri', hex: '#9B562B' },
+    ],
     angles: [
       { image: '/images/yemek-tv-genis.jpg', label: 'Aurelia Oval Yemek' },
       { image: '/images/tv-duvar-unite.jpg', label: 'Konsol & Masa Detayı' },
@@ -403,14 +412,20 @@ export const COLLECTIONS: CollectionItem[] = [
   {
     id: 'tv-unitesi',
     number: '03',
+    modelKey: 'forma',
     title: 'TV Ünitesi & Duvar Sistemleri',
     priceRange: '₺96.000’den başlayan fiyatlarla',
     shortDescription:
       'Duvar ölçüsüne özel üretilen entegre kitaplıklı, gizli aydınlatmalı ve füme cam vitrinli duvar sistemleri.',
     detailDescription:
       'Kablo karmaşasını tamamen gizleyen, dikey ahşap paneller, mat lake dolaplar ve LED aydınlatmalı niş raflarla bütünleşen duvar sistemlerini duvarınızın net ölçüsüne göre projelendirip üretiyoruz.',
-    materialLine: 'Özel ölçü duvar paneli · Entegre vitrin & aydınlatma',
+    materialLine: '3D Model · Özel ölçü duvar paneli · LED vitrin',
     image: '/images/tv-duvar-unite.jpg',
+    swatches: [
+      { name: 'Taş Gri Lake', hex: '#7F807A' },
+      { name: 'Sıcak Kaşmir', hex: '#B2AA9E' },
+      { name: 'Mat Antrasit', hex: '#3D3E40' },
+    ],
     angles: [
       { image: '/images/tv-duvar-unite.jpg', label: 'Forma TV Duvar Ünitesi' },
       { image: '/images/salon-konyak-genis.jpg', label: 'Salon Bütünlüğü' },
@@ -426,14 +441,20 @@ export const COLLECTIONS: CollectionItem[] = [
   {
     id: 'sehpa-koleksiyonu',
     number: '04',
+    modelKey: 'vetroPietra',
     title: 'Orta & Yan Sehpa Koleksiyonu',
     priceRange: '₺21.800’den başlayan fiyatlarla',
     shortDescription:
       'Doğal traverten silindir sehpalar, çift katmanlı ceviz orta sehpalar ve deri gazetelikli füme cam yan sehpalar.',
     detailDescription:
       'Doğal travertenin heykelsi dokusu, masif cevizin sıcak hareleri ve temperli füme camın zarafetini tek koleksiyonda sunuyoruz.',
-    materialLine: 'Doğal traverten · Ceviz kaplama · Füme cam & deri',
+    materialLine: '3D Model · Doğal traverten · Füme cam & ceviz',
     image: '/images/sehpa-deri-cam.jpg',
+    swatches: [
+      { name: 'Konyak Deri', hex: '#9B562B' },
+      { name: 'Espresso Deri', hex: '#492D1D' },
+      { name: 'Siyah Deri', hex: '#232325' },
+    ],
     angles: [
       { image: '/images/sehpa-deri-cam.jpg', label: 'Vetro Füme Cam & Deri' },
       { image: '/images/sehpa-katalog.jpg', label: 'Pietra Traverten Set' },
@@ -449,14 +470,20 @@ export const COLLECTIONS: CollectionItem[] = [
   {
     id: 'aksesuar-aydinlatma',
     number: '05',
+    modelKey: 'prisma',
     title: 'Aksesuar & Aydınlatma Kürasyonu',
     priceRange: '₺32.500’den başlayan aydınlatmalar',
     shortDescription:
       'El işçiliği geometrik pirinç sarkıt avizeler, pirinç çerçeveli boy aynaları, heykelsi objeler ve halılar.',
     detailDescription:
       'Karacakaya Caddesi showroom’umuzda mobilya seçiminizi tamamlayan özel tasarım sarkıt avizeleri, boy aynası seperatörleri, şamdan ve seramik objeleri tek çatı altında bir araya getiriyoruz.',
-    materialLine: 'Özel sarkıt aydınlatma · Dekoratif obje & ayna',
+    materialLine: '3D Model · Pirinç sarkıt aydınlatma · Dekorasyon',
     image: '/images/aksesuar-detay.jpg',
+    swatches: [
+      { name: 'Fırçalı Pirinç', hex: '#D4AF6A' },
+      { name: 'Eskitme Bronz', hex: '#9E7B4F' },
+      { name: 'Şampanya Altın', hex: '#E3C892' },
+    ],
     angles: [
       { image: '/images/avize-tam-boy.jpg', label: 'Prisma Pirinç Avize', portrait: true },
       { image: '/images/aksesuar-detay.jpg', label: 'Masa Üstü Kürasyon' },
@@ -472,14 +499,20 @@ export const COLLECTIONS: CollectionItem[] = [
   {
     id: 'ic-mimari-proje',
     number: '06',
+    modelKey: 'milano',
     title: 'İç Mimari Proje & Özel Üretim',
     priceRange: 'Proje bazlı özel teklif',
     shortDescription:
       'Konut, villa, ofis ve balkon projeleri için yerinden ölçü alımı, 3D planlama ve Türkiye geneli teslimat.',
     detailDescription:
       'Hayalinizdeki mobilyayı veya tüm evinizin iç mekan kurgusunu mağaza yöneticimiz, iç mimarlarımız ve üretim şeflerimizle birlikte sıfırdan tasarlıyor; Türkiye ve yurt dışına güvenle sevk ediyoruz.',
-    materialLine: 'Yerinde keşif · Özel imalat · Anahtar teslim kurulum',
+    materialLine: '3D Proje · Yerinde keşif · Anahtar teslim kurulum',
     image: '/images/mimari-proje.jpg',
+    swatches: [
+      { name: 'Konyak Taba', hex: '#9B562B' },
+      { name: 'Espresso Deri', hex: '#4B2E1E' },
+      { name: 'Siyah Deri', hex: '#262524' },
+    ],
     angles: [
       { image: '/images/mimari-proje.jpg', label: 'Bütüncül Salon Projesi' },
       { image: '/images/showroom-panorama.jpg', label: 'Ana Showroom Kurgusu' },

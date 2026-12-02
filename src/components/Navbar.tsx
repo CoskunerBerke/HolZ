@@ -31,10 +31,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isLightMode
           ? 'bg-white/95 text-zinc-950 border-b border-stone-200 backdrop-blur-md'
-          : 'bg-zinc-950/35 text-white border-b border-white/10 backdrop-blur-md'
+          : 'bg-zinc-950/75 text-white border-b border-white/15 backdrop-blur-md'
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
