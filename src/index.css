@@ -35,7 +35,7 @@
   }
 }
 
-/* Continuous Review River marquee */
+/* Continuous right-to-left Google Maps Review River */
 @keyframes river-continuous {
   0% {
     transform: translate3d(0, 0, 0);
@@ -48,7 +48,7 @@
 .animate-river-continuous {
   display: flex;
   width: max-content;
-  animation: river-continuous 46s linear infinite;
+  animation: river-continuous 72s linear infinite;
   will-change: transform;
 }
 
@@ -56,23 +56,58 @@
   animation-play-state: paused;
 }
 
-/* Subtle scroll cue animation */
-@keyframes scroll-line-drop {
+/* Subtle cinema cinewhoop hovering drift inside Showroom Loop */
+@keyframes drone-drift {
   0% {
-    transform: translateY(-100%);
-    opacity: 0;
+    transform: scale(1.02) translate3d(0%, 0%, 0);
   }
-  30% {
-    opacity: 1;
+  33% {
+    transform: scale(1.06) translate3d(-1.1%, -0.5%, 0);
+  }
+  66% {
+    transform: scale(1.04) translate3d(0.9%, 0.4%, 0);
   }
   100% {
-    transform: translateY(100%);
-    opacity: 0;
+    transform: scale(1.02) translate3d(0%, 0%, 0);
   }
 }
 
-.animate-scroll-line {
-  animation: scroll-line-drop 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+.animate-drone-drift {
+  animation: drone-drift 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Smooth drone arrive zoom-settle for clicked product close-ups */
+@keyframes product-focus {
+  0% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1.01);
+  }
+}
+
+.animate-product-focus {
+  animation: product-focus 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+/* Sleek thin scrollbar for horizontal drone product loop bar */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(197, 160, 114, 0.55) rgba(255, 255, 255, 0.08);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 5px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 114, 0.6);
 }
 
 /* Editorial reveal utility */
@@ -93,9 +128,10 @@
     scroll-behavior: auto;
   }
   .animate-river-continuous {
-    animation: none;
+    animation-duration: 120s;
   }
-  .animate-scroll-line {
+  .animate-drone-drift,
+  .animate-product-focus {
     animation: none;
   }
   .reveal-fade {

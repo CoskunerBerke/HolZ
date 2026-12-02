@@ -16,7 +16,7 @@ export function App() {
     <div className="min-h-screen bg-[#FAF9F6] text-zinc-950">
       <Navbar />
       <main>
-        <Hero />
+        <Hero onSelectProductForInquiry={setInquiryTopic} />
         <AboutWorkshop />
         <Services onSelectCollectionForInquiry={setInquiryTopic} />
         <ReviewRiver />

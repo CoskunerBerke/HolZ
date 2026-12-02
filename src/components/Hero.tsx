@@ -1,479 +1,616 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
-import { HERO_STAGES, SITE_INFO } from '../data/siteData'
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronRight,
+  Crosshair,
+  Play,
+  RotateCcw,
+} from 'lucide-react'
+import {
+  DRONE_PRODUCTS,
+  DRONE_ZONES,
+  type DroneProduct,
+} from '../data/siteData'
 
-function clamp(value: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, value))
+type DroneMode = 'entry' | 'loop' | 'diving' | 'focused'
+
+interface HeroProps {
+  onSelectProductForInquiry?: (text: string) => void
 }
 
-function segment(progress: number, start: number, end: number) {
-  return clamp((progress - start) / (end - start), 0, 1)
-}
+export function Hero({ onSelectProductForInquiry }: HeroProps) {
+  const [mode, setMode] = useState<DroneMode>('entry')
+  const [zoneIndex, setZoneIndex] = useState(0)
+  const [entryProgress, setEntryProgress] = useState(0)
+  const [focusedProduct, setFocusedProduct] = useState<DroneProduct | null>(null)
+  const [activeAngleIdx, setActiveAngleIdx] = useState(0)
+  const [hoveredHotspotId, setHoveredHotspotId] = useState<string | null>(null)
+  const [isMobileViewport, setIsMobileViewport] = useState(false)
+  const [parallax, setParallax] = useState({ x: 0, y: 0 })
 
-export function Hero() {
-  const sectionRef = useRef<HTMLElement | null>(null)
-  const videoWrapRef = useRef<HTMLDivElement | null>(null)
-  const blueprintRef = useRef<SVGSVGElement | null>(null)
-  const stage2WrapRef = useRef<HTMLDivElement | null>(null)
-  const stage2DividerRef = useRef<HTMLDivElement | null>(null)
-  const stage3WrapRef = useRef<HTMLDivElement | null>(null)
-  const stage4WrapRef = useRef<HTMLDivElement | null>(null)
-  const duskOverlayRef = useRef<HTMLDivElement | null>(null)
-  const progressBarRef = useRef<HTMLDivElement | null>(null)
-  const scrollCueRef = useRef<HTMLDivElement | null>(null)
+  const entryVideoRef = useRef<HTMLVideoElement | null>(null)
+  const diveTimerRef = useRef<number | null>(null)
 
-  const [activeStage, setActiveStage] = useState(0)
-
+  // Track viewport size to serve native vertical vs widescreen drone fly-in video
   useEffect(() => {
-    let rafId = 0
-    let targetProgress = 0
-    let currentProgress = 0
-    let lastStage = 0
+    const mq = window.matchMedia('(max-width: 767px)')
+    const sync = () => setIsMobileViewport(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    const measureTarget = () => {
-      const el = sectionRef.current
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      const maxScroll = Math.max(el.offsetHeight - window.innerHeight, 1)
-      targetProgress = clamp(-rect.top / maxScroll, 0, 1)
-    }
-
-    const applyVisuals = (p: number) => {
-      // Determine discrete active stage aligned cleanly with curtain reveals
-      const nextStage = p < 0.24 ? 0 : p < 0.52 ? 1 : p < 0.78 ? 2 : 3
-      if (nextStage !== lastStage) {
-        lastStage = nextStage
-        setActiveStage(nextStage)
-      }
-
-      // 1. Base showroom video smooth dolly
-      if (videoWrapRef.current) {
-        const videoScale = 1 + segment(p, 0, 0.35) * 0.08
-        videoWrapRef.current.style.transform = `scale(${videoScale.toFixed(4)})`
-      }
-
-      // 2. Architectural CAD blueprint overlay (inspired by scroll-to-build blueprint)
-      if (blueprintRef.current) {
-        const drawIn = segment(p, 0.0, 0.2)
-        const fadeOut = 1 - segment(p, 0.22, 0.36)
-        const bpOpacity = (0.35 + drawIn * 0.65) * fadeOut
-        blueprintRef.current.style.opacity = bpOpacity.toFixed(3)
-        blueprintRef.current.style.setProperty('--bp-progress', drawIn.toFixed(4))
-      }
-
-      // 3. Stage 2: Horizontal architectural curtain reveal (Masif Ceviz & Salon)
-      const s2Reveal = segment(p, 0.22, 0.44)
-      if (stage2WrapRef.current) {
-        const rightInset = (1 - s2Reveal) * 100
-        stage2WrapRef.current.style.clipPath = `inset(0 ${rightInset.toFixed(2)}% 0 0)`
-        const img = stage2WrapRef.current.firstElementChild as HTMLElement | null
-        if (img) {
-          const s2Scale = 1.09 - segment(p, 0.22, 0.58) * 0.08
-          img.style.transform = `scale(${s2Scale.toFixed(4)})`
-        }
-      }
-      if (stage2DividerRef.current) {
-        const activeLine = s2Reveal > 0.01 && s2Reveal < 0.99
-        stage2DividerRef.current.style.opacity = activeLine ? '1' : '0'
-        stage2DividerRef.current.style.left = `${(s2Reveal * 100).toFixed(2)}%`
-      }
-
-      // 4. Stage 3: Upward curtain reveal (Konyak Deri, Yemek & TV Duvar Sistemi)
-      const s3Reveal = segment(p, 0.5, 0.72)
-      if (stage3WrapRef.current) {
-        const topInset = (1 - s3Reveal) * 100
-        stage3WrapRef.current.style.clipPath = `inset(${topInset.toFixed(2)}% 0 0 0)`
-        const img = stage3WrapRef.current.firstElementChild as HTMLElement | null
-        if (img) {
-          const s3Scale = 1.08 - segment(p, 0.5, 0.86) * 0.07
-          img.style.transform = `scale(${s3Scale.toFixed(4)})`
-        }
-      }
-
-      // 5. Stage 4: Dusk architectural showroom panorama reveal
-      const s4Reveal = segment(p, 0.76, 0.94)
-      if (stage4WrapRef.current) {
-        stage4WrapRef.current.style.opacity = s4Reveal.toFixed(3)
-        const img = stage4WrapRef.current.firstElementChild as HTMLElement | null
-        if (img) {
-          const s4Scale = 1.06 - s4Reveal * 0.05
-          img.style.transform = `scale(${s4Scale.toFixed(4)})`
-        }
-      }
-
-      // 6. Day-to-evening warm architectural lighting shift
-      if (duskOverlayRef.current) {
-        const duskStrength = segment(p, 0.58, 0.96)
-        duskOverlayRef.current.style.opacity = (0.15 + duskStrength * 0.65).toFixed(3)
-      }
-
-      // 7. Right vertical progress rail
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleY(${Math.max(0.06, p).toFixed(4)})`
-      }
-
-      // 8. Scroll cue fade out
-      if (scrollCueRef.current) {
-        const cueOpacity = 1 - segment(p, 0.01, 0.1)
-        scrollCueRef.current.style.opacity = cueOpacity.toFixed(3)
-      }
-    }
-
-    const tick = () => {
-      if (reducedMotion) {
-        currentProgress = targetProgress
-      } else {
-        currentProgress += (targetProgress - currentProgress) * 0.11
-      }
-      applyVisuals(currentProgress)
-      rafId = window.requestAnimationFrame(tick)
-    }
-
-    measureTarget()
-    applyVisuals(targetProgress)
-    rafId = window.requestAnimationFrame(tick)
-
-    window.addEventListener('scroll', measureTarget, { passive: true })
-    window.addEventListener('resize', measureTarget, { passive: true })
-
+  // Cleanup any pending drone-dive timer
+  useEffect(() => {
     return () => {
-      window.cancelAnimationFrame(rafId)
-      window.removeEventListener('scroll', measureTarget)
-      window.removeEventListener('resize', measureTarget)
+      if (diveTimerRef.current) window.clearTimeout(diveTimerRef.current)
     }
   }, [])
 
-  const scrollToStage = (stageIndex: number) => {
-    const el = sectionRef.current
-    if (!el) return
-    const targets = [0.0, 0.44, 0.72, 0.98]
-    const maxScroll = Math.max(el.offsetHeight - window.innerHeight, 1)
-    const destY = el.offsetTop + maxScroll * targets[stageIndex]
-    window.scrollTo({ top: destY, behavior: 'smooth' })
+  // Continuous infinite Showroom Drone Loop across all 3 zones when in 'loop' mode
+  useEffect(() => {
+    if (mode !== 'loop') return
+    const timer = window.setInterval(() => {
+      setZoneIndex((prev) => (prev + 1) % DRONE_ZONES.length)
+    }, 7000)
+    return () => window.clearInterval(timer)
+  }, [mode])
+
+  // Ensure entry video plays smoothly whenever mode === 'entry'
+  useEffect(() => {
+    if (mode !== 'entry') return
+    const vid = entryVideoRef.current
+    if (!vid) return
+    vid.currentTime = 0
+    const playPromise = vid.play()
+    if (playPromise) {
+      playPromise.catch(() => {
+        // Fallback smoothly into interactive showroom loop if autoplay is blocked
+        setMode('loop')
+      })
+    }
+  }, [mode, isMobileViewport])
+
+  const handleEntryTimeUpdate = () => {
+    const vid = entryVideoRef.current
+    if (!vid || !vid.duration) return
+    setEntryProgress(Math.min(1, vid.currentTime / vid.duration))
   }
 
-  const stage = HERO_STAGES[activeStage]
+  const handleEntryEnded = () => {
+    setEntryProgress(1)
+    setZoneIndex(0)
+    setMode('loop')
+  }
+
+  // Trigger dramatic 3D drone dive straight into the clicked product!
+  const flyToProduct = (product: DroneProduct) => {
+    if (diveTimerRef.current) window.clearTimeout(diveTimerRef.current)
+    setZoneIndex(product.zoneIndex)
+    setFocusedProduct(product)
+    setActiveAngleIdx(0)
+    setMode('diving')
+
+    diveTimerRef.current = window.setTimeout(() => {
+      setMode('focused')
+    }, 780)
+  }
+
+  // Pull drone back out to the continuous showroom loop
+  const pullBackToShowroom = () => {
+    if (diveTimerRef.current) window.clearTimeout(diveTimerRef.current)
+    setMode('loop')
+    setFocusedProduct(null)
+    setActiveAngleIdx(0)
+  }
+
+  const replayDroneEntry = () => {
+    if (diveTimerRef.current) window.clearTimeout(diveTimerRef.current)
+    setFocusedProduct(null)
+    setEntryProgress(0)
+    setMode('entry')
+  }
+
+  const flyToAdjacentProduct = (delta: number) => {
+    if (!focusedProduct) return
+    const idx = DRONE_PRODUCTS.findIndex((p) => p.id === focusedProduct.id)
+    const nextIdx = (idx + delta + DRONE_PRODUCTS.length) % DRONE_PRODUCTS.length
+    flyToProduct(DRONE_PRODUCTS[nextIdx])
+  }
+
+  const handleProductInquiry = (product: DroneProduct) => {
+    if (onSelectProductForInquiry) {
+      onSelectProductForInquiry(`${product.name} (${product.price})`)
+    }
+    const contactEl = document.getElementById('iletisim')
+    if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (mode !== 'loop') return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
+    setParallax({ x: nx * -1.4, y: ny * -1.0 })
+  }
+
+  const currentZone = DRONE_ZONES[zoneIndex]
+  const zoneProducts = DRONE_PRODUCTS.filter((p) => p.zoneIndex === zoneIndex)
+  const isDivingOrFocused = mode === 'diving' || mode === 'focused'
+  const activeAngle = focusedProduct ? focusedProduct.angles[activeAngleIdx] ?? focusedProduct.angles[0] : null
 
   return (
     <section
       id="top"
-      ref={sectionRef}
-      aria-label="Holz Concept Mimari Showroom Vitrini"
-      className="relative h-[260vh] sm:h-[310vh] bg-zinc-950"
+      aria-label="Holz Concept İnteraktif Dron Showroom Vitrini"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setParallax({ x: 0, y: 0 })}
+      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-zinc-950 text-white"
     >
-      {/* Sticky Full-Viewport Interactive Canvas */}
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-zinc-950">
-        {/* Layer 0: Auto-playing Silent HD Showroom Video */}
-        <div
-          ref={videoWrapRef}
-          className="absolute inset-0 will-change-transform"
+      {/* ================================================================ */}
+      {/* LAYER 1: LIVE DRONE DOOR-ENTRY VIDEO (PLAYS FIRST ON PAGE LOAD!) */}
+      {/* ================================================================ */}
+      <div
+        className={`absolute inset-0 z-10 transition-opacity duration-700 ${
+          mode === 'entry' ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      >
+        <video
+          ref={entryVideoRef}
+          key={isMobileViewport ? 'mobile-drone' : 'desktop-drone'}
+          autoPlay
+          muted
+          playsInline
+          poster="/images/showroom-panorama.jpg"
+          onTimeUpdate={handleEntryTimeUpdate}
+          onEnded={handleEntryEnded}
+          className="h-full w-full object-cover object-center"
         >
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster="/images/hero-poster.jpg"
-            className="h-full w-full object-cover object-center"
-          >
-            <source src="/videos/hero-showroom.mp4" type="video/mp4" />
-          </video>
-        </div>
-
-        {/* Architectural Blueprint SVG Overlay (Scroll-Synced CAD Lines) */}
-        <svg
-          ref={blueprintRef}
-          viewBox="0 0 1440 900"
-          preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full z-10"
-          style={{ opacity: 0.45 }}
-          aria-hidden="true"
-        >
-          {/* Architectural Elevation Axes */}
-          <line
-            x1="96"
-            y1="140"
-            x2="1344"
-            y2="140"
-            stroke="#FFFFFF"
-            strokeOpacity="0.18"
-            strokeWidth="1"
-            strokeDasharray="6 6"
+          <source
+            src={
+              isMobileViewport
+                ? '/videos/drone-giris-mobil.mp4'
+                : '/videos/drone-giris.mp4'
+            }
+            type="video/mp4"
           />
-          <line
-            x1="96"
-            y1="760"
-            x2="1344"
-            y2="760"
-            stroke="#FFFFFF"
-            strokeOpacity="0.16"
-            strokeWidth="1"
-          />
-          <line
-            x1="96"
-            y1="140"
-            x2="96"
-            y2="760"
-            stroke="#FFFFFF"
-            strokeOpacity="0.16"
-            strokeWidth="1"
-          />
-          <line
-            x1="1344"
-            y1="140"
-            x2="1344"
-            y2="760"
-            stroke="#FFFFFF"
-            strokeOpacity="0.16"
-            strokeWidth="1"
-          />
+        </video>
+      </div>
 
-          {/* Spatial Interior Plan Polygon (warm bronze architectural trace) */}
-          <polygon
-            points="270,565 720,415 1170,565 720,715"
-            fill="rgba(181,142,99,0.06)"
-            stroke="#C5A072"
-            strokeOpacity="0.72"
-            strokeWidth="1.25"
-            strokeDasharray="1800"
-            style={{
-              strokeDashoffset: 'calc(1800 - 1800 * var(--bp-progress, 0.22))',
-            }}
-          />
-          <line
-            x1="270"
-            y1="565"
-            x2="1170"
-            y2="565"
-            stroke="#C5A072"
-            strokeOpacity="0.32"
-            strokeWidth="1"
-            strokeDasharray="4 6"
-          />
-          <line
-            x1="720"
-            y1="210"
-            x2="720"
-            y2="715"
-            stroke="#C5A072"
-            strokeOpacity="0.32"
-            strokeWidth="1"
-            strokeDasharray="4 6"
-          />
+      {/* ================================================================ */}
+      {/* LAYER 2: CONTINUOUS INTERACTIVE DRONE SHOWROOM LOOP + 3D DIVE    */}
+      {/* ================================================================ */}
+      <div
+        className={`absolute inset-0 z-20 transition-opacity duration-700 ${
+          mode === 'entry' ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
+      >
+        {DRONE_ZONES.map((zone, idx) => {
+          const isActiveZone = idx === zoneIndex
+          const diveOrigin =
+            focusedProduct && focusedProduct.zoneIndex === idx
+              ? `${focusedProduct.hotspot.x}% ${focusedProduct.hotspot.y}%`
+              : '50% 50%'
 
-          {/* Architectural Dimension Callout Ticks */}
-          <g stroke="#C5A072" strokeWidth="1.2" strokeOpacity="0.75">
-            <path d="M96 156 V140 H112" />
-            <path d="M1328 140 H1344 V156" />
-            <path d="M96 744 V760 H112" />
-            <path d="M1328 760 H1344 V744" />
-            <circle cx="720" cy="415" r="3.5" fill="#C5A072" />
-            <circle cx="270" cy="565" r="3" fill="#C5A072" />
-            <circle cx="1170" cy="565" r="3" fill="#C5A072" />
-          </g>
+          const transformStyle =
+            isActiveZone && isDivingOrFocused && focusedProduct
+              ? 'scale(2.45) translate3d(0, 0, 0)'
+              : isActiveZone
+                ? `scale(1.06) translate3d(${parallax.x.toFixed(2)}%, ${parallax.y.toFixed(2)}%, 0)`
+                : 'scale(1.02)'
 
-          <g
-            className="hidden md:block"
-            fill="#F3E7D7"
-            fillOpacity="0.92"
-            fontFamily="Inter, sans-serif"
-            fontSize="11"
-            fontWeight="500"
-            letterSpacing="2.2"
-          >
-            <rect x="104" y="114" width="295" height="22" fill="#09090B" fillOpacity="0.52" />
-            <text x="114" y="129">AKS 01 · ANKARA SİTELER SHOWROOM</text>
-            <rect x="1105" y="114" width="230" height="22" fill="#09090B" fillOpacity="0.52" />
-            <text x="1115" y="129">ÖLÇEK 1:50 · KOT ±0.00</text>
-            <rect x="728" y="392" width="232" height="22" fill="#09090B" fillOpacity="0.52" />
-            <text x="738" y="407">MASİF CEVİZ MODÜL · 285 CM</text>
-          </g>
-        </svg>
-
-        {/* Layer 1: Stage 02 Curtain Reveal (Masif Ceviz & Salon) */}
-        <div
-          ref={stage2WrapRef}
-          className="absolute inset-0 z-10 overflow-hidden will-change-[clip-path]"
-          style={{ clipPath: 'inset(0 100% 0 0)' }}
-        >
-          <img
-            src="/images/salon-genel.jpg"
-            alt="Masif ceviz bazalı oturma grubu ve orta sehpa kompozisyonu"
-            className="h-full w-full object-cover object-center will-change-transform"
-          />
-        </div>
-        {/* Crisp Architectural Curtain Edge Line */}
-        <div
-          ref={stage2DividerRef}
-          className="pointer-events-none absolute top-0 bottom-0 z-20 w-px bg-[#C5A072]/80"
-          style={{ opacity: 0, left: '0%' }}
-        />
-
-        {/* Layer 2: Stage 03 Vertical Curtain Reveal (Konyak Deri, Yemek & TV Sistemi) */}
-        <div
-          ref={stage3WrapRef}
-          className="absolute inset-0 z-20 overflow-hidden will-change-[clip-path]"
-          style={{ clipPath: 'inset(100% 0 0 0)' }}
-        >
-          <img
-            src="/images/yemek-tv-genis.jpg"
-            alt="Konyak deri koltuk, oval yemek masası ve mimari TV duvar ünitesi"
-            className="h-full w-full object-cover object-center will-change-transform"
-          />
-        </div>
-
-        {/* Layer 3: Stage 04 Final Panorama Reveal */}
-        <div
-          ref={stage4WrapRef}
-          className="absolute inset-0 z-30 overflow-hidden will-change-opacity"
-          style={{ opacity: 0 }}
-        >
-          <img
-            src="/images/showroom-panorama.jpg"
-            alt="Holz Concept panoramik showroom akşam görünümü"
-            className="h-full w-full object-cover object-center will-change-transform"
-          />
-        </div>
-
-        {/* Dynamic Dusk Lighting & Editorial Readability Scrims */}
-        <div
-          ref={duskOverlayRef}
-          className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-tr from-[#0B0D14]/80 via-[#12100E]/20 to-[#2B1F14]/25"
-          style={{ opacity: 0.15 }}
-        />
-        <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-b from-zinc-950/60 via-zinc-950/15 to-zinc-950/90" />
-
-        {/* Foreground Editorial Hero HUD */}
-        <div className="relative z-40 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-24 pt-24 sm:px-6 sm:pb-16 lg:px-8 lg:pb-16">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            {/* Bottom-Left: Stage Caption, Stacked Display Headline & Metrics */}
-            <div className="max-w-2xl">
-              {/* Crisp Architectural Stage Indicator (no rounded pill badge) */}
-              <div className="mb-5 inline-flex items-center gap-3 border-l-2 border-[#C5A072] bg-zinc-950/55 px-3.5 py-2 backdrop-blur-md">
-                <span className="font-display text-xs font-semibold tracking-[0.2em] text-[#C5A072]">
-                  {stage.index} / 04
-                </span>
-                <span className="h-3 w-px bg-white/25" aria-hidden="true" />
-                <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-white/90">
-                  {stage.code}
-                </span>
-              </div>
-
-              {/* Bold Stacked Architectural Display Typography */}
-              <h1
-                key={stage.index}
-                className="font-display text-[2.5rem] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.5rem]"
-              >
-                {stage.headlineLines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </h1>
-
-              {/* Crisp Supporting Statement */}
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-200/90 sm:text-base font-normal">
-                {stage.caption}
-              </p>
-
-              {/* Two Architectural Stat Blocks (Mirroring the Reference Lockup) */}
-              <div className="mt-7 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-white/15 pt-5">
-                <div>
-                  <div className="font-display text-2xl font-bold tracking-tight text-white sm:text-[28px]">
-                    {SITE_INFO.googleRating} / 5
-                  </div>
-                  <div className="mt-0.5 text-[10.5px] font-medium tracking-[0.18em] uppercase text-zinc-300/80">
-                    Google Müşteri Puanı ({SITE_INFO.googleReviewCount} Yorum)
-                  </div>
-                </div>
-
-                <div className="hidden h-9 w-px bg-white/15 sm:block" aria-hidden="true" />
-
-                <div>
-                  <div className="font-display text-2xl font-bold tracking-tight text-white sm:text-[28px]">
-                    ANKARA SİTELER
-                  </div>
-                  <div className="mt-0.5 text-[10.5px] font-medium tracking-[0.18em] uppercase text-zinc-300/80">
-                    {stage.spec}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom-Right: High-Contrast CTA Pair & Secondary Link */}
-            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end">
-              <div className="flex items-center gap-2.5">
-                <a
-                  href="#iletisim"
-                  className="inline-flex items-center justify-center bg-white px-7 py-4 text-xs font-semibold tracking-[0.16em] uppercase text-zinc-950 transition-colors duration-200 hover:bg-stone-200 whitespace-nowrap"
-                >
-                  Showroom Randevusu
-                </a>
-                <a
-                  href="#urunler"
-                  aria-label="Koleksiyonu Keşfet"
-                  className="inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center border border-white/35 bg-zinc-950/45 text-white backdrop-blur-md transition-all duration-200 hover:border-white hover:bg-white hover:text-zinc-950"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-
-              <a
-                href="#urunler"
-                className="text-[11px] font-medium tracking-[0.2em] uppercase text-white/75 transition-colors hover:text-[#C5A072] whitespace-nowrap"
-              >
-                Koleksiyonları İncele
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Architectural Stage Rail (Desktop) */}
-        <div className="hidden lg:flex absolute right-8 top-1/2 z-40 -translate-y-1/2 flex-col items-end gap-4">
-          <div className="relative h-28 w-px bg-white/20 overflow-hidden mr-1.5">
+          return (
             <div
-              ref={progressBarRef}
-              className="absolute inset-x-0 top-0 h-full origin-top bg-[#C5A072]"
-              style={{ transform: 'scaleY(0.06)' }}
-            />
-          </div>
-          <div className="flex flex-col gap-2">
-            {HERO_STAGES.map((item, idx) => (
-              <button
-                key={item.index}
-                type="button"
-                onClick={() => scrollToStage(idx)}
-                className={`group flex items-center gap-2 text-right font-display text-[11px] tracking-[0.18em] transition-colors cursor-pointer ${
-                  activeStage === idx
-                    ? 'font-bold text-[#C5A072]'
-                    : 'font-medium text-white/45 hover:text-white/90'
-                }`}
-                aria-label={`Aşama ${item.index}: ${item.code}`}
+              key={zone.id}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                isActiveZone ? 'opacity-100' : 'pointer-events-none opacity-0'
+              }`}
+            >
+              <div
+                className="relative h-full w-full will-change-transform"
+                style={{
+                  transformOrigin: diveOrigin,
+                  transform: transformStyle,
+                  transition:
+                    mode === 'diving'
+                      ? 'transform 820ms cubic-bezier(0.22, 1, 0.36, 1)'
+                      : 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
               >
-                <span
-                  className={`h-px transition-all duration-300 ${
-                    activeStage === idx ? 'w-5 bg-[#C5A072]' : 'w-2 bg-white/30 group-hover:w-3.5'
+                <img
+                  src={zone.image}
+                  alt={zone.alt}
+                  className={`h-full w-full object-cover object-center ${
+                    isActiveZone && mode === 'loop' ? 'animate-drone-drift' : ''
                   }`}
                 />
-                <span>{item.index}</span>
-              </button>
-            ))}
-          </div>
-          {/* Minimal Scroll Cue tucked cleanly beneath stage rail (zero overlap with bottom metrics) */}
-          <div
-            ref={scrollCueRef}
-            className="pointer-events-none mt-4 flex flex-col items-end gap-2"
-          >
-            <span className="relative mr-1.5 h-8 w-px overflow-hidden bg-white/25">
-              <span className="animate-scroll-line absolute inset-x-0 top-0 h-full bg-[#C5A072]" />
-            </span>
-            <span className="text-[9.5px] font-medium tracking-[0.22em] uppercase text-white/65">
-              Kaydır
-            </span>
+
+                {/* Spatial Clickable Product Hotspots Directly on Real Furniture! */}
+                {isActiveZone && mode === 'loop' && (
+                  <div className="absolute inset-0 z-30">
+                    {zoneProducts.map((product) => {
+                      const isHovered = hoveredHotspotId === product.id
+                      return (
+                        <button
+                          key={product.id}
+                          type="button"
+                          onClick={() => flyToProduct(product)}
+                          onMouseEnter={() => setHoveredHotspotId(product.id)}
+                          onMouseLeave={() => setHoveredHotspotId(null)}
+                          style={{
+                            left: `${product.hotspot.x}%`,
+                            top: `${product.hotspot.y}%`,
+                          }}
+                          aria-label={`${product.name} — ${product.price} — Yakınlaş`}
+                          className="group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center focus:outline-none cursor-pointer"
+                        >
+                          {/* Subtle Architectural Radar Reticle */}
+                          <span className="relative flex h-9 w-9 items-center justify-center sm:h-11 sm:w-11">
+                            <span className="absolute inset-0 border border-[#C5A072]/75 animate-ping [animation-duration:2.6s]" />
+                            <span className="relative flex h-7 w-7 items-center justify-center border border-white/85 bg-zinc-950/75 text-white backdrop-blur-md transition-all duration-200 group-hover:scale-110 group-hover:border-[#C5A072] group-hover:bg-[#C5A072] group-hover:text-zinc-950 sm:h-8 sm:w-8">
+                              <Crosshair className="h-3.5 w-3.5" />
+                            </span>
+                          </span>
+
+                          {/* Crisp Product Name & Price Label Directly Over the Piece */}
+                          <span
+                            className={`mt-1.5 flex items-center gap-1.5 border px-2 py-1 text-left backdrop-blur-md transition-all duration-200 whitespace-nowrap sm:gap-2 sm:px-2.5 ${
+                              isHovered
+                                ? 'border-[#C5A072] bg-zinc-950/95 text-white scale-105'
+                                : 'border-white/25 bg-zinc-950/80 text-white/95'
+                            }`}
+                          >
+                            <span className="hidden sm:inline font-display text-[11px] font-semibold tracking-wide">
+                              {product.name}
+                            </span>
+                            <span className="hidden sm:inline h-3 w-px bg-white/25" aria-hidden="true" />
+                            <span className="font-display text-[10.5px] font-bold text-[#C5A072] sm:text-[11px]">
+                              {product.price}
+                            </span>
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* ================================================================ */}
+      {/* LAYER 3: FOCUSED CLOSE-UP PRODUCT REVEAL AFTER DRONE DIVE        */}
+      {/* ================================================================ */}
+      {focusedProduct && activeAngle && (
+        <div
+          className={`absolute inset-0 z-30 bg-zinc-950 transition-opacity duration-500 ${
+            mode === 'focused' ? 'opacity-100' : 'pointer-events-none opacity-0'
+          }`}
+        >
+          {/* Full-Bleed Crisp Product Close-Up (Smart framing for portrait vs landscape shots!) */}
+          <div className="relative h-full w-full overflow-hidden">
+            {activeAngle.portrait ? (
+              <>
+                <img
+                  src={activeAngle.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-2xl"
+                />
+                <img
+                  src={activeAngle.image}
+                  alt={`${focusedProduct.name} — ${activeAngle.label}`}
+                  className="relative z-10 mx-auto h-full w-auto max-w-full object-contain py-20 pb-48 lg:py-24 lg:pb-24"
+                />
+              </>
+            ) : (
+              <img
+                src={activeAngle.image}
+                alt={`${focusedProduct.name} — ${activeAngle.label}`}
+                className="h-full w-full object-cover object-center animate-product-focus"
+              />
+            )}
           </div>
         </div>
+      )}
+
+      {/* Atmospheric Readability Gradient Scrims */}
+      <div className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-b from-zinc-950/65 via-transparent to-zinc-950/90" />
+
+      {/* ================================================================ */}
+      {/* FOREGROUND DRONE HUD & INTERACTIVE CONTROLS                      */}
+      {/* pointer-events-none on wrapper so ALL showroom hotspots stay 100% clickable! */}
+      {/* ================================================================ */}
+      <div className="pointer-events-none relative z-40 mx-auto flex h-full max-w-7xl flex-col justify-between px-4 pb-16 pt-24 sm:px-6 sm:pb-6 lg:px-8">
+        {/* TOP HUD BAR: Drone Flight Telemetry & Quick Mode Switcher */}
+        <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-2.5">
+          <div className="inline-flex items-center gap-2.5 border-l-2 border-[#C5A072] bg-zinc-950/75 px-3 py-2 backdrop-blur-md">
+            <span className="h-2 w-2 shrink-0 bg-[#C5A072] animate-pulse" aria-hidden="true" />
+            <span className="font-display text-[10.5px] font-semibold tracking-[0.18em] uppercase text-white sm:text-[11px]">
+              {mode === 'entry' && 'DRON GİRİŞİ · SHOWROOMA GİRİLİYOR'}
+              {mode === 'loop' &&
+                `DRON TURU · ${currentZone.code}/03 · ${currentZone.title}`}
+              {mode === 'diving' &&
+                `DRON YAKLAŞIYOR · ${focusedProduct?.name ?? ''}`}
+              {mode === 'focused' &&
+                `ÜRÜN YAKIN PLAN · ${focusedProduct?.category ?? ''}`}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {mode === 'focused' && (
+              <button
+                type="button"
+                onClick={pullBackToShowroom}
+                className="inline-flex items-center gap-1.5 border border-white/35 bg-zinc-950/80 px-3.5 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-white backdrop-blur-md transition-colors hover:bg-white hover:text-zinc-950 whitespace-nowrap cursor-pointer"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Showroom’a Dön</span>
+              </button>
+            )}
+
+            {mode === 'entry' ? (
+              <button
+                type="button"
+                onClick={() => setMode('loop')}
+                className="inline-flex items-center gap-1.5 border border-white/35 bg-zinc-950/75 px-3.5 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-zinc-950 whitespace-nowrap cursor-pointer"
+              >
+                <span>Ürün Turuna Geç</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={replayDroneEntry}
+                className="inline-flex items-center gap-1.5 border border-white/25 bg-zinc-950/75 px-3 py-2 text-[10.5px] font-semibold tracking-[0.14em] uppercase text-white/90 backdrop-blur-md transition-colors hover:border-[#C5A072] hover:text-white whitespace-nowrap cursor-pointer sm:text-[11px]"
+              >
+                <RotateCcw className="h-3.5 w-3.5 text-[#C5A072]" />
+                <span>Dron Girişini İzle</span>
+              </button>
+            )}
+
+            {mode === 'loop' && (
+              <div className="flex items-center border border-white/25 bg-zinc-950/75 backdrop-blur-md">
+                {DRONE_ZONES.map((z, idx) => (
+                  <button
+                    key={z.id}
+                    type="button"
+                    onClick={() => setZoneIndex(idx)}
+                    className={`px-2.5 py-2 font-display text-[10.5px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer whitespace-nowrap sm:px-3 sm:text-[11px] ${
+                      zoneIndex === idx
+                        ? 'bg-white text-zinc-950'
+                        : 'text-white/75 hover:text-white'
+                    }`}
+                  >
+                    {z.code}
+                    <span className="hidden md:inline"> · {z.title.split(' ')[0]}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* BOTTOM HUD AREA: Adapts cleanly to Entry / Loop / Focused Mode */}
+        {mode === 'focused' && focusedProduct ? (
+          /* ---- FOCUSED PRODUCT PRICE & SPECS SHOWCASE ---- */
+          <div className="pointer-events-auto flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-5">
+            <div className="max-h-[44vh] overflow-y-auto max-w-xl border border-white/15 bg-zinc-950/85 p-4 backdrop-blur-md sm:max-h-none sm:p-7">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/10 pb-3.5">
+                <div>
+                  <div className="font-display text-[11px] font-semibold tracking-[0.22em] uppercase text-[#C5A072]">
+                    {focusedProduct.code} · {focusedProduct.category}
+                  </div>
+                  <h1 className="mt-1 font-display text-xl font-bold tracking-tight text-white sm:text-3xl">
+                    {focusedProduct.name}
+                  </h1>
+                </div>
+                <div className="text-left sm:text-right">
+                  <div className="font-display text-2xl font-extrabold tracking-tight text-[#C5A072] sm:text-3xl">
+                    {focusedProduct.price}
+                  </div>
+                  <div className="text-[10px] tracking-[0.12em] uppercase text-zinc-400">
+                    Örnek Showroom Fiyatı
+                  </div>
+                </div>
+              </div>
+
+              <p className="mt-3.5 text-sm leading-relaxed text-zinc-200">
+                {focusedProduct.description}
+              </p>
+
+              <div className="mt-3.5 grid grid-cols-1 gap-2 border-t border-white/10 pt-3 text-xs text-zinc-300 sm:grid-cols-2">
+                <div>
+                  <span className="text-zinc-500 uppercase tracking-wider text-[10px] block">
+                    Ölçü
+                  </span>
+                  {focusedProduct.dimensions}
+                </div>
+                <div>
+                  <span className="text-zinc-500 uppercase tracking-wider text-[10px] block">
+                    Malzeme
+                  </span>
+                  {focusedProduct.materials}
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={pullBackToShowroom}
+                  className="inline-flex items-center gap-2 border border-white/30 bg-white/10 px-3.5 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-zinc-950 cursor-pointer whitespace-nowrap"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>Geri Çekil</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleProductInquiry(focusedProduct)}
+                  className="inline-flex items-center gap-2 bg-white px-4 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-zinc-950 transition-colors hover:bg-stone-200 cursor-pointer whitespace-nowrap"
+                >
+                  <span>Bilgi &amp; Teklif Al</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => flyToAdjacentProduct(1)}
+                  className="inline-flex items-center gap-1.5 border border-[#C5A072]/60 px-3.5 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#C5A072] transition-colors hover:bg-[#C5A072] hover:text-zinc-950 cursor-pointer whitespace-nowrap"
+                >
+                  <span>Sonraki Ürün</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Multi-Angle Close-Up Switcher */}
+            <div className="flex flex-col items-start gap-2 lg:items-end">
+              <div className="text-[10.5px] font-semibold tracking-[0.2em] uppercase text-zinc-300">
+                Ürün Açıları ({activeAngleIdx + 1} / {focusedProduct.angles.length})
+              </div>
+              <div className="flex max-w-full gap-2 overflow-x-auto pb-1">
+                {focusedProduct.angles.map((angle, idx) => (
+                  <button
+                    key={angle.image}
+                    type="button"
+                    onClick={() => setActiveAngleIdx(idx)}
+                    className={`group relative shrink-0 overflow-hidden border transition-all cursor-pointer ${
+                      activeAngleIdx === idx
+                        ? 'border-[#C5A072] ring-1 ring-[#C5A072]'
+                        : 'border-white/25 opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={angle.image}
+                      alt={angle.label}
+                      className="h-14 w-20 object-cover sm:h-16 sm:w-24"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-zinc-950/80 px-1 py-0.5 text-[9px] font-medium text-white truncate">
+                      {angle.label}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* ---- ENTRY & COMPACT UNOBSTRUCTED LOOP CONSOLE ---- */
+          <div className="pointer-events-auto flex flex-col gap-3.5">
+            {/* Full Editorial Welcome Headline ONLY during Drone Entry (keeps Loop Mode 100% open for clicking furniture!) */}
+            {mode === 'entry' && (
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-2xl">
+                  <h1 className="font-display text-3xl font-extrabold uppercase leading-[0.98] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.5rem]">
+                    HOLZ CONCEPT.
+                    <span className="block text-[#C5A072]">SHOWROOMA HOŞ GELDİNİZ.</span>
+                  </h1>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-200/90 sm:text-[15px]">
+                    Dron kameramızla Ankara Siteler Karacakaya Caddesi showroom’umuza giriş yapıyorsunuz.
+                    İstediğiniz an aşağıdaki ürünlere tıklayarak yakından inceleyebilirsiniz.
+                  </p>
+
+                  <div className="mt-4 max-w-sm">
+                    <div className="flex items-center justify-between text-[10px] font-medium tracking-[0.18em] uppercase text-zinc-300">
+                      <span>Showroom Giriş Uçuşu</span>
+                      <span>%{Math.round(entryProgress * 100)}</span>
+                    </div>
+                    <div className="mt-1.5 h-0.5 w-full bg-white/20 overflow-hidden">
+                      <div
+                        className="h-full bg-[#C5A072] transition-[width] duration-150"
+                        style={{ width: `${Math.round(entryProgress * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <a
+                    href="#iletisim"
+                    className="inline-flex items-center justify-center bg-white px-5 py-3 text-xs font-semibold tracking-[0.15em] uppercase text-zinc-950 transition-colors hover:bg-stone-200 whitespace-nowrap"
+                  >
+                    Showroom Randevusu
+                  </a>
+                  <a
+                    href="#urunler"
+                    className="inline-flex items-center gap-2 border border-white/35 bg-zinc-950/60 px-4 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-zinc-950 whitespace-nowrap"
+                  >
+                    <span>Koleksiyonlar</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {/* Compact Docked Interactive Product Loop Strip (Zero Hotspot Overlap!) */}
+            <div className="border border-white/15 bg-zinc-950/75 p-3 backdrop-blur-md sm:p-3.5">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-semibold tracking-[0.16em] uppercase text-zinc-200">
+                <span className="inline-flex items-center gap-2">
+                  <Play className="h-3 w-3 shrink-0 fill-current text-[#C5A072]" />
+                  <span>
+                    {mode === 'loop'
+                      ? 'Ürüne Tıklayın — Dron Yaklaşıp Fiyat & Detay Göstersin'
+                      : `Ürün Seçin — Dron Üzerine Yaklaşsın (${DRONE_PRODUCTS.length} Ürün)`}
+                  </span>
+                </span>
+
+                {mode === 'loop' && (
+                  <div className="hidden sm:flex items-center gap-2">
+                    <a
+                      href="#iletisim"
+                      className="bg-white px-3.5 py-1.5 text-[10.5px] font-semibold tracking-[0.14em] uppercase text-zinc-950 transition-colors hover:bg-stone-200 whitespace-nowrap"
+                    >
+                      Randevu Al
+                    </a>
+                    <a
+                      href="#urunler"
+                      className="inline-flex items-center gap-1 border border-white/30 px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:border-white hover:bg-white hover:text-zinc-950 whitespace-nowrap"
+                    >
+                      <span>Koleksiyonlar</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-thin">
+                {DRONE_PRODUCTS.map((product) => {
+                  const inCurrentZone = mode === 'loop' && product.zoneIndex === zoneIndex
+                  return (
+                    <button
+                      key={product.id}
+                      type="button"
+                      onClick={() => flyToProduct(product)}
+                      className={`group flex shrink-0 items-center gap-2.5 border px-2 py-1.5 text-left transition-all cursor-pointer sm:gap-3 sm:px-2.5 sm:py-2 ${
+                        inCurrentZone
+                          ? 'border-[#C5A072]/85 bg-zinc-900/90 text-white hover:bg-zinc-800'
+                          : 'border-white/15 bg-zinc-950/65 text-white/80 hover:border-white/50 hover:text-white'
+                      }`}
+                    >
+                      <img
+                        src={product.thumbnail}
+                        alt={product.name}
+                        className="h-9 w-12 shrink-0 object-cover sm:h-10 sm:w-14"
+                      />
+                      <div className="pr-1">
+                        <div className="font-display text-[10.5px] font-semibold leading-tight text-white whitespace-nowrap sm:text-[11px]">
+                          {product.name}
+                        </div>
+                        <div className="mt-0.5 flex items-center gap-1.5 text-[10px] sm:text-[10.5px]">
+                          <span className="font-display font-bold text-[#C5A072]">
+                            {product.price}
+                          </span>
+                          <span className="text-zinc-400 whitespace-nowrap">
+                            · Yakınlaş
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

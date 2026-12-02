@@ -1,10 +1,10 @@
-import { Star } from 'lucide-react'
-import { REVIEWS, SITE_INFO } from '../data/siteData'
+import { ArrowUpRight, Star } from 'lucide-react'
+import { GOOGLE_REVIEWS, SITE_INFO } from '../data/siteData'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
 export function ReviewRiver() {
   const { ref, visible } = useScrollReveal<HTMLElement>()
-  const doubledReviews = [...REVIEWS, ...REVIEWS]
+  const riverItems = [...GOOGLE_REVIEWS, ...GOOGLE_REVIEWS]
 
   return (
     <section
@@ -20,42 +20,57 @@ export function ReviewRiver() {
         >
           <div className="max-w-2xl">
             <p className="font-display text-xs font-semibold tracking-[0.24em] uppercase text-[#C5A072]">
-              Müşteri &amp; Mimar Değerlendirmeleri
+              Doğrulanmış Google Haritalar Yorumları
             </p>
             <h2 className="mt-3.5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Teslim edilen projelerden gerçek deneyimler.
+              Müşterilerimizin gerçek Google değerlendirmeleri.
             </h2>
           </div>
 
           {/* Crisp Editorial Google Score Lockup */}
-          <div className="flex items-center gap-5 border-l border-white/15 pl-5">
-            <div className="font-display text-4xl font-bold tracking-tight text-white">
-              {SITE_INFO.googleRating}
-            </div>
-            <div>
-              <div className="flex items-center gap-0.5 text-[#C5A072]" aria-label="5 üzerinden 4.8 yıldız">
-                {[0, 1, 2, 3, 4].map((idx) => (
-                  <Star key={idx} className="h-3.5 w-3.5 fill-current" />
-                ))}
+          <div className="flex flex-wrap items-center gap-6 border-l border-white/15 pl-5">
+            <div className="flex items-center gap-4">
+              <div className="font-display text-4xl font-bold tracking-tight text-white">
+                {SITE_INFO.googleRating}
               </div>
-              <div className="mt-1 text-xs tracking-wide text-zinc-400">
-                Google Haritalar · {SITE_INFO.googleReviewCount} değerlendirme
+              <div>
+                <div
+                  className="flex items-center gap-0.5 text-[#C5A072]"
+                  aria-label="5 üzerinden 4.8 yıldız"
+                >
+                  {[0, 1, 2, 3, 4].map((idx) => (
+                    <Star key={idx} className="h-3.5 w-3.5 fill-current" />
+                  ))}
+                </div>
+                <div className="mt-1 text-xs tracking-wide text-zinc-400">
+                  Google Haritalar · {SITE_INFO.googleReviewCount} gerçek yorum
+                </div>
               </div>
             </div>
+
+            <a
+              href={SITE_INFO.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border border-white/20 px-4 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:border-[#C5A072] hover:text-[#C5A072] whitespace-nowrap"
+            >
+              <span>Google’da Gör</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Continuous Right-to-Left River */}
+      {/* Continuous Right-to-Left Flowing Review River */}
       <div className="relative mt-12">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-zinc-950 to-transparent sm:w-28" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-zinc-950 to-transparent sm:w-28" />
 
         <div className="animate-river-continuous gap-6 px-3">
-          {doubledReviews.map((review, index) => (
+          {riverItems.map((review, index) => (
             <article
               key={`${review.id}-${index}`}
-              className="flex w-[320px] shrink-0 flex-col justify-between border border-white/10 bg-zinc-900/65 p-7 sm:w-[390px]"
+              className="flex w-[320px] shrink-0 flex-col justify-between border border-white/10 bg-zinc-900/70 p-7 sm:w-[400px]"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
@@ -64,21 +79,29 @@ export function ReviewRiver() {
                       <Star key={starIdx} className="h-3.5 w-3.5 fill-current" />
                     ))}
                   </div>
-                  <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-zinc-400">
-                    {review.project}
+                  <span className="text-[10.5px] font-medium tracking-[0.12em] uppercase text-zinc-400">
+                    {review.date}
                   </span>
                 </div>
 
-                <p className="mt-5 text-sm leading-relaxed text-zinc-200">
+                <p className="mt-5 text-sm leading-relaxed text-zinc-100 line-clamp-6">
                   “{review.text}”
                 </p>
+
+                {review.translation && (
+                  <p className="mt-2.5 border-l border-[#C5A072]/50 pl-3 text-xs italic leading-relaxed text-zinc-400">
+                    {review.translation}
+                  </p>
+                )}
               </div>
 
-              <div className="mt-7 border-t border-white/10 pt-4">
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
                 <div className="font-display text-sm font-semibold text-white">
                   {review.author}
                 </div>
-                <div className="mt-0.5 text-xs text-zinc-400">{review.role}</div>
+                <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#C5A072]">
+                  Google Yorumu
+                </span>
               </div>
             </article>
           ))}

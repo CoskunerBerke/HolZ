@@ -16,7 +16,7 @@ export function ContactSection({ prefilledNote = '' }: ContactSectionProps) {
 
   useEffect(() => {
     if (prefilledNote) {
-      setMessage(`${prefilledNote} koleksiyonu hakkında ölçü ve fiyat bilgisi almak istiyorum.`)
+      setMessage(`${prefilledNote} hakkında ölçü ve güncel fiyat bilgisi almak istiyorum.`)
       setSubmitted(false)
     }
   }, [prefilledNote])
