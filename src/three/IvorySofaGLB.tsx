@@ -92,11 +92,11 @@ export function IvorySofaGLB({
           if (leatherTint) {
             mat.color.copy(leatherTint)
           } else {
-            mat.color.set('#FFFFFF')
+            mat.color.set('#B5764A')
           }
-          mat.roughness = 0.36
-          mat.metalness = 0.02
-          mat.envMapIntensity = 0.55
+          mat.roughness = 0.42
+          mat.metalness = 0.0
+          mat.envMapIntensity = 0.22
           mat.needsUpdate = true
         } else if (mat.name === 'Dark bronze | blade feet') {
           mat.metalness = 0.85
