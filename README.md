@@ -1,13 +1,12 @@
-# Holz Concept — 3D İnteraktif Showroom & Kurumsal Web Sitesi
+# Holz Concept — Kurumsal Showroom & 3D Ürün Stüdyosu
 
-Ankara Siteler (**Altınpark, Karacakaya Cd. No:174, 06160 Altındağ / Ankara**) merkezli **Holz Concept** (`Mimarlık · Üretim · Proje · Tasarım`) için geliştirilmiş gerçek zamanlı **Three.js / React Three Fiber 3D WebGL Showroom** ve kurumsal vitrin.
+Ankara Siteler (**Altınpark, Karacakaya Cd. No:174, 06160 Altındağ / Ankara**) merkezli **Holz Concept** (`Mimarlık · Üretim · Proje · Tasarım`) için geliştirilmiş yüksek çözünürlüklü animasyonlu showroom vitrini ve gerçek fotoğraf dokulu 3D ürün stüdyosu.
 
 ## Öne Çıkan Özellikler
-- **Gerçek Zamanlı 3D Mimari Showroom & 3D Dron Girişi:** Cam giriş kapılarının 3D açılmasıyla birlikte showroom içine süzülen 60fps `CatmullRomCurve3` 3D dron uçuşu, ardından tüm 3D mobilyalar etrafında kesintisiz 3D dron yörüngesi.
-- **8 Adet Etkileşimli 3D Mobilya Modeli (PBR Malzemeler):** Masif ceviz dokusu, Calacatta mermer zemin, dokuma bukle kumaş, konyak hakiki deri, doğal traverten taş, fırçalı pirinç ve füme cam materyallerle modellenmiş 8 gerçek showroom parçası.
-- **Tıklayınca 3D Yaklaşma, 360° Çevirme & Canlı Renk Seçici:** Herhangi bir 3D mobilyaya tıklandığında kamera pürüzsüzce ürüne uçar, 360° `OrbitControls` açılır, canlı kumaş/deri/ahşap renkleri 3D üzerinde anında denenebilir, örnek fiyat ve gerçek showroom fotoğrafları karşılaştırılabilir.
-- **Koleksiyon 3D Stüdyosu (`#urunler`):** 01–06 koleksiyon kartlarının her biri kendi 360° stüdyo aydınlatmalı 3D ürün modeli ve yüksek çözünürlüklü showroom fotoğraflarını sunar.
-- **Gerçek Google Haritalar Yorum Nehri (`#yorumlar`):** HOLZ Google Haritalar kaydındaki (`4.8 / 5`, 29 değerlendirme) gerçek müşteri yorumları sağdan sola kesintisiz akan nehir olarak sunulur.
+- **Animasyonlu Mimari Showroom Hero (`Framer Motion`):** Rötuşlanmış yüksek çözünürlüklü gerçek showroom kareleri arasında pürüzsüz sahne geçişleri, maskeli editoryal tipografi ve doğrudan mobilyaların üzerinde duran etkileşimli `+` ürün noktaları.
+- **Gerçek Fotoğraf Dokulu 3D Ürün Stüdyosu (`Three.js` + `React Three Fiber`):** Gerçek 1600×1200 ürün fotoğraflarından çıkarılan `diffuse + Sobel normal` PBR dokularla ve yüksek poligonlu yumuşak kıvrımlı minder/kapitone geometrileriyle modellenmiş 8 adet 360° 3D mobilya modeli (`#studyo-3d`), canlı doku seçici ve gün ışığı/gece stüdyo aydınlatma anahtarı.
+- **Koleksiyon Grupları (`01–06`) & Gerçek Fotoğraf Karşılaştırması:** Animasyonlu kategori filtreleri, hover açı geçişi ve her kart için 3D Model + gerçek showroom fotoğrafları detay penceresi.
+- **Gerçek Google Haritalar Yorum Nehri (`#yorumlar`):** HOLZ Google Haritalar kaydındaki (`4.8 / 5`, 29 değerlendirme) 14 gerçek müşteri yorumu sağdan sola kesintisiz akan nehir olarak sunulur.
 
 ## Geliştirme ve Derleme
 ```bash

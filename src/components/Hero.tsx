@@ -1,458 +1,499 @@
-import { useCallback, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, Box, Image as ImageIcon, Plus, X } from 'lucide-react'
 import {
-  ArrowLeft,
-  ArrowRight,
-  Box,
-  ChevronRight,
-  Image as ImageIcon,
-  RotateCcw,
-  X,
-} from 'lucide-react'
-import {
+  HERO_SCENES,
   SHOWROOM_3D_PRODUCTS,
+  SITE_INFO,
   type Showroom3DProduct,
 } from '../data/siteData'
-import { ShowroomScene, type Showroom3DMode } from '../three/ShowroomScene'
+import { ProductStudio3D } from '../three/ProductStudio3D'
 
 interface HeroProps {
   onSelectProductForInquiry?: (text: string) => void
+  onOpenProductInStudio?: (productId: string) => void
 }
 
-export function Hero({ onSelectProductForInquiry }: HeroProps) {
-  const [mode, setMode] = useState<Showroom3DMode>('entry')
-  const [entryProgress, setEntryProgress] = useState(0)
-  const [focusedProduct, setFocusedProduct] = useState<Showroom3DProduct | null>(null)
-  const [customColors, setCustomColors] = useState<Record<string, string>>({})
-  const [showRealPhotos, setShowRealPhotos] = useState(false)
-  const [activePhotoIdx, setActivePhotoIdx] = useState(0)
+const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
-  const handleEntryComplete = useCallback(() => {
-    setEntryProgress(1)
-    setMode('loop')
-  }, [])
+export function Hero({
+  onSelectProductForInquiry,
+  onOpenProductInStudio,
+}: HeroProps) {
+  const [sceneIdx, setSceneIdx] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [hoveredHotspotId, setHoveredHotspotId] = useState<string | null>(null)
+  const [activeProduct, setActiveProduct] = useState<Showroom3DProduct | null>(null)
+  const [modalTab, setModalTab] = useState<'3d' | 'photos'>('3d')
+  const [modalPhotoIdx, setModalPhotoIdx] = useState(0)
+  const [swatchHex, setSwatchHex] = useState<string | undefined>(undefined)
 
-  const handleEntryProgress = useCallback((p: number) => {
-    setEntryProgress((prev) => (Math.abs(p - prev) > 0.02 || p >= 1 ? p : prev))
-  }, [])
+  useEffect(() => {
+    if (paused || activeProduct) return
+    const timer = window.setInterval(() => {
+      setSceneIdx((prev) => (prev + 1) % HERO_SCENES.length)
+    }, 7500)
+    return () => window.clearInterval(timer)
+  }, [paused, activeProduct])
 
-  const flyToProduct = useCallback((product: Showroom3DProduct) => {
-    setFocusedProduct(product)
-    setShowRealPhotos(false)
-    setActivePhotoIdx(0)
-    setMode('focused')
-  }, [])
+  const currentScene = HERO_SCENES[sceneIdx]
 
-  const pullBackToShowroom = () => {
-    setFocusedProduct(null)
-    setShowRealPhotos(false)
-    setMode('loop')
+  const openHotspotProduct = (productId: string) => {
+    const found = SHOWROOM_3D_PRODUCTS.find((p) => p.id === productId)
+    if (!found) return
+    setActiveProduct(found)
+    setModalTab('3d')
+    setModalPhotoIdx(0)
+    setSwatchHex(found.swatches[0]?.hex)
   }
 
-  const replayDroneEntry = () => {
-    setFocusedProduct(null)
-    setShowRealPhotos(false)
-    setEntryProgress(0)
-    setMode('entry')
+  const handleInquiry = (product: Showroom3DProduct) => {
+    setActiveProduct(null)
+    onSelectProductForInquiry?.(`${product.name} (${product.price})`)
+    document.getElementById('iletisim')?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const flyToAdjacentProduct = (delta: number) => {
-    if (!focusedProduct) return
-    const idx = SHOWROOM_3D_PRODUCTS.findIndex((p) => p.id === focusedProduct.id)
-    const nextIdx = (idx + delta + SHOWROOM_3D_PRODUCTS.length) % SHOWROOM_3D_PRODUCTS.length
-    flyToProduct(SHOWROOM_3D_PRODUCTS[nextIdx])
-  }
-
-  const handleSelectSwatch = (productId: string, hex: string) => {
-    setCustomColors((prev) => ({ ...prev, [productId]: hex }))
-  }
-
-  const handleProductInquiry = (product: Showroom3DProduct) => {
-    if (onSelectProductForInquiry) {
-      onSelectProductForInquiry(`${product.name} (${product.price})`)
+  const jumpTo3DStudio = () => {
+    if (activeProduct) {
+      onOpenProductInStudio?.(activeProduct.id)
+      setActiveProduct(null)
     }
-    const contactEl = document.getElementById('iletisim')
-    if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById('studyo-3d')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   const activePhoto =
-    focusedProduct && showRealPhotos
-      ? focusedProduct.realPhotos[activePhotoIdx] ?? focusedProduct.realPhotos[0]
+    activeProduct && modalTab === 'photos'
+      ? activeProduct.realPhotos[modalPhotoIdx] ?? activeProduct.realPhotos[0]
       : null
 
   return (
     <section
       id="top"
-      aria-label="Holz Concept 3D İnteraktif Dron Showroom"
-      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-[#0E0E0D] text-white"
+      aria-label="Holz Concept Mimari Showroom Vitrini"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative h-[100svh] min-h-[650px] w-full overflow-hidden bg-zinc-950 text-white"
     >
       {/* ==================================================================== */}
-      {/* FULL-SCREEN 60FPS REAL-TIME 3D WEBGL ARCHITECTURAL SHOWROOM          */}
+      {/* CINEMATIC ANIMATED SHOWROOM PHOTOGRAPHY LAYER (ARCHITECTURAL DIGEST) */}
       {/* ==================================================================== */}
-      <div className="absolute inset-0 z-10">
-        <ShowroomScene
-          mode={mode}
-          focusedProduct={focusedProduct}
-          customColors={customColors}
-          onEntryComplete={handleEntryComplete}
-          onEntryProgress={handleEntryProgress}
-          onSelectProduct={flyToProduct}
-        />
+      <AnimatePresence mode="sync">
+        <motion.div
+          key={currentScene.id}
+          initial={{ opacity: 0, scale: 1.09 }}
+          animate={{ opacity: 1, scale: 1.0 }}
+          exit={{ opacity: 0, scale: 1.03 }}
+          transition={{ duration: 1.35, ease: EASE_EDITORIAL }}
+          className="absolute inset-0 z-10"
+        >
+          <img
+            src={currentScene.image}
+            alt={currentScene.alt}
+            className="h-full w-full object-cover object-center"
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Refined Gallery Scrims Ensuring Razor-Sharp Editorial Contrast */}
+      <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-zinc-950/60 via-zinc-950/10 to-zinc-950/90" />
+      <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-zinc-950/65 via-zinc-950/15 to-transparent" />
+
+      {/* ==================================================================== */}
+      {/* INTERACTIVE CLICKABLE FURNITURE HOTSPOTS DIRECTLY ON REAL SHOWROOM   */}
+      {/* ==================================================================== */}
+      <div className="pointer-events-none absolute inset-0 z-40">
+        {currentScene.hotspots.map((spot) => {
+          const product = SHOWROOM_3D_PRODUCTS.find((p) => p.id === spot.productId)
+          if (!product) return null
+          const isHovered = hoveredHotspotId === product.id
+
+          return (
+            <motion.button
+              key={`${currentScene.id}-${product.id}`}
+              type="button"
+              initial={{ opacity: 0, scale: 0.7 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.35, ease: EASE_EDITORIAL }}
+              onClick={() => openHotspotProduct(product.id)}
+              onMouseEnter={() => setHoveredHotspotId(product.id)}
+              onMouseLeave={() => setHoveredHotspotId(null)}
+              style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+              aria-label={`${product.name} — ${product.price} — 3D ve detay incele`}
+              className="pointer-events-auto group absolute -translate-x-1/2 -translate-y-1/2 flex items-center focus:outline-none cursor-pointer"
+            >
+              {/* Minimal Architectural Bronze Target */}
+              <span className="relative flex h-8 w-8 items-center justify-center sm:h-9 sm:w-9">
+                <span className="absolute inset-0 border border-[#C5A072]/70 animate-ping [animation-duration:3s]" />
+                <span
+                  className={`relative flex h-7 w-7 items-center justify-center border backdrop-blur-md transition-all duration-300 ${
+                    isHovered
+                      ? 'scale-110 border-[#C5A072] bg-[#C5A072] text-zinc-950 rotate-45'
+                      : 'border-white/80 bg-zinc-950/70 text-white group-hover:scale-110 group-hover:border-[#C5A072] group-hover:bg-[#C5A072] group-hover:text-zinc-950'
+                  }`}
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </span>
+              </span>
+
+              {/* Clean Glass Product Tooltip (Desktop Always Subtle, Expands on Hover) */}
+              <span
+                className={`ml-2 hidden md:flex items-center gap-2 border px-2.5 py-1.5 text-left backdrop-blur-md transition-all duration-200 whitespace-nowrap ${
+                  isHovered
+                    ? 'border-[#C5A072] bg-zinc-950/95 text-white translate-x-0.5'
+                    : 'border-white/25 bg-zinc-950/72 text-white/95'
+                }`}
+              >
+                <span className="font-display text-[11px] font-semibold tracking-wide">
+                  {product.name.split(' ').slice(0, 3).join(' ')}
+                </span>
+                <span className="h-3 w-px bg-white/25" aria-hidden="true" />
+                <span className="font-display text-[11px] font-bold text-[#C5A072]">
+                  {product.price}
+                </span>
+              </span>
+            </motion.button>
+          )
+        })}
       </div>
 
-      {/* Subtle Top & Bottom Architectural Scrims for Whisper-Quiet Readability */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-32 bg-gradient-to-b from-zinc-950/75 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 bg-gradient-to-t from-zinc-950/88 via-zinc-950/35 to-transparent" />
-
       {/* ==================================================================== */}
-      {/* FOREGROUND EDITORIAL 3D DRONE HUD                                    */}
-      {/* pointer-events-none wrapper preserves 100% direct 3D drag & click!   */}
+      {/* FOREGROUND MASKED EDITORIAL HERO COMPOSITION                         */}
+      {/* pointer-events-none wrapper lets users click any furniture hotspot!  */}
       {/* ==================================================================== */}
-      <div className="pointer-events-none relative z-30 mx-auto flex h-full max-w-7xl flex-col justify-between px-4 pb-16 pt-24 sm:px-6 sm:pb-6 lg:px-8">
-        {/* TOP HUD BAR */}
-        <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-2.5">
-          <div className="inline-flex items-center gap-2.5 border-l-2 border-[#C5A072] bg-zinc-950/75 px-3.5 py-2 backdrop-blur-md">
-            <Box className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
-            <span className="font-display text-[10.5px] font-semibold tracking-[0.18em] uppercase text-white sm:text-[11px]">
-              {mode === 'entry' && '3D DRON GİRİŞİ · HOLZ SHOWROOM'}
-              {mode === 'loop' && '3D SHOWROOM DRON TURU · ÜRÜN SEÇİP YAKINLAŞIN'}
-              {mode === 'focused' &&
-                `3D ÜRÜN İNCELEME · 360° SÜRÜKLEYEREK DÖNDÜRÜN`}
+      <div className="pointer-events-none relative z-30 mx-auto flex h-full max-w-7xl flex-col justify-between px-4 pb-20 pt-24 sm:px-6 sm:pb-12 lg:px-8">
+        {/* Top Architectural Chapter Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="pointer-events-auto inline-flex items-center gap-3 border-l-2 border-[#C5A072] bg-zinc-950/60 px-3.5 py-2 backdrop-blur-md">
+            <span className="font-display text-[11px] font-semibold tracking-[0.2em] text-[#C5A072]">
+              {currentScene.index} / 03
+            </span>
+            <span className="h-3 w-px bg-white/25" aria-hidden="true" />
+            <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-white/90">
+              {currentScene.label}
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {mode === 'focused' && (
-              <button
-                type="button"
-                onClick={pullBackToShowroom}
-                className="inline-flex items-center gap-1.5 border border-white/35 bg-zinc-950/80 px-3.5 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-white backdrop-blur-md transition-colors hover:bg-white hover:text-zinc-950 whitespace-nowrap cursor-pointer"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>3D Dron Turuna Dön</span>
-              </button>
-            )}
-
-            {mode === 'entry' ? (
-              <button
-                type="button"
-                onClick={handleEntryComplete}
-                className="inline-flex items-center gap-1.5 border border-white/35 bg-zinc-950/75 px-3.5 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-zinc-950 whitespace-nowrap cursor-pointer"
-              >
-                <span>Showroom Turuna Geç</span>
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={replayDroneEntry}
-                className="inline-flex items-center gap-1.5 border border-white/25 bg-zinc-950/75 px-3 py-2 text-[10.5px] font-semibold tracking-[0.14em] uppercase text-white/90 backdrop-blur-md transition-colors hover:border-[#C5A072] hover:text-white whitespace-nowrap cursor-pointer sm:text-[11px]"
-              >
-                <RotateCcw className="h-3.5 w-3.5 text-[#C5A072]" />
-                <span>3D Girişi Tekrar İzle</span>
-              </button>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={jumpTo3DStudio}
+            className="pointer-events-auto inline-flex items-center gap-2 border border-white/25 bg-zinc-950/60 px-3.5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-white backdrop-blur-md transition-colors hover:border-[#C5A072] hover:text-[#C5A072] whitespace-nowrap cursor-pointer"
+          >
+            <Box className="h-3.5 w-3.5 text-[#C5A072]" />
+            <span>3D Ürün Stüdyosu</span>
+          </button>
         </div>
 
-        {/* BOTTOM HUD AREA */}
-        {mode === 'focused' && focusedProduct ? (
-          /* ---- FOCUSED 3D PRODUCT PANEL (PRICE + LIVE 3D SWATCHES + REAL PHOTOS) ---- */
-          <div className="pointer-events-auto flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-h-[44vh] overflow-y-auto max-w-md border border-white/15 bg-zinc-950/85 p-4 backdrop-blur-md sm:max-h-none sm:p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/10 pb-3.5">
-                <div>
-                  <div className="font-display text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#C5A072]">
-                    3D MODEL {focusedProduct.code} · {focusedProduct.category}
-                  </div>
-                  <h1 className="mt-1 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
-                    {focusedProduct.name}
-                  </h1>
-                </div>
-                <div className="text-left sm:text-right">
-                  <div className="font-display text-2xl font-extrabold tracking-tight text-[#C5A072]">
-                    {focusedProduct.price}
-                  </div>
-                  <div className="text-[10px] tracking-[0.12em] uppercase text-zinc-400">
-                    Örnek Showroom Fiyatı
-                  </div>
-                </div>
-              </div>
+        {/* Lower Editorial Lockup & Scene Switcher */}
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentScene.id}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
+              >
+                <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#D8B688]">
+                  {SITE_INFO.tagline} · Ankara Siteler
+                </p>
 
-              <p className="mt-3 text-xs leading-relaxed text-zinc-200 sm:text-sm">
-                {focusedProduct.description}
-              </p>
-
-              {/* Live 3D Material / Upholstery Swatch Configurator */}
-              <div className="mt-4 border-t border-white/10 pt-3.5">
-                <div className="text-[10px] font-semibold tracking-[0.18em] uppercase text-zinc-400">
-                  3D Canlı Renk &amp; Doku Seçimi
-                </div>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {focusedProduct.swatches.map((swatch) => {
-                    const currentHex =
-                      customColors[focusedProduct.id] ?? focusedProduct.swatches[0].hex
-                    const isSelected = currentHex === swatch.hex
-                    return (
-                      <button
-                        key={swatch.name}
-                        type="button"
-                        onClick={() => handleSelectSwatch(focusedProduct.id, swatch.hex)}
-                        className={`inline-flex items-center gap-2 border px-2.5 py-1.5 text-[11px] transition-colors cursor-pointer ${
-                          isSelected
-                            ? 'border-[#C5A072] bg-white/10 text-white'
-                            : 'border-white/15 bg-zinc-900/60 text-zinc-300 hover:border-white/40'
-                        }`}
-                      >
-                        <span
-                          className="h-3.5 w-3.5 shrink-0 border border-white/30"
-                          style={{ backgroundColor: swatch.hex }}
-                        />
-                        <span>{swatch.name}</span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              <div className="mt-3.5 grid grid-cols-1 gap-2 border-t border-white/10 pt-3 text-xs text-zinc-300 sm:grid-cols-2">
-                <div>
-                  <span className="block text-[10px] uppercase tracking-wider text-zinc-500">
-                    Ölçü
+                <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-[-0.025em] text-white sm:text-5xl lg:text-[4rem]">
+                  <span className="block overflow-hidden">
+                    <motion.span
+                      className="block"
+                      initial={{ y: '100%' }}
+                      animate={{ y: '0%' }}
+                      transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
+                    >
+                      {currentScene.headlineTop}
+                    </motion.span>
                   </span>
-                  {focusedProduct.dimensions}
-                </div>
-                <div>
-                  <span className="block text-[10px] uppercase tracking-wider text-zinc-500">
-                    Malzeme
+                  <span className="mt-1 block overflow-hidden">
+                    <motion.span
+                      className="block font-editorial text-[2.25rem] font-medium normal-case italic leading-[1.06] tracking-normal text-[#E5C89E] sm:text-5xl lg:text-[3.65rem]"
+                      initial={{ y: '100%' }}
+                      animate={{ y: '0%' }}
+                      transition={{ duration: 0.75, delay: 0.08, ease: EASE_EDITORIAL }}
+                    >
+                      {currentScene.headlineAccent}
+                    </motion.span>
                   </span>
-                  {focusedProduct.materials}
-                </div>
-              </div>
+                </h1>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowRealPhotos(true)}
-                  className="inline-flex items-center gap-1.5 border border-[#C5A072]/70 bg-[#C5A072]/15 px-3.5 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#E6C79C] transition-colors hover:bg-[#C5A072] hover:text-zinc-950 cursor-pointer whitespace-nowrap"
-                >
-                  <ImageIcon className="h-3.5 w-3.5" />
-                  <span>Gerçek Fotoğraflar ({focusedProduct.realPhotos.length})</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleProductInquiry(focusedProduct)}
-                  className="inline-flex items-center gap-1.5 bg-white px-4 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-zinc-950 transition-colors hover:bg-stone-200 cursor-pointer whitespace-nowrap"
-                >
-                  <span>Teklif &amp; Bilgi Al</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => flyToAdjacentProduct(1)}
-                  className="inline-flex items-center gap-1.5 border border-white/25 px-3.5 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-white hover:text-zinc-950 cursor-pointer whitespace-nowrap"
-                >
-                  <span>Sonraki 3D Ürün</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-200/90 sm:text-[15px]">
+                  {currentScene.caption}
+                </p>
+              </motion.div>
+            </AnimatePresence>
 
-            {/* Subtle 360° Drag Cue on Desktop */}
-            <div className="hidden lg:block border border-white/15 bg-zinc-950/75 px-4 py-2.5 text-right backdrop-blur-md">
-              <div className="font-display text-[11px] font-semibold tracking-[0.18em] uppercase text-[#C5A072]">
-                360° İnteraktif 3D Model
-              </div>
-              <div className="mt-0.5 text-[11px] text-zinc-300">
-                Fareyle sürükleyerek ürünü her açıdan çevirebilirsiniz
-              </div>
+            {/* Primary High-Contrast CTAs */}
+            <div className="pointer-events-auto mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="#studyo-3d"
+                className="inline-flex items-center gap-2 bg-white px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase text-zinc-950 transition-colors hover:bg-stone-200 whitespace-nowrap"
+              >
+                <Box className="h-3.5 w-3.5 text-[#8C6740]" />
+                <span>3D Ürünleri İncele</span>
+              </a>
+              <a
+                href="#urunler"
+                className="inline-flex items-center gap-2 border border-white/35 bg-zinc-950/55 px-5 py-3.5 text-xs font-semibold tracking-[0.15em] uppercase text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-zinc-950 whitespace-nowrap"
+              >
+                <span>Koleksiyonlar</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
-        ) : (
-          /* ---- ENTRY & LOOP BOTTOM CONSOLE ---- */
-          <div className="pointer-events-auto flex flex-col gap-3.5">
-            {mode === 'entry' && (
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                <div className="max-w-2xl">
-                  <h1 className="font-display text-3xl font-extrabold uppercase leading-[0.98] tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.6rem]">
-                    HOLZ CONCEPT.
-                    <span className="block font-editorial font-medium normal-case italic tracking-normal text-[#D4B082]">
-                      3D Mimari Showroom.
-                    </span>
-                  </h1>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-200/90 sm:text-[15px]">
-                    3D dron kameramız cam kapılardan içeri süzülerek Ankara Siteler showroom’umuzdaki
-                    tüm mobilya koleksiyonlarını gerçek ölçülerinde sunuyor.
-                  </p>
 
-                  <div className="mt-4 max-w-xs">
-                    <div className="flex items-center justify-between text-[10px] font-medium tracking-[0.18em] uppercase text-zinc-300">
-                      <span>3D Giriş Uçuşu</span>
-                      <span>%{Math.round(entryProgress * 100)}</span>
-                    </div>
-                    <div className="mt-1.5 h-0.5 w-full bg-white/20 overflow-hidden">
-                      <div
-                        className="h-full bg-[#C5A072] transition-[width] duration-150"
-                        style={{ width: `${Math.round(entryProgress * 100)}%` }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                  <a
-                    href="#iletisim"
-                    className="inline-flex items-center justify-center bg-white px-5 py-3 text-xs font-semibold tracking-[0.15em] uppercase text-zinc-950 transition-colors hover:bg-stone-200 whitespace-nowrap"
-                  >
-                    Showroom Randevusu
-                  </a>
-                  <a
-                    href="#urunler"
-                    className="inline-flex items-center gap-2 border border-white/35 bg-zinc-950/60 px-4 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white hover:text-zinc-950 whitespace-nowrap"
-                  >
-                    <span>Koleksiyonlar</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </div>
-            )}
-
-            {/* Interactive 8-Product 3D Loop Dock */}
-            <div className="border border-white/15 bg-zinc-950/78 p-3 backdrop-blur-md sm:p-3.5">
-              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-semibold tracking-[0.16em] uppercase text-zinc-200">
-                <span className="inline-flex items-center gap-2">
-                  <Box className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
-                  <span>
-                    3D Ürüne Tıklayın — Dron Yaklaşsın, 360° İnceleyin ({SHOWROOM_3D_PRODUCTS.length} Model)
-                  </span>
-                </span>
-                {mode === 'loop' && (
-                  <div className="hidden sm:flex items-center gap-2">
-                    <a
-                      href="#iletisim"
-                      className="bg-white px-3.5 py-1.5 text-[10.5px] font-semibold tracking-[0.14em] uppercase text-zinc-950 transition-colors hover:bg-stone-200 whitespace-nowrap"
-                    >
-                      Randevu Al
-                    </a>
-                    <a
-                      href="#urunler"
-                      className="inline-flex items-center gap-1 border border-white/30 px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:border-white hover:bg-white hover:text-zinc-950 whitespace-nowrap"
-                    >
-                      <span>Koleksiyonlar</span>
-                      <ArrowRight className="h-3 w-3" />
-                    </a>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-thin">
-                {SHOWROOM_3D_PRODUCTS.map((product) => (
+          {/* Right Scene Chapter Progress Controls */}
+          <div className="pointer-events-auto flex flex-col items-start gap-3 lg:items-end">
+            <div className="hidden sm:block text-[10.5px] font-medium tracking-[0.18em] uppercase text-zinc-300">
+              Mobilyaların üzerindeki <span className="text-[#C5A072]">+</span> noktalarına tıklayarak 3D inceleyin
+            </div>
+            <div className="grid grid-cols-3 gap-2 w-full sm:w-auto">
+              {HERO_SCENES.map((scene, idx) => {
+                const isActive = idx === sceneIdx
+                return (
                   <button
-                    key={product.id}
+                    key={scene.id}
                     type="button"
-                    onClick={() => flyToProduct(product)}
-                    className="group flex shrink-0 items-center gap-2.5 border border-white/15 bg-zinc-900/75 px-2.5 py-2 text-left transition-all hover:border-[#C5A072] hover:bg-zinc-900 cursor-pointer"
+                    onClick={() => setSceneIdx(idx)}
+                    className={`group flex flex-col items-start border px-3 py-2 text-left backdrop-blur-md transition-colors cursor-pointer sm:min-w-[132px] ${
+                      isActive
+                        ? 'border-[#C5A072] bg-zinc-950/85 text-white'
+                        : 'border-white/20 bg-zinc-950/55 text-white/65 hover:border-white/45 hover:text-white'
+                    }`}
                   >
-                    <img
-                      src={product.thumbnail}
-                      alt={product.name}
-                      className="h-9 w-12 shrink-0 object-cover sm:h-10 sm:w-14"
-                    />
-                    <div className="pr-1">
-                      <div className="font-display text-[10.5px] font-semibold leading-tight text-white whitespace-nowrap sm:text-[11px]">
-                        {product.name}
-                      </div>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[10px] sm:text-[10.5px]">
-                        <span className="font-display font-bold text-[#C5A072]">
-                          {product.price}
-                        </span>
-                        <span className="text-zinc-400 whitespace-nowrap">· 3D Yaklaş</span>
-                      </div>
-                    </div>
+                    <span className="font-display text-[10px] font-semibold tracking-[0.2em] text-[#C5A072]">
+                      {scene.index}
+                    </span>
+                    <span className="mt-0.5 text-[11px] font-medium truncate w-full">
+                      {scene.label.split(',')[0]}
+                    </span>
+                    <span className="mt-2 h-0.5 w-full bg-white/15 overflow-hidden">
+                      {isActive && (
+                        <motion.span
+                          key={`${scene.id}-bar-${paused}`}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{ duration: paused ? 0.3 : 7.5, ease: 'linear' }}
+                          className="block h-full origin-left bg-[#C5A072]"
+                        />
+                      )}
+                    </span>
                   </button>
-                ))}
-              </div>
+                )
+              })}
             </div>
           </div>
-        )}
+        </div>
       </div>
 
-      {/* Real Showroom Photo Comparison Overlay (Triggered from Focused 3D Product) */}
-      {focusedProduct && showRealPhotos && activePhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${focusedProduct.name} Gerçek Showroom Fotoğrafları`}
-          onClick={() => setShowRealPhotos(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/92 p-4 backdrop-blur-md"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl border border-white/15 bg-zinc-950 p-4 sm:p-5"
+      {/* ==================================================================== */}
+      {/* INTERACTIVE PRODUCT INSPECTOR MODAL (3D MODEL + REAL PHOTOS)         */}
+      {/* ==================================================================== */}
+      <AnimatePresence>
+        {activeProduct && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeProduct.name}
+            onClick={() => setActiveProduct(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/85 p-4 backdrop-blur-md"
           >
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <div>
-                <div className="font-display text-[11px] font-semibold tracking-[0.2em] uppercase text-[#C5A072]">
-                  Gerçek Showroom Fotoğrafları · {focusedProduct.price}
-                </div>
-                <div className="font-display text-base font-bold text-white sm:text-lg">
-                  {focusedProduct.name}
-                </div>
-              </div>
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
+              transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative grid max-h-[92vh] w-full max-w-5xl grid-cols-1 overflow-y-auto border border-stone-200 bg-white text-zinc-950 lg:grid-cols-12"
+            >
               <button
                 type="button"
-                onClick={() => setShowRealPhotos(false)}
+                onClick={() => setActiveProduct(null)}
                 aria-label="Kapat"
-                className="inline-flex h-9 w-9 items-center justify-center border border-white/25 text-white hover:bg-white/10 cursor-pointer"
+                className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center bg-zinc-950/90 text-white hover:bg-zinc-800 cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
-            </div>
 
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-900">
-              {activePhoto.portrait ? (
-                <>
-                  <img
-                    src={activePhoto.image}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-xl"
-                  />
-                  <img
-                    src={activePhoto.image}
-                    alt={activePhoto.label}
-                    className="relative z-10 mx-auto h-full w-auto max-w-full object-contain"
-                  />
-                </>
-              ) : (
-                <img
-                  src={activePhoto.image}
-                  alt={activePhoto.label}
-                  className="h-full w-full object-cover"
-                />
-              )}
-              <div className="absolute bottom-3 left-3 z-20 bg-zinc-950/80 px-3 py-1 text-xs text-white">
-                {activePhoto.label}
+              {/* Left Visual Column: 360° Photo-Textured 3D Model OR Real Photos */}
+              <div className="flex flex-col bg-[#F3EFE9] lg:col-span-7">
+                <div className="flex items-center gap-2 border-b border-stone-200 bg-white px-4 py-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setModalTab('3d')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${
+                      modalTab === '3d'
+                        ? 'bg-zinc-950 text-white'
+                        : 'text-zinc-600 hover:text-zinc-950'
+                    }`}
+                  >
+                    <Box className="h-3.5 w-3.5" />
+                    <span>3D Model (360°)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModalTab('photos')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${
+                      modalTab === 'photos'
+                        ? 'bg-zinc-950 text-white'
+                        : 'text-zinc-600 hover:text-zinc-950'
+                    }`}
+                  >
+                    <ImageIcon className="h-3.5 w-3.5" />
+                    <span>Gerçek Fotoğraflar ({activeProduct.realPhotos.length})</span>
+                  </button>
+                </div>
+
+                {modalTab === '3d' ? (
+                  <div className="aspect-[4/3] w-full">
+                    <ProductStudio3D
+                      modelKey={activeProduct.modelKey}
+                      accentColor={swatchHex}
+                      defaultTheme="light"
+                    />
+                  </div>
+                ) : (
+                  activePhoto && (
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
+                      {activePhoto.portrait ? (
+                        <>
+                          <img
+                            src={activePhoto.image}
+                            alt=""
+                            aria-hidden="true"
+                            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-xl"
+                          />
+                          <img
+                            src={activePhoto.image}
+                            alt={activePhoto.label}
+                            className="relative z-10 mx-auto h-full w-auto max-w-full object-contain"
+                          />
+                        </>
+                      ) : (
+                        <img
+                          src={activePhoto.image}
+                          alt={activePhoto.label}
+                          className="h-full w-full object-cover"
+                        />
+                      )}
+                      <div className="absolute bottom-3 left-3 z-20 bg-zinc-950/80 px-3 py-1 text-xs text-white">
+                        {activePhoto.label}
+                      </div>
+                    </div>
+                  )
+                )}
+
+                <div className="border-t border-stone-200 bg-white p-3">
+                  {modalTab === '3d' ? (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="mr-1 text-[10.5px] font-semibold tracking-[0.14em] uppercase text-zinc-500">
+                        3D Doku:
+                      </span>
+                      {activeProduct.swatches.map((s) => (
+                        <button
+                          key={s.name}
+                          type="button"
+                          onClick={() => setSwatchHex(s.hex)}
+                          className={`inline-flex items-center gap-2 border px-2.5 py-1.5 text-xs transition-colors cursor-pointer ${
+                            swatchHex === s.hex
+                              ? 'border-zinc-950 bg-stone-100 font-semibold text-zinc-950'
+                              : 'border-stone-200 text-zinc-600 hover:border-zinc-400'
+                          }`}
+                        >
+                          <span
+                            className="h-3.5 w-3.5 border border-black/15"
+                            style={{ backgroundColor: s.hex }}
+                          />
+                          <span>{s.name}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex gap-2 overflow-x-auto">
+                      {activeProduct.realPhotos.map((p, idx) => (
+                        <button
+                          key={p.image}
+                          type="button"
+                          onClick={() => setModalPhotoIdx(idx)}
+                          className={`h-14 w-20 shrink-0 overflow-hidden border transition-all cursor-pointer ${
+                            modalPhotoIdx === idx
+                              ? 'border-zinc-950 ring-1 ring-zinc-950 opacity-100'
+                              : 'border-stone-200 opacity-60 hover:opacity-100'
+                          }`}
+                        >
+                          <img src={p.image} alt={p.label} className="h-full w-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
 
-            <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-              {focusedProduct.realPhotos.map((p, idx) => (
-                <button
-                  key={p.image}
-                  type="button"
-                  onClick={() => setActivePhotoIdx(idx)}
-                  className={`relative h-16 w-24 shrink-0 overflow-hidden border transition-all cursor-pointer ${
-                    activePhotoIdx === idx
-                      ? 'border-[#C5A072] ring-1 ring-[#C5A072]'
-                      : 'border-white/20 opacity-65 hover:opacity-100'
-                  }`}
-                >
-                  <img src={p.image} alt={p.label} className="h-full w-full object-cover" />
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+              {/* Right Details Column */}
+              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+                <div>
+                  <div className="font-display text-xs font-semibold tracking-[0.22em] text-[#8C6740]">
+                    ÜRÜN {activeProduct.code} · {activeProduct.category}
+                  </div>
+                  <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-zinc-950">
+                    {activeProduct.name}
+                  </h2>
+                  <div className="mt-2 flex items-baseline gap-2.5">
+                    <span className="font-display text-2xl font-extrabold text-[#8C6740]">
+                      {activeProduct.price}
+                    </span>
+                    <span className="text-[11px] text-zinc-500">Örnek Showroom Fiyatı</span>
+                  </div>
+
+                  <p className="mt-4 text-sm leading-relaxed text-zinc-600">
+                    {activeProduct.description}
+                  </p>
+
+                  <dl className="mt-6 space-y-3 border-t border-stone-200 pt-5 text-sm">
+                    <div>
+                      <dt className="text-[10.5px] font-semibold tracking-[0.16em] uppercase text-zinc-500">
+                        Ölçüler
+                      </dt>
+                      <dd className="mt-0.5 text-zinc-900">{activeProduct.dimensions}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[10.5px] font-semibold tracking-[0.16em] uppercase text-zinc-500">
+                        Malzeme &amp; İşçilik
+                      </dt>
+                      <dd className="mt-0.5 text-zinc-900">{activeProduct.materials}</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div className="mt-8 flex flex-col gap-2.5 border-t border-stone-200 pt-5">
+                  <button
+                    type="button"
+                    onClick={() => handleInquiry(activeProduct)}
+                    className="w-full bg-zinc-950 px-5 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase text-white transition-colors hover:bg-zinc-800 cursor-pointer"
+                  >
+                    Bu Ürün İçin Teklif &amp; Randevu Al
+                  </button>
+                  <button
+                    type="button"
+                    onClick={jumpTo3DStudio}
+                    className="w-full border border-stone-300 px-5 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-zinc-800 transition-colors hover:border-zinc-950 cursor-pointer"
+                  >
+                    Tüm 3D Stüdyoyu Gör
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
