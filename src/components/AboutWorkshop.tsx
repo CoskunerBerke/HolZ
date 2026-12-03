@@ -1,14 +1,13 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { CORPORATE_PILLARS, MATERIAL_SWATCHES, PRODUCTS, SITE_INFO } from '../data/siteData'
+import { CORPORATE_PILLARS, MATERIAL_SWATCHES, SITE_INFO } from '../data/siteData'
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 export function AboutWorkshop() {
   const ref = useRef<HTMLElement | null>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const imgY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%'])
-  const siena = PRODUCTS[0]
+  const imgY = useTransform(scrollYProgress, [0, 1], ['-4%', '4%'])
 
   return (
     <section
@@ -17,7 +16,7 @@ export function AboutWorkshop() {
       className="bg-[#F4F0EA] py-24 text-zinc-950 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Left copy */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
@@ -64,7 +63,7 @@ export function AboutWorkshop() {
             </div>
           </motion.div>
 
-          {/* Right: rendered product on an arch */}
+          {/* Right: full-bleed photorealistic architectural craftsmanship vignette */}
           <motion.div
             initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -72,17 +71,18 @@ export function AboutWorkshop() {
             transition={{ duration: 0.9, ease: EASE }}
             className="lg:col-span-6"
           >
-            <div className="relative mx-auto aspect-[4/4.4] w-full max-w-[560px] overflow-hidden bg-[#E9E2D6]">
-              <div className="absolute inset-x-[10%] bottom-0 top-[8%] rounded-t-[999px] bg-[#DDD3C2]" />
-              <motion.img
-                style={{ y: imgY }}
-                src={PRODUCTS[0].renderHover}
-                alt={`${siena.name} 3D render`}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-contain p-6 pt-24"
-              />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-5 pb-4 text-[12px] text-zinc-600">
-                <span className="font-medium text-zinc-900">{siena.name}</span>
+            <div className="mx-auto max-w-[540px]">
+              <div className="relative aspect-[3/3.75] w-full overflow-hidden rounded-t-[999px] bg-[#E5DDD0]">
+                <motion.img
+                  style={{ y: imgY }}
+                  src="/renders/about-atelier.webp"
+                  alt="Masif Amerikan ceviz konsol, doğal traverten kase ve krem bukle berjer atölye detayı"
+                  loading="lazy"
+                  className="h-[108%] w-full -translate-y-[4%] object-cover object-center"
+                />
+              </div>
+              <div className="mt-4 flex items-center justify-between gap-3 border-t border-black/10 pt-3.5 text-[12px] text-zinc-600">
+                <span className="font-medium text-zinc-900">Holz Concept · Özel Ölçü Üretim</span>
                 <span>{SITE_INFO.addressShort}</span>
               </div>
             </div>

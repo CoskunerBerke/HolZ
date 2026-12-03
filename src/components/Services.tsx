@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Check, Phone, X } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Phone, X } from 'lucide-react'
 import { CATEGORY_FILTERS, PRODUCTS, SITE_INFO, type Product } from '../data/siteData'
-import { ProductViewer3D } from '../three/ProductViewer3D'
 
 interface ServicesProps {
   openProductId?: string | null
@@ -25,36 +24,37 @@ function ProductCard({ product, onOpen, index }: { product: Product; onOpen: () 
       onClick={onOpen}
     >
       <div
-        className="relative aspect-[4/3.3] overflow-hidden"
+        className="relative aspect-[4/3] overflow-hidden"
         style={{ backgroundColor: product.tint }}
       >
         <img
           src={product.render}
           alt={product.name}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-contain p-5 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-0"
+          className="absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-0"
         />
         <img
           src={product.renderHover}
           alt=""
           aria-hidden="true"
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-contain p-5 opacity-0 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-100"
+          className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-100"
         />
-        <span className="absolute left-4 top-3 font-display text-2xl italic text-[#8C6740]">
-          {product.number}
-        </span>
-        <span className="absolute bottom-3 right-4 translate-y-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-zinc-800 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-          3D İncele
+        <span className="absolute bottom-3 right-3 translate-y-1 bg-[#F4F0EA]/92 px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.16em] uppercase text-zinc-900 opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+          Detaylı İncele
         </span>
       </div>
 
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
-          <div className="text-[11px] font-medium tracking-[0.2em] uppercase text-zinc-500">
-            {product.collection}
+          <div className="flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] uppercase text-zinc-500">
+            <span className="font-display text-sm italic tracking-normal text-[#8C6740]">
+              {product.number}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{product.collection}</span>
           </div>
-          <h3 className="mt-1.5 font-display text-[1.75rem] font-medium leading-tight text-zinc-950">
+          <h3 className="mt-1.5 font-display text-[1.75rem] font-medium leading-tight text-zinc-950 transition-colors group-hover:text-[#8C6740]">
             {product.name}
           </h3>
           <p className="mt-1 text-sm text-zinc-600">{product.tagline}</p>
@@ -74,14 +74,16 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
   const [filter, setFilter] = useState<(typeof CATEGORY_FILTERS)[number]['id']>('tumu')
   const [showAll, setShowAll] = useState(false)
   const [selected, setSelected] = useState<Product | null>(null)
-  const [color, setColor] = useState<string | undefined>(undefined)
+  const [swatchName, setSwatchName] = useState<string>('')
+  const [imageIndex, setImageIndex] = useState(0)
 
   useEffect(() => {
     if (!openProductId) return
     const found = PRODUCTS.find((p) => p.id === openProductId)
     if (found) {
       setSelected(found)
-      setColor(found.swatches[0]?.hex)
+      setSwatchName(found.swatches[0]?.name ?? '')
+      setImageIndex(0)
     }
   }, [openProductId])
 
@@ -92,6 +94,10 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
       if (e.key === 'Escape') {
         setSelected(null)
         onProductClosed?.()
+      } else if (e.key === 'ArrowRight' && selected.gallery.length > 1) {
+        setImageIndex((prev) => (prev + 1) % selected.gallery.length)
+      } else if (e.key === 'ArrowLeft' && selected.gallery.length > 1) {
+        setImageIndex((prev) => (prev - 1 + selected.gallery.length) % selected.gallery.length)
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -106,14 +112,16 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
 
   const open = (p: Product) => {
     setSelected(p)
-    setColor(p.swatches[0]?.hex)
+    setSwatchName(p.swatches[0]?.name ?? '')
+    setImageIndex(0)
   }
   const close = () => {
     setSelected(null)
     onProductClosed?.()
   }
   const inquire = (p: Product) => {
-    onInquiry?.(`${p.name} (${p.price})`)
+    const chosen = swatchName ? ` — ${swatchName}` : ''
+    onInquiry?.(`${p.name}${chosen} (${p.price})`)
     close()
     window.setTimeout(() => {
       document.getElementById('iletisim')?.scrollIntoView({ behavior: 'smooth' })
@@ -139,8 +147,8 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
             </h2>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-zinc-600">
-            Her ürün 3D modelinden incelenebilir; kumaş ve renk seçimini canlı deneyebilir,
-            ölçü ve fiyat için showroom’umuzdan teklif alabilirsiniz.
+            Her parçayı stüdyo ve mekan kurgusuyla inceleyin; kumaş ve ahşap kartelasını seçip
+            showroom’umuzdan özel ölçü teklifi alın.
           </p>
         </motion.div>
 
@@ -192,7 +200,7 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
         )}
       </div>
 
-      {/* Product detail dialog with live 3D viewer */}
+      {/* Product detail dialog with editorial multi-angle render gallery */}
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -204,7 +212,7 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
             aria-modal="true"
             aria-label={selected.name}
             onClick={close}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-zinc-950/70 p-3 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-zinc-950/75 p-3 backdrop-blur-sm sm:p-6"
           >
             <motion.div
               initial={{ opacity: 0, y: 28, scale: 0.98 }}
@@ -223,55 +231,128 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="h-[340px] sm:h-[460px] lg:col-span-7 lg:h-auto lg:min-h-[640px]">
-                <ProductViewer3D
-                  key={selected.id}
-                  modelKey={selected.modelKey}
-                  accentColor={color}
-                  poster={selected.render}
-                  tint={selected.tint}
-                />
+              {/* Left: photorealistic gallery stage (uncropped studio & interior views) */}
+              <div
+                className="relative flex flex-col justify-between lg:col-span-7"
+                style={{ backgroundColor: selected.tint }}
+              >
+                <div className="relative flex flex-1 items-center justify-center overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={selected.gallery[imageIndex]?.src}
+                        src={selected.gallery[imageIndex]?.src}
+                        alt={`${selected.name} — ${selected.gallery[imageIndex]?.label}`}
+                        initial={{ opacity: 0, scale: 1.02 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.4, ease: EASE }}
+                        className="h-full w-full object-cover"
+                      />
+                    </AnimatePresence>
+                  </div>
+
+                  {/* View switcher arrows */}
+                  {selected.gallery.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label="Önceki görsel"
+                        onClick={() =>
+                          setImageIndex(
+                            (prev) => (prev - 1 + selected.gallery.length) % selected.gallery.length
+                          )
+                        }
+                        className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center bg-[#F4F0EA]/92 text-zinc-950 backdrop-blur-sm transition-colors hover:bg-zinc-950 hover:text-white cursor-pointer"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Sonraki görsel"
+                        onClick={() =>
+                          setImageIndex((prev) => (prev + 1) % selected.gallery.length)
+                        }
+                        className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center bg-[#F4F0EA]/92 text-zinc-950 backdrop-blur-sm transition-colors hover:bg-zinc-950 hover:text-white cursor-pointer"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {/* Dedicated bottom view selector bar (never overlaps the furniture) */}
+                <div className="flex items-center justify-between gap-3 border-t border-black/10 bg-[#F4F0EA]/85 px-4 py-3.5 backdrop-blur-sm sm:px-6">
+                  <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-zinc-700">
+                    {selected.gallery[imageIndex]?.label}
+                  </span>
+
+                  {selected.gallery.length > 1 && (
+                    <div className="flex items-center gap-2">
+                      {selected.gallery.map((img, idx) => (
+                        <button
+                          key={img.src}
+                          type="button"
+                          onClick={() => setImageIndex(idx)}
+                          aria-label={img.label}
+                          className={`h-11 w-16 overflow-hidden border transition-all cursor-pointer ${
+                            idx === imageIndex
+                              ? 'border-zinc-950 ring-1 ring-zinc-950'
+                              : 'border-black/15 opacity-70 hover:opacity-100'
+                          }`}
+                        >
+                          <img
+                            src={img.src}
+                            alt=""
+                            className="h-full w-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
 
-              <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-5">
+              {/* Right: editorial specification sheet */}
+              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
                 <div>
                   <div className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#8C6740]">
                     {selected.number} · {selected.collection}
                   </div>
-                  <h3 className="mt-3 font-display text-4xl font-medium leading-[1.05] text-zinc-950 sm:text-5xl">
+                  <h3 className="mt-2 font-display text-3xl font-medium leading-[1.06] text-zinc-950 sm:text-4xl">
                     {selected.name}
                   </h3>
-                  <div className="mt-4 flex items-baseline gap-3">
+                  <div className="mt-3 flex items-baseline gap-3">
                     <span className="font-sans text-2xl font-semibold tracking-tight tabular-nums text-zinc-950">
                       {selected.price}
                     </span>
                     <span className="text-xs text-zinc-500">örnek showroom fiyatı</span>
                   </div>
-                  <p className="mt-5 text-[15px] leading-relaxed text-zinc-600">
+                  <p className="mt-4 text-[14.5px] leading-relaxed text-zinc-600">
                     {selected.description}
                   </p>
 
-                  <div className="mt-7 border-t border-black/10 pt-6">
+                  <div className="mt-5 border-t border-black/10 pt-5">
                     <div className="text-[11px] font-semibold tracking-[0.18em] uppercase text-zinc-500">
-                      Renk &amp; Kumaş
+                      Renk &amp; Malzeme Kartelası
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-2.5 flex flex-wrap gap-2">
                       {selected.swatches.map((s) => {
-                        const active = (color ?? selected.swatches[0].hex) === s.hex
+                        const active = swatchName === s.name
                         return (
                           <button
                             key={s.name}
                             type="button"
-                            onClick={() => setColor(s.hex)}
-                            className={`inline-flex items-center gap-2.5 border px-3 py-2 text-[13px] transition-colors cursor-pointer ${
+                            onClick={() => setSwatchName(s.name)}
+                            className={`inline-flex items-center gap-2 border px-3 py-1.5 text-[12.5px] transition-colors cursor-pointer ${
                               active
                                 ? 'border-zinc-950 bg-white font-semibold text-zinc-950'
                                 : 'border-black/15 text-zinc-600 hover:border-zinc-600'
                             }`}
                           >
                             <span
-                              className="h-4 w-4 rounded-full border border-black/15"
-                              style={{ backgroundColor: s.hex === '#FFFFFF' ? '#EFE8DA' : s.hex }}
+                              className="h-3.5 w-3.5 rounded-full border border-black/15"
+                              style={{ backgroundColor: s.hex }}
                             />
                             <span>{s.name}</span>
                           </button>
@@ -280,7 +361,7 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
                     </div>
                   </div>
 
-                  <dl className="mt-7 space-y-4 border-t border-black/10 pt-6 text-sm">
+                  <dl className="mt-5 space-y-3 border-t border-black/10 pt-5 text-sm">
                     <div>
                       <dt className="text-[11px] font-semibold tracking-[0.18em] uppercase text-zinc-500">
                         Ölçü
@@ -295,9 +376,9 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
                     </div>
                   </dl>
 
-                  <ul className="mt-6 space-y-2 border-t border-black/10 pt-6">
+                  <ul className="mt-5 space-y-1.5 border-t border-black/10 pt-5">
                     {selected.specs.map((s) => (
-                      <li key={s} className="flex items-start gap-2.5 text-sm text-zinc-700">
+                      <li key={s} className="flex items-start gap-2.5 text-[13.5px] text-zinc-700">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6740]" />
                         <span>{s}</span>
                       </li>
@@ -305,7 +386,7 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
                   </ul>
                 </div>
 
-                <div className="mt-9 flex flex-col gap-2.5 sm:flex-row">
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
                   <button
                     type="button"
                     onClick={() => inquire(selected)}

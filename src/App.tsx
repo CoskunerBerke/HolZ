@@ -39,7 +39,7 @@ export function App() {
           onInquiry={setInquiryTopic}
         />
         <ReviewRiver />
-        <WorkshopGallery />
+        <WorkshopGallery onOpenProduct={openProduct} />
         <ContactSection prefilledNote={inquiryTopic} />
       </main>
       <Footer />
