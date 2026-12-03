@@ -121,50 +121,56 @@ export function ProductStudio3D({
             toneMappingExposure: isLight ? 1.02 : 1.08,
           }}
         >
-          <color attach="background" args={[isLight ? '#E6E3DD' : '#121211']} />
+          <color attach="background" args={[isLight ? '#ECEAE5' : '#121211']} />
 
-          {/* Sculpted Photographer Softbox Environment (Dark neutral dome + directional key softboxes for crisp 3D shadow depth) */}
+          {/* Balanced Architectural Cyclorama Lighting: overhead softbox + hemisphere bounce + sculpted key */}
           <Environment resolution={128}>
-            <color attach="background" args={[isLight ? '#2C2A28' : '#121110']} />
+            <color attach="background" args={[isLight ? '#A8A39B' : '#191817']} />
+            {/* Overhead Soft Diffuser Box (illuminates horizontal cushions & pillows cleanly) */}
             <Lightformer
               form="rect"
-              intensity={isLight ? 3.2 : 3.4}
-              color="#FFF8EE"
-              position={[4, 6.5, 4.5]}
-              rotation={[Math.PI / 3, 0.45, 0]}
+              intensity={isLight ? 2.1 : 2.5}
+              color="#FFFDF8"
+              position={[0, 7, 0]}
+              rotation={[Math.PI / 2, 0, 0]}
+              scale={[14, 14, 1]}
+            />
+            {/* Front-Right Key Softbox */}
+            <Lightformer
+              form="rect"
+              intensity={isLight ? 2.4 : 2.8}
+              color="#FFF7EB"
+              position={[5, 4.5, 5]}
+              rotation={[Math.PI / 4, 0.65, 0]}
               scale={[7, 5, 1]}
             />
+            {/* Warm Rim Strip */}
             <Lightformer
               form="rect"
-              intensity={isLight ? 1.8 : 2.2}
-              color="#FFE4C2"
-              position={[-5.5, 3.2, 1.5]}
+              intensity={isLight ? 1.4 : 1.9}
+              color="#FFE5C4"
+              position={[-6, 3, -2]}
               rotation={[0, Math.PI / 2, 0]}
-              scale={[5, 2.8, 1]}
-            />
-            <Lightformer
-              form="rect"
-              intensity={isLight ? 1.2 : 1.0}
-              color="#DCE6F2"
-              position={[0, 4.5, -5.5]}
               scale={[6, 3, 1]}
             />
           </Environment>
 
-          <ambientLight intensity={isLight ? 0.28 : 0.22} color="#FAF3E8" />
+          <hemisphereLight
+            args={[isLight ? '#FFFDF9' : '#2C2A28', isLight ? '#9E968C' : '#141312', isLight ? 0.72 : 0.35]}
+          />
           <directionalLight
             position={[4.2, 6.8, 4.8]}
-            intensity={isLight ? 1.85 : 1.95}
+            intensity={isLight ? 1.55 : 1.75}
             castShadow
             shadow-mapSize-width={1024}
             shadow-mapSize-height={1024}
             shadow-bias={-0.0004}
-            color="#FFF5E6"
+            color="#FFF6EA"
           />
           <directionalLight
-            position={[-4.0, 3.5, -3.0]}
-            intensity={isLight ? 0.55 : 0.65}
-            color="#E4ECF6"
+            position={[-4.0, 3.8, -3.2]}
+            intensity={isLight ? 0.45 : 0.6}
+            color="#E8EFF8"
           />
 
           <Suspense fallback={<LoadingIndicator />}>

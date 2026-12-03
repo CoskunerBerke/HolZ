@@ -69,21 +69,21 @@ export function IvorySofaGLB({
         if (mat.name === 'Ivory | woven upholstery') {
           mat.color.copy(fabricTint)
           mat.roughness = 0.92
-          mat.envMapIntensity = 0.62
+          mat.envMapIntensity = 0.75
           mat.needsUpdate = true
         } else if (mat.name === 'Ivory | welt and stitching') {
           mat.color.copy(weltTint)
           mat.roughness = 0.94
-          mat.envMapIntensity = 0.58
+          mat.envMapIntensity = 0.72
           mat.needsUpdate = true
         } else if (mat.name === 'Walnut | base rail') {
           if (woodTint) {
             mat.color.copy(woodTint)
           } else {
-            mat.color.set('#B58966')
+            mat.color.set('#FFFFFF')
           }
-          mat.roughness = 0.44
-          mat.envMapIntensity = 0.75
+          mat.roughness = 0.42
+          mat.envMapIntensity = 0.85
           mat.needsUpdate = true
         } else if (
           mat.name === 'Espresso | leather accent cushion' ||
@@ -92,11 +92,11 @@ export function IvorySofaGLB({
           if (leatherTint) {
             mat.color.copy(leatherTint)
           } else {
-            mat.color.set('#4D3222')
+            mat.color.set('#FFFFFF')
           }
-          mat.roughness = 0.34
-          mat.metalness = 0.04
-          mat.envMapIntensity = 0.85
+          mat.roughness = 0.36
+          mat.metalness = 0.02
+          mat.envMapIntensity = 0.55
           mat.needsUpdate = true
         } else if (mat.name === 'Dark bronze | blade feet') {
           mat.metalness = 0.85
