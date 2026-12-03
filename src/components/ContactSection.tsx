@@ -31,7 +31,7 @@ export function ContactSection({ prefilledNote = '' }: ContactSectionProps) {
     <section
       id="iletisim"
       ref={ref}
-      className="border-t border-stone-200 bg-white py-24 sm:py-28 lg:py-32 text-zinc-950"
+      className="border-t border-black/10 bg-[#FBF9F5] py-24 sm:py-28 lg:py-32 text-zinc-950"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
@@ -41,11 +41,12 @@ export function ContactSection({ prefilledNote = '' }: ContactSectionProps) {
         >
           {/* Left: Direct Corporate Address, Phone & Hours */}
           <div className="lg:col-span-5">
-            <p className="font-display text-xs font-semibold tracking-[0.24em] uppercase text-[#8C6740]">
+            <p className="text-[11.5px] font-medium tracking-[0.26em] uppercase text-[#8C6740]">
               İletişim &amp; Showroom
             </p>
-            <h2 className="mt-3.5 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
-              Showroom’umuzu ziyaret edin, projenizi birlikte planlayalım.
+            <h2 className="mt-4 font-display text-4xl font-medium leading-[1.04] tracking-[-0.01em] text-zinc-950 sm:text-5xl">
+              Showroom’umuzu ziyaret edin,{' '}
+              <span className="italic text-[#8C6740]">projenizi planlayalım.</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-zinc-600">
               Özel ölçü talepleriniz, kumaş ve ahşap kartela incelemesi veya iç mimari danışmanlık
@@ -74,7 +75,7 @@ export function ContactSection({ prefilledNote = '' }: ContactSectionProps) {
                   <dd className="mt-1">
                     <a
                       href={SITE_INFO.phoneHref}
-                      className="font-display text-base font-bold text-zinc-950 hover:text-[#8C6740] transition-colors"
+                      className="font-sans text-[15px] font-semibold tracking-tight tabular-nums text-zinc-950 hover:text-[#8C6740] transition-colors"
                     >
                       {SITE_INFO.phoneDisplay}
                     </a>
@@ -111,9 +112,9 @@ export function ContactSection({ prefilledNote = '' }: ContactSectionProps) {
 
           {/* Right: Clean 3-Field Appointment & Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="border border-stone-200 bg-[#FAF9F6] p-7 sm:p-10">
-              <div className="border-b border-stone-200 pb-5">
-                <h3 className="font-display text-xl font-bold tracking-tight text-zinc-950">
+            <div className="border border-black/10 bg-[#F4F0EA] p-7 sm:p-10">
+              <div className="border-b border-black/10 pb-5">
+                <h3 className="font-display text-2xl font-medium tracking-tight text-zinc-950">
                   Showroom Randevu &amp; Bilgi Formu
                 </h3>
                 <p className="mt-1 text-sm text-zinc-600">

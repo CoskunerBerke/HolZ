@@ -1,126 +1,110 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { CORPORATE_PILLARS, SITE_INFO } from '../data/siteData'
+import { CORPORATE_PILLARS, MATERIAL_SWATCHES, PRODUCTS, SITE_INFO } from '../data/siteData'
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 export function AboutWorkshop() {
-  const sectionRef = useRef<HTMLElement | null>(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  })
-
-  const imageY = useTransform(scrollYProgress, [0, 1], ['-5%', '5%'])
+  const ref = useRef<HTMLElement | null>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const imgY = useTransform(scrollYProgress, [0, 1], ['6%', '-6%'])
+  const siena = PRODUCTS[0]
 
   return (
     <section
       id="hakkimizda"
-      ref={sectionRef}
-      className="bg-[#FAF9F6] py-24 sm:py-28 lg:py-32 text-zinc-950"
+      ref={ref}
+      className="bg-[#F4F0EA] py-24 text-zinc-950 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Two-Column Editorial Corporate Introduction */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-          {/* Left Copy Column with Masked Reveal */}
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Left copy */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, ease: EASE }}
-            className="lg:col-span-6 lg:pr-6"
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.8, ease: EASE }}
+            className="lg:col-span-6"
           >
-            <p className="font-display text-xs font-semibold tracking-[0.24em] uppercase text-[#8C6740]">
-              Ankara Siteler · Kurumsal Tanıtım
+            <p className="text-[11.5px] font-medium tracking-[0.26em] uppercase text-[#8C6740]">
+              Hakkımızda
             </p>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-[2.7rem] lg:leading-[1.12]">
-              Doğal ahşabın sıcaklığını{' '}
-              <span className="font-editorial font-medium italic text-[#8C6740]">
-                mimari disiplinle
-              </span>{' '}
-              buluşturuyoruz.
+            <h2 className="mt-5 font-display text-5xl font-medium leading-[1.02] tracking-[-0.01em] sm:text-6xl">
+              Doğal ahşabın sıcaklığı,{' '}
+              <span className="italic text-[#8C6740]">mimari bir disiplinle.</span>
             </h2>
-
-            <p className="mt-6 text-base leading-relaxed text-zinc-600">
-              Holz Concept olarak Ankara Siteler Karacakaya Caddesi’ndeki showroom’umuzda; yalnızca
-              hazır mobilya sergilemiyor, her yaşam alanının ölçüsüne, ışığına ve mimari karakterine
-              uygun bütüncül iç mekan çözümleri üretiyoruz.
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-zinc-600">
+              Holz Concept, Ankara Siteler Karacakaya Caddesi’ndeki showroom’unda hazır mobilya
+              sergilemekle yetinmez. Her yaşam alanının ölçüsüne, ışığına ve karakterine uygun
+              bütüncül çözümler tasarlar ve kendi atölyesinde üretir.
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600">
+              Masif ceviz bazalı koltuklardan heykelsi yemek masalarına, duvar boyu TV
+              sistemlerinden pirinç aydınlatmalara kadar tüm koleksiyon imalattan doğrudan
+              kontrol edilen malzeme ve işçilik standartlarıyla hazırlanır.
             </p>
 
-            <p className="mt-4 text-base leading-relaxed text-zinc-600">
-              Masif ceviz bazalı oturma gruplarından heykelsi yemek masalarına, duvar boyu TV
-              sistemlerinden doğal traverten sehpa ve pirinç aydınlatmalara kadar tüm koleksiyonumuz;
-              imalattan doğrudan kontrol edilen malzeme ve işçilik standartlarıyla hazırlanır.
-            </p>
-
-            {/* Real Catalog Detail Strip */}
-            <div className="mt-9 flex flex-col gap-5 border-t border-stone-200 pt-7 sm:flex-row sm:items-center">
-              <div className="h-24 w-36 shrink-0 overflow-hidden border border-stone-200 bg-stone-100">
-                <img
-                  src="/images/sehpa-katalog.jpg"
-                  alt="Holz Concept kurumsal kataloğu ve doğal traverten sehpa detayı"
-                  loading="lazy"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
-                />
-              </div>
-              <div>
-                <div className="font-display text-xs font-semibold tracking-[0.18em] uppercase text-zinc-900">
-                  İmalattan Doğrudan Showroom’a
+            <div className="mt-10 grid max-w-xl grid-cols-2 gap-x-6 gap-y-6 border-t border-black/10 pt-8 sm:grid-cols-4">
+              {MATERIAL_SWATCHES.map((m) => (
+                <div key={m.name}>
+                  <div
+                    className="aspect-square w-full border border-black/10"
+                    style={{
+                      backgroundImage: `url(${m.texture})`,
+                      backgroundSize: '220%',
+                      backgroundPosition: 'center',
+                    }}
+                    role="img"
+                    aria-label={m.name}
+                  />
+                  <div className="mt-2.5 text-[12.5px] font-semibold text-zinc-900">{m.name}</div>
+                  <div className="text-[11.5px] leading-snug text-zinc-500">{m.note}</div>
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
-                  Kumaş, hakiki deri, masif ahşap cila tonu ve özel ölçülendirme seçeneklerini
-                  mimar ekibimizle birlikte showroom’umuzda birebir inceleyebilirsiniz.
-                </p>
-              </div>
+              ))}
             </div>
           </motion.div>
 
-          {/* Right Real Showroom Photography with Curtain Reveal + Parallax */}
+          {/* Right: rendered product on an arch */}
           <motion.div
-            initial={{ opacity: 0, clipPath: 'inset(10% 0 0 0)' }}
-            whileInView={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.9, ease: EASE }}
             className="lg:col-span-6"
           >
-            <div className="relative border border-stone-200 bg-white p-2.5 sm:p-3">
-              <div className="aspect-[4/3] overflow-hidden bg-stone-100">
-                <motion.img
-                  style={{ y: imageY, scale: 1.09 }}
-                  src="/images/hero-salon-clean.jpg"
-                  alt="Holz Concept Ankara Siteler showroom ana oturma grubu ve aydınlatma alanı"
-                  loading="lazy"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-zinc-500">
-                <span className="font-medium text-zinc-800">Holz Concept Showroom</span>
+            <div className="relative mx-auto aspect-[4/4.4] w-full max-w-[560px] overflow-hidden bg-[#E9E2D6]">
+              <div className="absolute inset-x-[10%] bottom-0 top-[8%] rounded-t-[999px] bg-[#DDD3C2]" />
+              <motion.img
+                style={{ y: imgY }}
+                src={PRODUCTS[0].renderHover}
+                alt={`${siena.name} 3D render`}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-contain p-6 pt-24"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-5 pb-4 text-[12px] text-zinc-600">
+                <span className="font-medium text-zinc-900">{siena.name}</span>
                 <span>{SITE_INFO.addressShort}</span>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* 01 - 04 Staggered Architectural Pillar Row */}
-        <div className="mt-20 grid grid-cols-1 border-t border-stone-200 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 01 – 04 */}
+        <div className="mt-24 grid grid-cols-1 border-t border-black/10 sm:grid-cols-2 lg:grid-cols-4">
           {CORPORATE_PILLARS.map((pillar, idx) => (
             <motion.div
               key={pillar.number}
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, delay: idx * 0.08, ease: EASE }}
-              className="border-b border-stone-200 py-8 sm:px-6 sm:first:pl-0 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:first:pl-0 lg:last:pr-0"
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.65, delay: idx * 0.08, ease: EASE }}
+              className="border-b border-black/10 py-9 sm:px-6 sm:first:pl-0 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:first:pl-0 lg:last:pr-0"
             >
-              <span className="font-display text-xs font-semibold tracking-[0.22em] text-[#8C6740]">
-                {pillar.number}
-              </span>
-              <h3 className="mt-3 font-display text-lg font-bold tracking-tight text-zinc-950">
+              <span className="font-display text-3xl italic text-[#B58E63]">{pillar.number}</span>
+              <h3 className="mt-4 font-display text-[1.7rem] font-medium leading-none text-zinc-950">
                 {pillar.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-600">
-                {pillar.description}
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-600">{pillar.description}</p>
             </motion.div>
           ))}
         </div>

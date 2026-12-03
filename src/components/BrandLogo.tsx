@@ -86,14 +86,14 @@ export function BrandLogo({
 
       <span className="flex flex-col leading-none">
         <span
-          className={`font-display font-bold tracking-[0.22em] whitespace-nowrap ${
+          className={`font-sans font-bold tracking-[0.22em] whitespace-nowrap ${
             size === 'lg' ? 'text-xl' : size === 'sm' ? 'text-sm' : 'text-[17px]'
           } ${textColor}`}
         >
           HOLZ
         </span>
         <span
-          className={`mt-0.5 font-display font-medium tracking-[0.34em] whitespace-nowrap ${
+          className={`mt-0.5 font-sans font-medium tracking-[0.34em] whitespace-nowrap ${
             size === 'lg' ? 'text-[11px]' : 'text-[9.5px]'
           } ${subColor}`}
         >

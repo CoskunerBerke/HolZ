@@ -12,33 +12,31 @@ import { MobileQuickBar } from './components/MobileQuickBar'
 
 export function App() {
   const [inquiryTopic, setInquiryTopic] = useState('')
-  const [studioProductId, setStudioProductId] = useState<string | undefined>(undefined)
+  const [openProductId, setOpenProductId] = useState<string | null>(null)
 
   const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 32,
-    restDelta: 0.001,
-  })
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 32, restDelta: 0.001 })
+
+  const openProduct = (id: string) => {
+    setOpenProductId(null)
+    window.setTimeout(() => setOpenProductId(id), 0)
+  }
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-zinc-950">
-      {/* Hairline Bronze Scroll Progress Bar */}
+    <div className="min-h-screen bg-[#F4F0EA] text-zinc-950">
       <motion.div
         style={{ scaleX }}
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-[#C5A072]"
+        className="fixed left-0 right-0 top-0 z-[80] h-[2px] origin-left bg-[#B58E63]"
       />
       <Navbar />
       <main>
-        <Hero
-          onSelectProductForInquiry={setInquiryTopic}
-          onOpenProductInStudio={setStudioProductId}
-        />
+        <Hero onOpenProduct={openProduct} />
         <AboutWorkshop />
         <Services
-          selectedStudioProductId={studioProductId}
-          onSelectCollectionForInquiry={setInquiryTopic}
+          openProductId={openProductId}
+          onProductClosed={() => setOpenProductId(null)}
+          onInquiry={setInquiryTopic}
         />
         <ReviewRiver />
         <WorkshopGallery />

@@ -219,28 +219,6 @@ function createOvalTableGeometry(w: number, d: number, h: number) {
   return geo
 }
 
-/** Thick upholstered curved C-shell backrest for Aurelia barrel dining chairs */
-function createBarrelShellGeometry(outerR: number, innerR: number, height: number, arc: number) {
-  const shape = new THREE.Shape()
-  const start = -arc / 2
-  const end = arc / 2
-  shape.absarc(0, 0, outerR, start, end, false)
-  shape.absarc(0, 0, innerR, end, start, true)
-  shape.closePath()
-
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: height,
-    bevelEnabled: true,
-    bevelThickness: 0.022,
-    bevelSize: 0.016,
-    bevelSegments: 4,
-    curveSegments: 32,
-  })
-  geo.rotateX(-Math.PI / 2)
-  geo.translate(0, -height / 2, 0)
-  return geo
-}
-
 function createLathe(points: [number, number][]) {
   return new THREE.LatheGeometry(
     points.map(([r, y]) => new THREE.Vector2(r, y)),
@@ -685,152 +663,309 @@ export function MilanoSofaSculpted({
 }
 
 /**
- * 06 — AURELİA HEYKELSİ OVAL YEMEK ODASI TAKIMI (Thick Curved Upholstered Barrel Chairs)
+ * 06 — AURELİA OVAL YEMEK MASASI
+ * Oval espresso top on twin fluted pedestals + six sculpted tub chairs.
  */
+function TubChair({
+  rotY,
+  position,
+  leather,
+  fabricColor,
+  t,
+  shellGeo,
+}: {
+  rotY: number
+  position: [number, number, number]
+  leather: boolean
+  fabricColor: string
+  t: ReturnType<typeof useRealPhotoMaterials>
+  shellGeo: THREE.BufferGeometry
+}) {
+  const mat = leather ? (
+    <meshPhysicalMaterial
+      map={t.cognacMap}
+      normalMap={t.cognacNormal}
+      normalScale={new THREE.Vector2(0.5, 0.5)}
+      color="#B88F72"
+      roughness={0.5}
+      clearcoat={0.15}
+      side={THREE.DoubleSide}
+    />
+  ) : (
+    <meshStandardMaterial
+      map={t.creamMap}
+      normalMap={t.creamNormal}
+      normalScale={new THREE.Vector2(0.8, 0.8)}
+      color={fabricColor}
+      roughness={0.92}
+      side={THREE.DoubleSide}
+    />
+  )
+
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      {/* Tapered pedestal */}
+      <mesh position={[0, 0.2, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.15, 0.22, 0.4, 40]} />
+        {mat}
+      </mesh>
+      {/* Seat cushion */}
+      <mesh position={[0, 0.45, 0.01]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.245, 0.235, 0.1, 48]} />
+        {mat}
+      </mesh>
+      {/* One continuous wrap-around shell */}
+      <mesh geometry={shellGeo} position={[0, 0, 0]} castShadow receiveShadow>
+        {mat}
+      </mesh>
+    </group>
+  )
+}
+
 export function AureliaDiningSculpted({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
-  accentColor = '#EFEAE2',
+  accentColor = '#F3EEE6',
 }: SculptedModelProps) {
   const t = useRealPhotoMaterials()
 
-  const geos = useMemo(() => ({
-    tableTop: createOvalTableGeometry(2.25, 1.08, 0.055),
-    barrelShell: createBarrelShellGeometry(0.295, 0.235, 0.34, Math.PI * 1.32),
-    seatPad: createSculptedCushionGeometry(0.46, 0.09, 0.46, { crown: 0.018, bulge: 0.015 }),
-    vase: createLathe([
-      [0.05, 0],
-      [0.095, 0.11],
-      [0.085, 0.24],
-      [0.042, 0.34],
-      [0.055, 0.37],
-    ]),
-  }), [])
+  const geos = useMemo(() => {
+    // Revolved profile: outer bottom -> rim -> inner bottom (gives wall thickness + rounded rim)
+    const profile: [number, number][] = [
+      [0.27, 0.42],
+      [0.3, 0.5],
+      [0.32, 0.62],
+      [0.325, 0.74],
+      [0.31, 0.84],
+      [0.285, 0.875],
+      [0.26, 0.86],
+      [0.25, 0.8],
+      [0.255, 0.68],
+      [0.25, 0.56],
+      [0.24, 0.46],
+    ]
+    const arc = Math.PI * 1.42
+    const shell = new THREE.LatheGeometry(
+      profile.map(([r, y]) => new THREE.Vector2(r, y)),
+      64,
+      Math.PI - arc / 2,
+      arc
+    )
+    shell.computeVertexNormals()
 
-  const chairs = [
-    { pos: [-0.54, 0, 0.72] as [number, number, number], rotY: Math.PI, isLeather: false },
-    { pos: [0.54, 0, 0.72] as [number, number, number], rotY: Math.PI, isLeather: false },
-    { pos: [-0.54, 0, -0.72] as [number, number, number], rotY: 0, isLeather: false },
-    { pos: [0.54, 0, -0.72] as [number, number, number], rotY: 0, isLeather: false },
-    { pos: [-1.28, 0, 0] as [number, number, number], rotY: Math.PI / 2, isLeather: true },
-    { pos: [1.28, 0, 0] as [number, number, number], rotY: -Math.PI / 2, isLeather: true },
+    return {
+      tableTop: createOvalTableGeometry(2.25, 1.08, 0.05),
+      shell,
+      vase: createLathe([
+        [0.04, 0],
+        [0.085, 0.1],
+        [0.075, 0.22],
+        [0.035, 0.31],
+        [0.048, 0.34],
+      ]),
+    }
+  }, [])
+
+  const chairs: { pos: [number, number, number]; rotY: number; leather: boolean }[] = [
+    { pos: [-0.55, 0, 0.78], rotY: Math.PI, leather: false },
+    { pos: [0.55, 0, 0.78], rotY: Math.PI, leather: false },
+    { pos: [-0.55, 0, -0.78], rotY: 0, leather: false },
+    { pos: [0.55, 0, -0.78], rotY: 0, leather: false },
+    { pos: [-1.34, 0, 0], rotY: Math.PI / 2, leather: true },
+    { pos: [1.34, 0, 0], rotY: -Math.PI / 2, leather: true },
   ]
 
   return (
     <group position={position} rotation={rotation} scale={scale}>
-      {/* Twin Sculptural Fluted Pedestal Columns */}
-      {[-0.56, 0.56].map((x, idx) => (
-        <mesh key={idx} position={[x, 0.37, 0]} castShadow receiveShadow>
-          <cylinderGeometry args={[0.18, 0.215, 0.74, 32]} />
-          <meshStandardMaterial color="#36373A" roughness={0.6} />
-        </mesh>
-      ))}
-
-      {/* Oval Matte Espresso Tabletop */}
-      <mesh geometry={geos.tableTop} position={[0, 0.76, 0]} castShadow receiveShadow>
-        <meshPhysicalMaterial color="#2A2725" roughness={0.32} clearcoat={0.24} clearcoatRoughness={0.34} />
-      </mesh>
-
-      {/* Amber Glass Vases */}
-      <mesh geometry={geos.vase} position={[0.18, 0.79, 0.04]} castShadow>
-        <meshPhysicalMaterial color="#DAA84E" roughness={0.18} transmission={0.38} thickness={0.15} />
-      </mesh>
-      <mesh geometry={geos.vase} position={[-0.06, 0.79, -0.08]} scale={0.72} castShadow>
-        <meshPhysicalMaterial color="#E6BA5E" roughness={0.2} transmission={0.32} thickness={0.12} />
-      </mesh>
-
-      {/* 6 Sculptural Thick-Walled Barrel Pedestal Chairs */}
-      {chairs.map((c, idx) => (
-        <group key={idx} position={c.pos} rotation={[0, c.rotY, 0]}>
-          <mesh position={[0, 0.22, 0]} castShadow receiveShadow>
-            <cylinderGeometry args={[0.165, 0.225, 0.44, 28]} />
-            {c.isLeather ? (
-              <meshPhysicalMaterial map={t.cognacMap} normalMap={t.cognacNormal} roughness={0.36} clearcoat={0.22} />
-            ) : (
-              <meshStandardMaterial map={t.creamMap} normalMap={t.creamNormal} color={accentColor} roughness={0.9} />
-            )}
-          </mesh>
-          <mesh geometry={geos.seatPad} position={[0, 0.46, 0.02]} castShadow receiveShadow>
-            {c.isLeather ? (
-              <meshPhysicalMaterial map={t.cognacMap} normalMap={t.cognacNormal} roughness={0.36} clearcoat={0.22} />
-            ) : (
-              <meshStandardMaterial map={t.creamMap} normalMap={t.creamNormal} color={accentColor} roughness={0.92} />
-            )}
-          </mesh>
-          <mesh geometry={geos.barrelShell} position={[0, 0.65, 0]} rotation={[0, Math.PI, 0]} castShadow receiveShadow>
-            {c.isLeather ? (
-              <meshPhysicalMaterial map={t.cognacMap} normalMap={t.cognacNormal} roughness={0.36} clearcoat={0.22} />
-            ) : (
-              <meshStandardMaterial map={t.creamMap} normalMap={t.creamNormal} color={accentColor} roughness={0.9} />
-            )}
+      {/* Twin pedestal columns */}
+      {[-0.58, 0.58].map((x) => (
+        <group key={x} position={[x, 0, 0]}>
+          <mesh position={[0, 0.37, 0]} castShadow receiveShadow>
+            <cylinderGeometry args={[0.17, 0.2, 0.74, 48]} />
+            <meshStandardMaterial color="#4A4540" roughness={0.55} />
           </mesh>
         </group>
+      ))}
+
+      {/* Oval top – warm dark walnut with a satin clearcoat */}
+      <mesh geometry={geos.tableTop} position={[0, 0.765, 0]} castShadow receiveShadow>
+        <meshPhysicalMaterial
+          map={t.walnutMap}
+          normalMap={t.walnutNormal}
+          normalScale={new THREE.Vector2(0.35, 0.35)}
+          color="#7A6658"
+          roughness={0.38}
+          clearcoat={0.35}
+          clearcoatRoughness={0.3}
+        />
+      </mesh>
+
+      {/* Amber glass vases */}
+      <mesh geometry={geos.vase} position={[0.2, 0.79, 0.05]} castShadow>
+        <meshPhysicalMaterial color="#D9A84E" roughness={0.15} transmission={0.4} thickness={0.12} />
+      </mesh>
+      <mesh geometry={geos.vase} position={[-0.08, 0.79, -0.08]} scale={0.72} castShadow>
+        <meshPhysicalMaterial color="#E6BA5E" roughness={0.18} transmission={0.35} thickness={0.1} />
+      </mesh>
+
+      {chairs.map((c, idx) => (
+        <TubChair
+          key={idx}
+          rotY={c.rotY}
+          position={c.pos}
+          leather={c.leather}
+          fabricColor={accentColor}
+          t={t}
+          shellGeo={geos.shell}
+        />
       ))}
     </group>
   )
 }
 
 /**
- * 07 — FORMA MİMARİ TV & DUVAR SİSTEMİ
+ * 07 — FORMA TV & DUVAR SİSTEMİ
+ * Warm greige wall, fluted walnut crown, walnut-framed shelving with objects,
+ * floating console, black glass TV and warm LED strips.
  */
 export function FormaTVWallSculpted({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
-  accentColor = '#7F807A',
+  accentColor = '#A19B8C',
 }: SculptedModelProps) {
+  const t = useRealPhotoMaterials()
+  const wood = (
+    <meshStandardMaterial
+      map={t.walnutMap}
+      normalMap={t.walnutNormal}
+      normalScale={new THREE.Vector2(0.35, 0.35)}
+      color="#D9C0A8"
+      roughness={0.55}
+    />
+  )
+  const books: { w: number; h: number; c: string }[] = [
+    { w: 0.05, h: 0.26, c: '#3B4A52' },
+    { w: 0.04, h: 0.3, c: '#B9744A' },
+    { w: 0.06, h: 0.24, c: '#E6DFD1' },
+    { w: 0.045, h: 0.28, c: '#2E2E2E' },
+  ]
+
   return (
     <group position={position} rotation={rotation} scale={scale}>
-      <mesh position={[0, 1.32, -0.18]} receiveShadow>
-        <boxGeometry args={[4.4, 2.64, 0.08]} />
-        <meshStandardMaterial color={accentColor} roughness={0.7} />
+      {/* Wall plane */}
+      <mesh position={[0, 1.32, -0.2]} receiveShadow>
+        <boxGeometry args={[4.4, 2.64, 0.06]} />
+        <meshStandardMaterial color={accentColor} roughness={0.85} />
       </mesh>
-      {Array.from({ length: 28 }).map((_, i) => (
-        <mesh key={i} position={[-2.05 + i * 0.152, 2.34, -0.12]}>
-          <boxGeometry args={[0.04, 0.44, 0.03]} />
-          <meshStandardMaterial color="#6D6E68" roughness={0.75} />
+
+      {/* Fluted walnut crown */}
+      {Array.from({ length: 44 }).map((_, i) => (
+        <mesh key={i} position={[-2.1 + i * 0.0975, 2.38, -0.15]} castShadow>
+          <boxGeometry args={[0.055, 0.5, 0.05]} />
+          {wood}
         </mesh>
       ))}
-      <mesh position={[0, 0.24, 0.04]} castShadow receiveShadow>
-        <boxGeometry args={[2.1, 0.34, 0.44]} />
-        <meshStandardMaterial color="#8A8B84" roughness={0.48} />
+
+      {/* Floating console */}
+      <mesh position={[0, 0.3, -0.02]} castShadow receiveShadow>
+        <boxGeometry args={[2.0, 0.3, 0.42]} />
+        <meshStandardMaterial color="#B7B1A3" roughness={0.5} />
       </mesh>
-      <mesh position={[0, 1.28, -0.09]} castShadow>
-        <boxGeometry args={[1.64, 0.94, 0.035]} />
-        <meshPhysicalMaterial color="#0A0A0C" roughness={0.08} metalness={0.2} clearcoat={0.9} />
+      {[-0.5, 0, 0.5].map((x) => (
+        <mesh key={x} position={[x, 0.3, 0.2]}>
+          <boxGeometry args={[0.012, 0.26, 0.004]} />
+          <meshStandardMaterial color="#6C675D" />
+        </mesh>
+      ))}
+      {/* Console LED under-glow */}
+      <mesh position={[0, 0.13, -0.02]}>
+        <boxGeometry args={[1.9, 0.01, 0.3]} />
+        <meshStandardMaterial color="#FFE2B0" emissive="#FFB65C" emissiveIntensity={2.4} />
       </mesh>
-      {/* Left Open Display Column */}
-      <group position={[-1.6, 1.15, 0.02]}>
-        <mesh position={[-0.5, 0, 0]} castShadow><boxGeometry args={[0.05, 2.2, 0.38]} /><meshStandardMaterial color="#4D4A45" roughness={0.55} /></mesh>
-        <mesh position={[0.45, 0, 0]} castShadow><boxGeometry args={[0.05, 2.2, 0.38]} /><meshStandardMaterial color="#4D4A45" roughness={0.55} /></mesh>
-        {[-0.8, -0.22, 0.36, 0.94].map((sy, idx) => (
-          <group key={idx} position={[0, sy, 0]}>
-            <mesh castShadow><boxGeometry args={[0.96, 0.04, 0.36]} /><meshStandardMaterial color={accentColor} roughness={0.55} /></mesh>
-            <mesh position={[0, -0.025, -0.1]}>
-              <boxGeometry args={[0.82, 0.012, 0.015]} />
-              <meshStandardMaterial color="#FFE0AE" emissive="#FFBA63" emissiveIntensity={3.2} />
+
+      {/* Black glass TV with a faint gradient */}
+      <mesh position={[0, 1.34, -0.14]} castShadow>
+        <boxGeometry args={[1.72, 0.98, 0.04]} />
+        <meshPhysicalMaterial color="#0B0B0D" roughness={0.06} metalness={0.3} clearcoat={1} />
+      </mesh>
+
+      {/* Left open shelving */}
+      <group position={[-1.62, 1.12, 0.0]}>
+        {[-0.5, 0.5].map((x) => (
+          <mesh key={x} position={[x, 0, 0]} castShadow>
+            <boxGeometry args={[0.04, 2.2, 0.4]} />
+            {wood}
+          </mesh>
+        ))}
+        {[-0.95, -0.35, 0.25, 0.85].map((y, i) => (
+          <group key={y} position={[0, y, 0]}>
+            <mesh castShadow>
+              <boxGeometry args={[0.96, 0.035, 0.38]} />
+              {wood}
             </mesh>
+            <mesh position={[0, -0.03, -0.12]}>
+              <boxGeometry args={[0.84, 0.01, 0.02]} />
+              <meshStandardMaterial color="#FFE2B0" emissive="#FFB65C" emissiveIntensity={2.6} />
+            </mesh>
+            {i % 2 === 0 ? (
+              <>
+                {books.map((b, bi) => (
+                  <mesh key={bi} position={[-0.32 + bi * 0.06, 0.02 + b.h / 2, -0.04]} castShadow>
+                    <boxGeometry args={[b.w, b.h, 0.22]} />
+                    <meshStandardMaterial color={b.c} roughness={0.7} />
+                  </mesh>
+                ))}
+                <mesh position={[0.22, 0.14, 0]} castShadow>
+                  <sphereGeometry args={[0.1, 32, 32]} />
+                  <meshStandardMaterial color="#C79A4E" metalness={0.85} roughness={0.28} />
+                </mesh>
+              </>
+            ) : (
+              <mesh position={[0.15, 0.17, 0]} castShadow>
+                <cylinderGeometry args={[0.05, 0.08, 0.32, 24]} />
+                <meshPhysicalMaterial color="#1D4C3B" roughness={0.15} clearcoat={0.9} />
+              </mesh>
+            )}
           </group>
         ))}
-        <mesh position={[-0.12, 0.56, 0]} castShadow>
-          <cylinderGeometry args={[0.045, 0.075, 0.34, 18]} />
-          <meshStandardMaterial color="#C89E54" metalness={0.88} roughness={0.22} />
-        </mesh>
       </group>
-      {/* Right Vitrine Column */}
-      <group position={[1.6, 1.15, 0.02]}>
-        <mesh position={[-0.48, 0, 0]} castShadow><boxGeometry args={[0.05, 2.2, 0.38]} /><meshStandardMaterial color="#4D4A45" roughness={0.55} /></mesh>
-        <mesh position={[0.52, 0, 0]} castShadow><boxGeometry args={[0.05, 2.2, 0.38]} /><meshStandardMaterial color="#4D4A45" roughness={0.55} /></mesh>
-        <mesh position={[0.08, -0.25, 0.19]} castShadow>
-          <boxGeometry args={[0.84, 1.55, 0.025]} />
-          <meshPhysicalMaterial color="#2D241C" roughness={0.1} metalness={0.25} transmission={0.48} thickness={0.05} />
+
+      {/* Right vitrine */}
+      <group position={[1.62, 1.12, 0.0]}>
+        {[-0.5, 0.5].map((x) => (
+          <mesh key={x} position={[x, 0, 0]} castShadow>
+            <boxGeometry args={[0.04, 2.2, 0.4]} />
+            {wood}
+          </mesh>
+        ))}
+        <mesh position={[0, -0.3, 0.19]} castShadow>
+          <boxGeometry args={[0.96, 1.5, 0.02]} />
+          <meshPhysicalMaterial
+            color="#4A3A2C"
+            roughness={0.1}
+            metalness={0.2}
+            transmission={0.45}
+            thickness={0.05}
+          />
         </mesh>
-        <mesh position={[-0.28, -0.12, 0.22]}>
-          <cylinderGeometry args={[0.01, 0.01, 0.32, 12]} />
-          <meshStandardMaterial color="#CFA664" metalness={0.9} roughness={0.2} />
+        <mesh position={[-0.38, -0.2, 0.22]}>
+          <cylinderGeometry args={[0.009, 0.009, 0.34, 16]} />
+          <meshStandardMaterial color="#C9A15F" metalness={0.9} roughness={0.22} />
         </mesh>
-        <mesh position={[0.02, 0.65, 0]} castShadow><boxGeometry args={[1.0, 0.04, 0.36]} /><meshStandardMaterial color={accentColor} roughness={0.55} /></mesh>
+        <mesh position={[0, 0.72, 0]} castShadow>
+          <boxGeometry args={[0.96, 0.035, 0.38]} />
+          {wood}
+        </mesh>
+        <mesh position={[0, 0.42, -0.02]} castShadow>
+          <boxGeometry args={[0.96, 0.03, 0.34]} />
+          {wood}
+        </mesh>
+        <mesh position={[-0.2, 0.9, 0]} castShadow>
+          <cylinderGeometry args={[0.06, 0.09, 0.3, 28]} />
+          <meshStandardMaterial color="#E7DFD0" roughness={0.5} />
+        </mesh>
       </group>
     </group>
   )

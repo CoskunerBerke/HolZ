@@ -2,12 +2,12 @@
 
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
     --font-editorial: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --holz-ink: #09090b;
+    --holz-ink: #1c1b19;
     --holz-charcoal: #141413;
-    --holz-stone: #faf9f6;
+    --holz-stone: #f4f0ea;
     --holz-sand: #f2efe9;
     --holz-bronze: #b58e63;
     --holz-bronze-dark: #8c6740;
@@ -33,10 +33,14 @@
   h4,
   .font-display {
     font-family: var(--font-display);
+    font-feature-settings: 'lnum' 1;
+    font-variant-numeric: lining-nums;
   }
 
   .font-editorial {
     font-family: var(--font-editorial);
+    font-feature-settings: 'lnum' 1;
+    font-variant-numeric: lining-nums;
   }
 }
 
@@ -61,60 +65,6 @@
   animation-play-state: paused;
 }
 
-/* Subtle cinema cinewhoop hovering drift inside Showroom Loop */
-@keyframes drone-drift {
-  0% {
-    transform: scale(1.02) translate3d(0%, 0%, 0);
-  }
-  33% {
-    transform: scale(1.06) translate3d(-1.1%, -0.5%, 0);
-  }
-  66% {
-    transform: scale(1.04) translate3d(0.9%, 0.4%, 0);
-  }
-  100% {
-    transform: scale(1.02) translate3d(0%, 0%, 0);
-  }
-}
-
-.animate-drone-drift {
-  animation: drone-drift 15s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Smooth drone arrive zoom-settle for clicked product close-ups */
-@keyframes product-focus {
-  0% {
-    transform: scale(1.14);
-  }
-  100% {
-    transform: scale(1.01);
-  }
-}
-
-.animate-product-focus {
-  animation: product-focus 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform;
-}
-
-/* Sleek thin scrollbar for horizontal drone product loop bar */
-.scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(197, 160, 114, 0.55) rgba(255, 255, 255, 0.08);
-}
-
-.scrollbar-thin::-webkit-scrollbar {
-  height: 5px;
-}
-
-.scrollbar-thin::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background: rgba(197, 160, 114, 0.6);
-}
-
 /* Editorial reveal utility */
 .reveal-fade {
   opacity: 0;
@@ -135,13 +85,31 @@
   .animate-river-continuous {
     animation-duration: 120s;
   }
-  .animate-drone-drift,
-  .animate-product-focus {
-    animation: none;
-  }
   .reveal-fade {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* Slow editorial marquee under the hero */
+@keyframes marquee-slow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-slow 48s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow {
+    animation-duration: 160s;
   }
 }

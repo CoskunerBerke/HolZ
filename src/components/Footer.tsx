@@ -44,7 +44,7 @@ export function Footer() {
             <p className="mt-3">
               <a
                 href={SITE_INFO.phoneHref}
-                className="font-display text-sm font-semibold text-white hover:text-[#C5A072] transition-colors"
+                className="font-sans text-sm font-semibold tabular-nums text-white hover:text-[#C5A072] transition-colors"
               >
                 {SITE_INFO.phoneDisplay}
               </a>

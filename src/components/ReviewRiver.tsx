@@ -19,18 +19,19 @@ export function ReviewRiver() {
           }`}
         >
           <div className="max-w-2xl">
-            <p className="font-display text-xs font-semibold tracking-[0.24em] uppercase text-[#C5A072]">
+            <p className="text-[11.5px] font-medium tracking-[0.26em] uppercase text-[#C5A072]">
               Doğrulanmış Google Haritalar Yorumları
             </p>
-            <h2 className="mt-3.5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Müşterilerimizin gerçek Google değerlendirmeleri.
+            <h2 className="mt-4 font-display text-4xl font-medium leading-[1.04] tracking-[-0.01em] text-white sm:text-5xl">
+              Müşterilerimizin gerçek{' '}
+              <span className="italic text-[#C5A072]">Google değerlendirmeleri.</span>
             </h2>
           </div>
 
           {/* Crisp Editorial Google Score Lockup */}
           <div className="flex flex-wrap items-center gap-6 border-l border-white/15 pl-5">
             <div className="flex items-center gap-4">
-              <div className="font-display text-4xl font-bold tracking-tight text-white">
+              <div className="font-sans text-3xl font-semibold tracking-tight tabular-nums text-white">
                 {SITE_INFO.googleRating}
               </div>
               <div>

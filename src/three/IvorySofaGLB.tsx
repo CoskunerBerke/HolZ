@@ -14,7 +14,7 @@ export interface IvorySofaGLBProps {
   leatherColor?: string
 }
 
-const GLB_URL = '/models/ivory-sofa.glb'
+const GLB_URL = '/models/ivory-sofa-full.glb'
 
 /**
  * Real Blender 4.3 sculpted 3D model (70,634 triangles, 44 named meshes, 7 PBR materials):
@@ -52,7 +52,8 @@ export function IvorySofaGLB({
   // Apply live swatch color tinting cleanly to the exact named Blender materials
   useEffect(() => {
     const fabricTint = new THREE.Color(upholsteryColor)
-    const weltTint = fabricTint.clone().multiplyScalar(0.96)
+    // 'Ivory | welt and stitching' has no baseColorTexture (only baseColorFactor ~#D4CAB7)
+    const weltTint = new THREE.Color('#D4CAB7').multiply(fabricTint)
     const woodTint = woodColor ? new THREE.Color(woodColor) : null
     const leatherTint = leatherColor ? new THREE.Color(leatherColor) : null
 
@@ -64,44 +65,73 @@ export function IvorySofaGLB({
       for (const mat of mats) {
         if (!mat || !(mat instanceof THREE.MeshStandardMaterial)) continue
 
-        mat.envMapIntensity = 1.15
+        // The Blender GLB export wired color albedo images into normalTexture slots
+        // (turning dark colors into inverted tangent normals). Convert to clean bumpMap instead.
+        if (mat.normalMap) {
+          mat.normalMap = null
+        }
+
+        mat.envMapIntensity = 0.85
 
         if (mat.name === 'Ivory | woven upholstery') {
+          if (mat.map) {
+            mat.bumpMap = mat.map
+            mat.bumpScale = 0.0025
+          }
           mat.color.copy(fabricTint)
-          mat.roughness = 0.92
-          mat.envMapIntensity = 0.75
+          mat.roughness = 0.9
+          mat.envMapIntensity = 0.65
           mat.needsUpdate = true
         } else if (mat.name === 'Ivory | welt and stitching') {
           mat.color.copy(weltTint)
-          mat.roughness = 0.94
-          mat.envMapIntensity = 0.72
+          mat.roughness = 0.92
+          mat.envMapIntensity = 0.65
           mat.needsUpdate = true
         } else if (mat.name === 'Walnut | base rail') {
+          if (mat.map) {
+            mat.bumpMap = mat.map
+            mat.bumpScale = 0.003
+          }
           if (woodTint) {
             mat.color.copy(woodTint)
           } else {
             mat.color.set('#FFFFFF')
           }
           mat.roughness = 0.42
-          mat.envMapIntensity = 0.85
+          mat.envMapIntensity = 0.55
           mat.needsUpdate = true
-        } else if (
-          mat.name === 'Espresso | leather accent cushion' ||
-          mat.name === 'Espresso | leather welt'
-        ) {
-          if (leatherTint) {
-            mat.color.copy(leatherTint)
-          } else {
-            mat.color.set('#B5764A')
+        } else if (mat.name === 'Espresso | leather accent cushion') {
+          if (mat.map) {
+            mat.bumpMap = mat.map
+            mat.bumpScale = 0.0035
           }
-          mat.roughness = 0.42
+          if (leatherTint) {
+            mat.color.setRGB(
+              Math.min(7, leatherTint.r / 0.09),
+              Math.min(5.5, leatherTint.g / 0.08),
+              Math.min(4, leatherTint.b / 0.07),
+            )
+          } else {
+            mat.color.setRGB(1.8, 1.35, 1.0)
+          }
+          mat.roughness = 0.36
           mat.metalness = 0.0
-          mat.envMapIntensity = 0.22
+          mat.envMapIntensity = 0.35
+          mat.needsUpdate = true
+        } else if (mat.name === 'Espresso | leather welt') {
+          if (leatherTint) {
+            mat.color.copy(leatherTint).multiplyScalar(0.35)
+          } else {
+            mat.color.set('#2B1910')
+          }
+          mat.roughness = 0.38
+          mat.metalness = 0.0
+          mat.envMapIntensity = 0.35
           mat.needsUpdate = true
         } else if (mat.name === 'Dark bronze | blade feet') {
           mat.metalness = 0.85
           mat.roughness = 0.28
-          mat.envMapIntensity = 1.1
+          mat.envMapIntensity = 1.0
           mat.needsUpdate = true
         }
       }
