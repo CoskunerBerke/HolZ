@@ -180,8 +180,8 @@ export const SHOWROOM_3D_PRODUCTS: Showroom3DProduct[] = [
     name: 'Siena Masif Ceviz & Krem Koltuk',
     category: 'Oturma Grubu',
     price: '₺148.500',
-    dimensions: '276 × 104 × 78 cm (Özel ölçü üretilebilir)',
-    materials: 'Masif ceviz alt baza · İthal krem bukle kumaş · Hakiki espresso deri kırlent',
+    dimensions: '250 × 100 × 75 cm · Oturum: 44 cm (Özel ölçü üretilebilir)',
+    materials: 'Masif ceviz alt baza · Biyeli krem dokuma kumaş · Hakiki espresso deri kırlent · Bronz ayak',
     description:
       'Geniş kapitone oturum derinliği, fırınlanmış gürgen iskeleti ve tek parça masif ceviz alt kasasıyla Holz Concept ana salonunun imza koltuğu.',
     thumbnail: '/images/koltuk-krem-ceviz.jpg',

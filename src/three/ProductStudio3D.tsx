@@ -1,17 +1,16 @@
 import { Component, Suspense, useState, type ReactNode } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
+import { ContactShadows, Environment, Html, Lightformer, OrbitControls } from '@react-three/drei'
 import { Moon, Sun } from 'lucide-react'
 import * as THREE from 'three'
 import type { FurnitureModelKey } from '../data/siteData'
+import { IvorySofaGLB } from './IvorySofaGLB'
 import {
   AureliaDiningSculpted,
   FormaTVWallSculpted,
   MilanoSofaSculpted,
   NeroCoffeeTableSculpted,
   PrismaChandelierSculpted,
-  SienaSofaSculpted,
-  VegaSofaSculpted,
   VetroPietraSculpted,
 } from './SculptedFurniture'
 
@@ -41,12 +40,33 @@ class StudioErrorBoundary extends Component<
   }
 }
 
+function LoadingIndicator() {
+  return (
+    <Html center>
+      <div className="border border-stone-300 bg-white/90 px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-zinc-800 backdrop-blur-md whitespace-nowrap">
+        3D Model Yükleniyor...
+      </div>
+    </Html>
+  )
+}
+
 function StudioModel({ modelKey, accentColor }: { modelKey: FurnitureModelKey; accentColor?: string }) {
   switch (modelKey) {
     case 'siena':
-      return <SienaSofaSculpted position={[0, -0.44, 0]} accentColor={accentColor} />
+      return (
+        <IvorySofaGLB
+          position={[0, -0.44, 0]}
+          upholsteryColor={accentColor ?? '#FFFFFF'}
+        />
+      )
     case 'vega':
-      return <VegaSofaSculpted position={[0, -0.44, 0]} accentColor={accentColor} />
+      return (
+        <IvorySofaGLB
+          position={[0, -0.44, 0]}
+          upholsteryColor={accentColor ?? '#6D7077'}
+          leatherColor="#B88766"
+        />
+      )
     case 'nero':
       return <NeroCoffeeTableSculpted position={[0, -0.26, 0]} woodColor={accentColor} scale={1.15} />
     case 'prisma':
@@ -64,8 +84,8 @@ function StudioModel({ modelKey, accentColor }: { modelKey: FurnitureModelKey; a
 
 /**
  * Milan Architectural Gallery 3D Product Studio
- * Features high-poly sculpted models mapped with REAL cropped showroom photo textures,
- * selectable Light Cyclorama / Dark Gallery lighting, and silky 360° OrbitControls.
+ * Renders the user's real Blender 4.3 GLB sofa model (70K tris, 44 named meshes)
+ * plus real-photo-textured 3D collection models with soft studio lighting & 360° OrbitControls.
  */
 export function ProductStudio3D({
   modelKey,
@@ -80,87 +100,98 @@ export function ProductStudio3D({
       ? [0.4, 0.25, 4.15]
       : modelKey === 'aurelia'
         ? [2.65, 1.65, 2.85]
-        : [2.45, 1.25, 2.65]
+        : modelKey === 'siena' || modelKey === 'vega'
+          ? [2.15, 1.12, 2.35]
+          : [2.45, 1.25, 2.65]
 
   return (
     <div
       className={`relative h-full w-full transition-colors duration-300 ${
-        isLight ? 'bg-[#F3EFE9]' : 'bg-[#121211]'
+        isLight ? 'bg-[#ECEAE5]' : 'bg-[#121211]'
       }`}
     >
       <StudioErrorBoundary>
         <Canvas
           shadows
           dpr={[1, 2]}
-          camera={{ position: camPos, fov: 38, near: 0.1, far: 30 }}
+          camera={{ position: camPos, fov: 36, near: 0.1, far: 30 }}
           gl={{
             antialias: true,
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: isLight ? 1.04 : 1.1,
+            toneMappingExposure: isLight ? 1.02 : 1.08,
           }}
         >
-          <color attach="background" args={[isLight ? '#F3EFE9' : '#121211']} />
+          <color attach="background" args={[isLight ? '#E6E3DD' : '#121211']} />
 
+          {/* Sculpted Photographer Softbox Environment (Dark neutral dome + directional key softboxes for crisp 3D shadow depth) */}
           <Environment resolution={128}>
-            <color attach="background" args={[isLight ? '#EFEAE2' : '#171615']} />
+            <color attach="background" args={[isLight ? '#2C2A28' : '#121110']} />
             <Lightformer
               form="rect"
-              intensity={isLight ? 2.2 : 2.8}
-              color="#FFF6EA"
-              position={[4, 6, 4]}
-              rotation={[Math.PI / 3, 0.4, 0]}
-              scale={[8, 6, 1]}
+              intensity={isLight ? 3.2 : 3.4}
+              color="#FFF8EE"
+              position={[4, 6.5, 4.5]}
+              rotation={[Math.PI / 3, 0.45, 0]}
+              scale={[7, 5, 1]}
             />
             <Lightformer
               form="rect"
               intensity={isLight ? 1.8 : 2.2}
-              color="#FFE6C2"
-              position={[-5, 3, -3]}
+              color="#FFE4C2"
+              position={[-5.5, 3.2, 1.5]}
               rotation={[0, Math.PI / 2, 0]}
-              scale={[6, 3, 1]}
+              scale={[5, 2.8, 1]}
             />
             <Lightformer
-              form="ring"
-              intensity={isLight ? 1.2 : 0.8}
-              color="#E5EDF5"
-              position={[0, 4, -5]}
-              scale={[6, 6, 1]}
+              form="rect"
+              intensity={isLight ? 1.2 : 1.0}
+              color="#DCE6F2"
+              position={[0, 4.5, -5.5]}
+              scale={[6, 3, 1]}
             />
           </Environment>
 
-          <ambientLight intensity={isLight ? 0.58 : 0.42} color="#FAF4EA" />
+          <ambientLight intensity={isLight ? 0.28 : 0.22} color="#FAF3E8" />
           <directionalLight
-            position={[4.5, 6.5, 5]}
-            intensity={isLight ? 1.35 : 1.55}
+            position={[4.2, 6.8, 4.8]}
+            intensity={isLight ? 1.85 : 1.95}
             castShadow
-            color="#FFF4E2"
+            shadow-mapSize-width={1024}
+            shadow-mapSize-height={1024}
+            shadow-bias={-0.0004}
+            color="#FFF5E6"
+          />
+          <directionalLight
+            position={[-4.0, 3.5, -3.0]}
+            intensity={isLight ? 0.55 : 0.65}
+            color="#E4ECF6"
           />
 
-          <Suspense fallback={null}>
+          <Suspense fallback={<LoadingIndicator />}>
             <StudioModel modelKey={modelKey} accentColor={accentColor} />
             <ContactShadows
               position={[
                 0,
-                modelKey === 'forma' ? -1.11 : modelKey === 'aurelia' ? -0.44 : -0.43,
+                modelKey === 'forma' ? -1.11 : modelKey === 'aurelia' ? -0.44 : -0.438,
                 0,
               ]}
-              opacity={isLight ? 0.42 : 0.65}
-              scale={7.5}
-              blur={2.4}
-              far={3}
-              resolution={256}
+              opacity={isLight ? 0.46 : 0.68}
+              scale={7.2}
+              blur={2.2}
+              far={2.6}
+              resolution={512}
               frames={1}
             />
           </Suspense>
 
           <OrbitControls
             autoRotate
-            autoRotateSpeed={1.0}
+            autoRotateSpeed={0.9}
             enableDamping
             dampingFactor={0.07}
             enablePan={false}
-            minDistance={1.55}
-            maxDistance={6.2}
+            minDistance={1.5}
+            maxDistance={6.0}
             maxPolarAngle={Math.PI * 0.49}
           />
         </Canvas>
