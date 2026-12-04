@@ -72,12 +72,19 @@ export function ContactSection({ prefilledNote = '' }: ContactSectionProps) {
                   <dt className="text-[11px] font-semibold tracking-[0.16em] uppercase text-zinc-500">
                     Telefon
                   </dt>
-                  <dd className="mt-1">
+                  <dd className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                     <a
                       href={SITE_INFO.phoneHref}
                       className="font-sans text-[15px] font-semibold tracking-tight tabular-nums text-zinc-950 hover:text-[#8C6740] transition-colors"
                     >
                       {SITE_INFO.phoneDisplay}
+                    </a>
+                    <span className="text-zinc-300" aria-hidden="true">·</span>
+                    <a
+                      href={SITE_INFO.mobileHref}
+                      className="font-sans text-[15px] font-semibold tracking-tight tabular-nums text-zinc-950 hover:text-[#8C6740] transition-colors"
+                    >
+                      {SITE_INFO.mobileDisplay}
                     </a>
                   </dd>
                 </div>

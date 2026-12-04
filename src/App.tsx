@@ -5,6 +5,7 @@ import { Hero } from './components/Hero'
 import { AboutWorkshop } from './components/AboutWorkshop'
 import { Services } from './components/Services'
 import { ReviewRiver } from './components/ReviewRiver'
+import { ReelsSection } from './components/ReelsSection'
 import { WorkshopGallery } from './components/WorkshopGallery'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
@@ -38,6 +39,7 @@ export function App() {
           onProductClosed={() => setOpenProductId(null)}
           onInquiry={setInquiryTopic}
         />
+        <ReelsSection onOpenProduct={openProduct} />
         <ReviewRiver />
         <WorkshopGallery onOpenProduct={openProduct} />
         <ContactSection prefilledNote={inquiryTopic} />
