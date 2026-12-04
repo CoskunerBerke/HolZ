@@ -5,7 +5,7 @@ export function MobileQuickBar() {
   return (
     <div
       aria-label="Hızlı İletişim Çubuğu"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-stone-200 bg-white/95 backdrop-blur-md md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
       <div className="grid grid-cols-3 divide-x divide-stone-200">
         <a

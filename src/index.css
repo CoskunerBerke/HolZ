@@ -25,6 +25,34 @@
     overflow-x: clip;
     background-color: var(--holz-stone);
     color: var(--holz-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  video {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  /* Smart TV D-Pad & keyboard accessibility focus ring */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #c5a072;
+    outline-offset: 3px;
+  }
+
+  /* 1080p & 4K Smart TV living-room readability scaling */
+  @media (min-width: 1920px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  @media (min-width: 2560px) {
+    html {
+      font-size: 19px;
+    }
   }
 
   h1,
