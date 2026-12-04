@@ -14,6 +14,9 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const onDark = !scrolled && !mobileOpen
+  const linkTone = onDark ? 'text-white/85 hover:text-white' : 'text-zinc-700 hover:text-zinc-950'
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
@@ -29,7 +32,7 @@ export function Navbar() {
           aria-label="Holz Concept Ana Sayfa"
           onClick={() => setMobileOpen(false)}
         >
-          <BrandLogo size="md" />
+          <BrandLogo size="md" light={onDark} />
         </a>
 
         <nav aria-label="Ana Menü" className="hidden lg:flex items-center gap-9">
@@ -37,7 +40,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap text-[12.5px] font-medium tracking-[0.12em] uppercase text-zinc-700 transition-colors hover:text-zinc-950"
+              className={`whitespace-nowrap text-[12.5px] font-medium tracking-[0.12em] uppercase transition-colors ${linkTone}`}
             >
               {item.label}
             </a>
@@ -47,14 +50,14 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-3 shrink-0">
           <a
             href={SITE_INFO.phoneHref}
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-2.5 text-[13px] font-medium text-zinc-800 transition-colors hover:text-[#8C6740]"
+            className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:text-[#C5A072] ${onDark ? 'text-white' : 'text-zinc-800'}`}
           >
             <Phone className="h-3.5 w-3.5 shrink-0 text-[#8C6740]" />
             <span>{SITE_INFO.phoneCompact}</span>
           </a>
           <a
             href="#iletisim"
-            className="inline-flex shrink-0 items-center justify-center whitespace-nowrap bg-zinc-950 px-5 py-2.5 text-[12.5px] font-semibold tracking-[0.08em] text-white transition-colors hover:bg-[#8C6740]"
+            className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap px-5 py-2.5 text-[12.5px] font-semibold tracking-[0.08em] transition-colors ${onDark ? 'bg-white text-zinc-950 hover:bg-[#C5A072]' : 'bg-zinc-950 text-white hover:bg-[#8C6740]'}`}
           >
             Randevu Al
           </a>
@@ -65,7 +68,11 @@ export function Navbar() {
           onClick={() => setMobileOpen((p) => !p)}
           aria-label={mobileOpen ? 'Menüyü kapat' : 'Menüyü aç'}
           aria-expanded={mobileOpen}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-black/15 bg-white/60 text-zinc-950 lg:hidden"
+          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center border transition-colors lg:hidden ${
+            onDark
+              ? 'border-white/30 bg-white/10 text-white hover:bg-white/20'
+              : 'border-black/15 bg-white/75 text-zinc-950 hover:bg-white'
+          }`}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>

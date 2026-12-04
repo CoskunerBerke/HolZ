@@ -48,6 +48,23 @@ export function Footer() {
               >
                 {SITE_INFO.phoneDisplay}
               </a>
+              <span className="mx-2 text-zinc-600">·</span>
+              <a
+                href={SITE_INFO.mobileHref}
+                className="font-sans text-sm font-semibold tabular-nums text-white hover:text-[#C5A072] transition-colors"
+              >
+                {SITE_INFO.mobileDisplay}
+              </a>
+            </p>
+            <p className="mt-2">
+              <a
+                href={SITE_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-zinc-300 transition-colors hover:text-[#C5A072]"
+              >
+                Instagram · {SITE_INFO.instagramHandle}
+              </a>
             </p>
             <p className="mt-2 text-xs text-zinc-500">
               {SITE_INFO.workingHoursWeekday} · {SITE_INFO.workingHoursSunday}
