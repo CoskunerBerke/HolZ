@@ -141,3 +141,123 @@
     animation-duration: 160s;
   }
 }
+
+/* ============================================================================
+   ZERO-JITTER NATIVE GPU COMPOSITOR CINEMA MOTION (60Hz / 120Hz / 144Hz / 4K TV)
+   Pure transform3d + opacity on the GPU compositor thread — zero 30fps video
+   decoder judder, zero H.264 moire shimmer, zero pause controls, instant load.
+   Constant 0.02deg micro-tilt keeps Firefox WebRender & Chromium Viz on full
+   floating-point GPU bilinear sampling (prevents integer pixel snapping).
+   ============================================================================ */
+@keyframes cinema-dolly-in {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.02) rotate(0.02deg);
+  }
+  100% {
+    transform: translate3d(0, -1.2%, 0) scale(1.10) rotate(0.02deg);
+  }
+}
+
+@keyframes cinema-dolly-out {
+  0% {
+    transform: translate3d(0, -1.0%, 0) scale(1.10) rotate(0.02deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.02) rotate(0.02deg);
+  }
+}
+
+@keyframes cinema-pan-right {
+  0% {
+    transform: translate3d(-2.2%, 0, 0) scale(1.10) rotate(0.02deg);
+  }
+  100% {
+    transform: translate3d(2.2%, 0, 0) scale(1.10) rotate(0.02deg);
+  }
+}
+
+@keyframes cinema-pan-left {
+  0% {
+    transform: translate3d(2.2%, 0, 0) scale(1.10) rotate(0.02deg);
+  }
+  100% {
+    transform: translate3d(-2.2%, 0, 0) scale(1.10) rotate(0.02deg);
+  }
+}
+
+@keyframes cinema-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes cinema-bar-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.cinema-layer {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: center center;
+}
+
+.cinema-fade-in {
+  animation: cinema-fade-in 1.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.cinema-reel-fade-in {
+  animation: cinema-fade-in 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.cinema-dolly-in {
+  animation: cinema-dolly-in 7.5s linear forwards;
+}
+
+.cinema-dolly-out {
+  animation: cinema-dolly-out 7.5s linear forwards;
+}
+
+.cinema-pan-right {
+  animation: cinema-pan-right 7.5s linear forwards;
+}
+
+.cinema-pan-left {
+  animation: cinema-pan-left 7.5s linear forwards;
+}
+
+.cinema-reel-dolly-in {
+  animation: cinema-dolly-in 6.4s linear forwards;
+}
+
+.cinema-reel-dolly-out {
+  animation: cinema-dolly-out 6.4s linear forwards;
+}
+
+.cinema-reel-pan-right {
+  animation: cinema-pan-right 6.4s linear forwards;
+}
+
+.cinema-reel-pan-left {
+  animation: cinema-pan-left 6.4s linear forwards;
+}
+
+.cinema-bar-fill {
+  transform-origin: left center;
+  will-change: transform;
+  animation: cinema-bar-progress 5.5s linear forwards;
+}
+
+.cinema-reel-bar-fill {
+  transform-origin: left center;
+  will-change: transform;
+  animation: cinema-bar-progress 4.6s linear forwards;
+}

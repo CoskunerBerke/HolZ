@@ -2,27 +2,83 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { MARQUEE_ITEMS, SITE_INFO } from '../data/siteData'
+import type { CinemaMotionKind } from '../data/products'
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
+const HERO_STEP_MS = 5500
 
 interface HeroProps {
   onOpenProduct: (productId: string) => void
 }
 
-const HERO_CHAPTERS = [
-  { number: '01', title: 'Showroom Ana Galeri', productId: 'modena', cta: 'Modena Köşe' },
-  { number: '02', title: 'Modena Kavisli Köşe', productId: 'modena', cta: 'Modena Köşe' },
-  { number: '03', title: 'Savona Deri Chester', productId: 'savona', cta: 'Savona Chester' },
-  { number: '04', title: 'Aurelia Yemek Odası', productId: 'aurelia', cta: 'Aurelia Masa' },
-  { number: '05', title: 'Palazzo Yatak Odası', productId: 'palazzo', cta: 'Palazzo Yatak' },
-  { number: '06', title: 'Atelier Giyinme Odası', productId: 'atelier', cta: 'Atelier Dolap' },
-] as const
+const HERO_CHAPTERS: ReadonlyArray<{
+  number: string
+  title: string
+  productId: string
+  cta: string
+  src: string
+  motion: CinemaMotionKind
+}> = [
+  {
+    number: '01',
+    title: 'Showroom Ana Galeri',
+    productId: 'modena',
+    cta: 'Modena Köşe',
+    src: '/renders/hero-showroom-wide.webp',
+    motion: 'dolly-in',
+  },
+  {
+    number: '02',
+    title: 'Modena Kavisli Köşe',
+    productId: 'modena',
+    cta: 'Modena Köşe',
+    src: '/renders/modena-room.webp',
+    motion: 'pan-right',
+  },
+  {
+    number: '03',
+    title: 'Savona Deri Chester',
+    productId: 'savona',
+    cta: 'Savona Chester',
+    src: '/renders/savona-room.webp',
+    motion: 'dolly-out',
+  },
+  {
+    number: '04',
+    title: 'Aurelia Yemek Odası',
+    productId: 'aurelia',
+    cta: 'Aurelia Masa',
+    src: '/renders/aurelia-room.webp',
+    motion: 'pan-left',
+  },
+  {
+    number: '05',
+    title: 'Palazzo Yatak Odası',
+    productId: 'palazzo',
+    cta: 'Palazzo Yatak',
+    src: '/renders/palazzo-room.webp',
+    motion: 'dolly-in',
+  },
+  {
+    number: '06',
+    title: 'Atelier Giyinme Odası',
+    productId: 'atelier',
+    cta: 'Atelier Dolap',
+    src: '/renders/atelier-room.webp',
+    motion: 'pan-right',
+  },
+]
+
+const MOTION_CLASS: Record<CinemaMotionKind, string> = {
+  'dolly-in': 'cinema-dolly-in',
+  'dolly-out': 'cinema-dolly-out',
+  'pan-right': 'cinema-pan-right',
+  'pan-left': 'cinema-pan-left',
+}
 
 export function Hero({ onOpenProduct }: HeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
-  const videoRef = useRef<HTMLVideoElement | null>(null)
-  const [chapterIdx, setChapterIdx] = useState(0)
-  const [progressPct, setProgressPct] = useState(0)
+  const [step, setStep] = useState(0)
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -30,45 +86,25 @@ export function Hero({ onOpenProduct }: HeroProps) {
   })
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-8%'])
 
-  // Lock continuous muted playback across iOS Safari, iPadOS, Android, Desktop, and Smart TVs (unstoppable)
+  // Preload all 6 architectural scenes cleanly so cross-dissolves are instant on every device
   useEffect(() => {
-    const v = videoRef.current
-    if (!v) return
-    v.muted = true
-    v.defaultMuted = true
-    v.setAttribute('playsinline', '')
-    v.setAttribute('webkit-playsinline', 'true')
-
-    const ensurePlay = () => {
-      if (document.visibilityState !== 'hidden' && v.paused) {
-        v.muted = true
-        void v.play().catch(() => {})
-      }
-    }
-    ensurePlay()
-
-    const onVisibility = () => ensurePlay()
-    const onFirstTouch = () => ensurePlay()
-    document.addEventListener('visibilitychange', onVisibility)
-    window.addEventListener('touchstart', onFirstTouch, { passive: true, once: true })
-    window.addEventListener('pointerdown', onFirstTouch, { passive: true, once: true })
-    return () => {
-      document.removeEventListener('visibilitychange', onVisibility)
-      window.removeEventListener('touchstart', onFirstTouch)
-      window.removeEventListener('pointerdown', onFirstTouch)
-    }
+    HERO_CHAPTERS.forEach((ch) => {
+      const img = new Image()
+      img.src = ch.src
+    })
   }, [])
 
-  const handleTimeUpdate = () => {
-    const v = videoRef.current
-    if (!v || !v.duration || !Number.isFinite(v.duration)) return
-    const ratio = (v.currentTime % v.duration) / v.duration
-    setProgressPct(ratio * 100)
-    const idx = Math.min(HERO_CHAPTERS.length - 1, Math.floor(ratio * HERO_CHAPTERS.length))
-    setChapterIdx(idx)
-  }
+  // Unstoppable continuous showroom sequence (zero pause control, pure GPU compositor transitions)
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setStep((s) => s + 1)
+    }, HERO_STEP_MS)
+    return () => window.clearInterval(id)
+  }, [])
 
-  const activeChapter = HERO_CHAPTERS[chapterIdx]
+  const activeIdx = step % HERO_CHAPTERS.length
+  const prevIdx = step > 0 ? (step - 1) % HERO_CHAPTERS.length : null
+  const activeChapter = HERO_CHAPTERS[activeIdx]
 
   return (
     <section
@@ -77,32 +113,38 @@ export function Hero({ onOpenProduct }: HeroProps) {
       aria-label="Holz Concept"
       className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-zinc-950 text-white"
     >
-      {/* Full-bleed 16:9 Architectural Cinema Showroom Film — continuous, unpausable */}
-      <video
-        ref={videoRef}
-        className="pointer-events-none select-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
-        src="/video/holz-hero.mp4"
-        poster="/video/holz-hero-poster.webp"
-        autoPlay
-        loop
-        muted
-        playsInline
-        controls={false}
-        disablePictureInPicture
-        disableRemotePlayback
-        tabIndex={-1}
-        preload="auto"
-        onTimeUpdate={handleTimeUpdate}
-        onPause={(e) => {
-          const v = e.currentTarget
-          if (document.visibilityState !== 'hidden') {
-            v.muted = true
-            void v.play().catch(() => {})
-          }
-        }}
-        onContextMenu={(e) => e.preventDefault()}
-        aria-label="Holz Concept showroom ve koleksiyon tanıtım filmi"
-      />
+      {/* Full-bleed Native GPU Compositor Cinema Film (60Hz / 120Hz / 144Hz / 4K TV — zero 30fps video judder) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 -z-20 overflow-hidden bg-zinc-950"
+      >
+        {HERO_CHAPTERS.map((ch, i) => {
+          const isActive = i === activeIdx
+          const isPrev = prevIdx !== null && i === prevIdx
+          if (!isActive && !isPrev) return null
+
+          // Keep a stable key for the outgoing layer while it fades out so its GPU motion never resets!
+          const layerCycle = isActive ? Math.floor(step / HERO_CHAPTERS.length) : Math.floor((step - 1) / HERO_CHAPTERS.length)
+
+          return (
+            <div
+              key={`${ch.number}-${layerCycle}`}
+              className={`cinema-layer absolute inset-0 ${
+                isActive ? (step > 0 ? 'z-10 cinema-fade-in' : 'z-10 opacity-100') : 'z-0 opacity-100'
+              }`}
+            >
+              <img
+                src={ch.src}
+                alt=""
+                decoding="async"
+                fetchPriority={i === 0 ? 'high' : 'auto'}
+                className={`cinema-layer h-full w-full object-cover object-center ${MOTION_CLASS[ch.motion]}`}
+              />
+            </div>
+          )
+        })}
+      </div>
+
       {/* Cinematic readability scrim */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-zinc-950/84 via-zinc-950/46 to-zinc-950/18" />
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-zinc-950/70 to-transparent" />
@@ -185,7 +227,7 @@ export function Hero({ onOpenProduct }: HeroProps) {
             </motion.div>
           </motion.div>
 
-          {/* Non-stoppable live scene indicator synced to the continuous showroom film */}
+          {/* Non-stoppable live scene indicator with pure GPU CSS progress bar (zero pause control) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -204,11 +246,8 @@ export function Hero({ onOpenProduct }: HeroProps) {
               <div className="mt-1.5 font-display text-2xl leading-tight text-white">
                 {activeChapter.title}
               </div>
-              <div className="mt-4 h-[2px] w-full bg-white/15">
-                <div
-                  className="h-full bg-[#C5A072] transition-[width] duration-300 ease-linear"
-                  style={{ width: `${Math.max(4, progressPct)}%` }}
-                />
+              <div className="mt-4 h-[2px] w-full overflow-hidden bg-white/15">
+                <div key={`bar-${step}`} className="cinema-bar-fill h-full w-full bg-[#C5A072]" />
               </div>
               <div className="mt-3.5 flex items-center justify-between gap-3 text-[12px] text-white/75">
                 <span>12 Özel Tasarım Seri</span>

@@ -1,16 +1,29 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import { CINEMA_REELS, PRODUCTION_FIELDS, type CinemaReelItem } from '../data/products'
+import {
+  CINEMA_REELS,
+  PRODUCTION_FIELDS,
+  type CinemaMotionKind,
+  type CinemaReelItem,
+} from '../data/products'
 import { SITE_INFO } from '../data/siteData'
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
+const REEL_STEP_MS = 4600
 
 interface ReelsSectionProps {
   onOpenProduct?: (productId: string) => void
 }
 
-function ReelVideoCard({
+const REEL_MOTION_CLASS: Record<CinemaMotionKind, string> = {
+  'dolly-in': 'cinema-reel-dolly-in',
+  'dolly-out': 'cinema-reel-dolly-out',
+  'pan-right': 'cinema-reel-pan-right',
+  'pan-left': 'cinema-reel-pan-left',
+}
+
+function ReelCinemaCard({
   reel,
   index,
   onOpenProduct,
@@ -19,48 +32,43 @@ function ReelVideoCard({
   index: number
   onOpenProduct?: (productId: string) => void
 }) {
-  const videoRef = useRef<HTMLVideoElement | null>(null)
-  const [progress, setProgress] = useState(0)
+  const [step, setStep] = useState(0)
 
   useEffect(() => {
-    const v = videoRef.current
-    if (!v) return
-    v.muted = true
-    v.defaultMuted = true
-    v.setAttribute('playsinline', '')
-    v.setAttribute('webkit-playsinline', 'true')
+    reel.frames.forEach((f) => {
+      const img = new Image()
+      img.src = f.src
+    })
+  }, [reel.frames])
 
-    const tryPlay = () => {
-      if (document.visibilityState !== 'hidden' && v.paused) {
-        v.muted = true
-        void v.play().catch(() => {})
-      }
-    }
-
-    const observer =
-      typeof IntersectionObserver !== 'undefined'
-        ? new IntersectionObserver(
-            (entries) => {
-              if (entries[0]?.isIntersecting) tryPlay()
-            },
-            { threshold: 0.15 }
-          )
-        : null
-
-    observer?.observe(v)
-    tryPlay()
+  // Staggered continuous GPU cycle so all 4 vertical showcases glide smoothly without 30fps video judder
+  useEffect(() => {
+    let intervalId: number | null = null
+    const startId = window.setTimeout(() => {
+      setStep((s) => s + 1)
+      intervalId = window.setInterval(() => {
+        setStep((s) => s + 1)
+      }, REEL_STEP_MS)
+    }, REEL_STEP_MS + reel.startDelayMs)
 
     return () => {
-      observer?.disconnect()
+      window.clearTimeout(startId)
+      if (intervalId !== null) window.clearInterval(intervalId)
     }
-  }, [])
+  }, [reel.startDelayMs])
+
+  const len = reel.frames.length
+  const activeIdx = step % len
+  const prevIdx = step > 0 ? (step - 1) % len : null
+  const currentStepDurationMs = step === 0 ? REEL_STEP_MS + reel.startDelayMs : REEL_STEP_MS
+  const firstMotionDurationMs = REEL_STEP_MS + reel.startDelayMs + 1800
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, delay: index * 0.08, ease: EASE }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.5, delay: index * 0.05, ease: EASE }}
       className="group flex flex-col border border-white/12 bg-zinc-900/60"
     >
       <button
@@ -69,47 +77,58 @@ function ReelVideoCard({
         className="relative aspect-[9/16] w-full overflow-hidden bg-zinc-900 text-left cursor-pointer"
         aria-label={`${reel.title} koleksiyonunu incele`}
       >
-        <video
-          ref={videoRef}
-          className="pointer-events-none select-none h-full w-full object-cover"
-          src={reel.videoSrc}
-          poster={reel.posterSrc}
-          autoPlay
-          loop
-          muted
-          playsInline
-          controls={false}
-          disablePictureInPicture
-          disableRemotePlayback
-          tabIndex={-1}
-          preload="metadata"
-          onTimeUpdate={(e) => {
-            const v = e.currentTarget
-            if (v.duration && Number.isFinite(v.duration)) {
-              setProgress(((v.currentTime % v.duration) / v.duration) * 100)
-            }
-          }}
-          onPause={(e) => {
-            const v = e.currentTarget
-            if (document.visibilityState !== 'hidden') {
-              v.muted = true
-              void v.play().catch(() => {})
-            }
-          }}
-          onContextMenu={(e) => e.preventDefault()}
-        />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-zinc-950/90 via-zinc-950/35 to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 overflow-hidden bg-zinc-950"
+        >
+          {reel.frames.map((frame, i) => {
+            const isActive = i === activeIdx
+            const isPrev = prevIdx !== null && i === prevIdx
+            if (!isActive && !isPrev) return null
+
+            const cycle = isActive ? Math.floor(step / len) : Math.floor((step - 1) / len)
+            const isInitialMountFrame = cycle === 0 && i === 0
+            return (
+              <div
+                key={`${frame.src}-${cycle}`}
+                className={`cinema-layer absolute inset-0 ${
+                  isActive
+                    ? step > 0
+                      ? 'z-10 cinema-reel-fade-in'
+                      : 'z-10 opacity-100'
+                    : 'z-0 opacity-100'
+                }`}
+              >
+                <img
+                  src={frame.src}
+                  alt=""
+                  loading="eager"
+                  decoding="async"
+                  style={{
+                    objectPosition: frame.objectPosition || 'center center',
+                    animationDuration: isInitialMountFrame ? `${firstMotionDurationMs}ms` : undefined,
+                  }}
+                  className={`cinema-layer h-full w-full object-cover ${REEL_MOTION_CLASS[frame.motion]}`}
+                />
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-zinc-950/90 via-zinc-950/35 to-transparent" />
+        <div className="absolute bottom-4 left-4 right-4 z-20 flex items-end justify-between gap-2">
           <span className="font-display text-2xl italic text-[#C5A072]">{reel.number}</span>
-          <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-white/80">
+          <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-white/85">
             {reel.views} izlenme
           </span>
         </div>
-        {/* Subtle live motion bar showing continuous playback */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/15">
+
+        {/* Continuous GPU bronze motion progress line */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] overflow-hidden bg-white/15">
           <div
-            className="h-full bg-[#C5A072] transition-[width] duration-300 ease-linear"
-            style={{ width: `${Math.max(4, progress)}%` }}
+            key={`rbar-${step}`}
+            style={{ animationDuration: `${currentStepDurationMs}ms` }}
+            className="cinema-reel-bar-fill h-full w-full bg-[#C5A072]"
           />
         </div>
       </button>
@@ -187,7 +206,7 @@ export function ReelsSection({ onOpenProduct }: ReelsSectionProps) {
 
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CINEMA_REELS.map((reel, i) => (
-            <ReelVideoCard key={reel.id} reel={reel} index={i} onOpenProduct={onOpenProduct} />
+            <ReelCinemaCard key={reel.id} reel={reel} index={i} onOpenProduct={onOpenProduct} />
           ))}
         </div>
 

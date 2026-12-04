@@ -58,16 +58,24 @@ export interface GalleryTile {
   render: string
 }
 
+export type CinemaMotionKind = 'dolly-in' | 'dolly-out' | 'pan-right' | 'pan-left'
+
+export interface CinemaReelFrame {
+  src: string
+  motion: CinemaMotionKind
+  objectPosition?: string
+}
+
 export interface CinemaReelItem {
   id: string
   number: string
   title: string
   subtitle: string
   productId: string
-  videoSrc: string
-  posterSrc: string
+  frames: CinemaReelFrame[]
   instagramReelUrl: string
   views: string
+  startDelayMs: number
 }
 
 export const CATEGORY_FILTERS: { id: 'tumu' | ProductCategory; label: string }[] = [
@@ -105,7 +113,7 @@ export const PRODUCTION_FIELDS = [
   'Özel Aydınlatma',
 ]
 
-/** 4 adet 9:16 dikey sinematik showroom klibi + ilgili @holzmobilya Instagram Reels bağlantıları */
+/** 4 adet 9:16 dikey GPU sinema akışı + ilgili @holzmobilya Instagram Reels bağlantıları */
 export const CINEMA_REELS: CinemaReelItem[] = [
   {
     id: 'reel-salon',
@@ -113,10 +121,14 @@ export const CINEMA_REELS: CinemaReelItem[] = [
     title: 'Kavisli Salon & Oturma',
     subtitle: 'Modena bukle köşe, Siena üçlü koltuk ve showroom mimarisi',
     productId: 'modena',
-    videoSrc: '/video/reel-salon.mp4',
-    posterSrc: '/video/reel-salon-poster.webp',
+    frames: [
+      { src: '/renders/modena-room.webp', motion: 'pan-right', objectPosition: 'center center' },
+      { src: '/renders/siena-room.webp', motion: 'dolly-in', objectPosition: 'center center' },
+      { src: '/renders/hero-showroom-wide.webp', motion: 'pan-left', objectPosition: 'center center' },
+    ],
     instagramReelUrl: 'https://www.instagram.com/holzmobilya/reel/DMqTxqDtCTu/',
     views: '46,7 B',
+    startDelayMs: 0,
   },
   {
     id: 'reel-chester',
@@ -124,10 +136,14 @@ export const CINEMA_REELS: CinemaReelItem[] = [
     title: 'Chester & Deri Koleksiyonu',
     subtitle: 'El işçiliği kapitone deri, antrasit nubuk ve Nero mermer sehpa',
     productId: 'savona',
-    videoSrc: '/video/reel-chester.mp4',
-    posterSrc: '/video/reel-chester-poster.webp',
+    frames: [
+      { src: '/renders/savona-room.webp', motion: 'dolly-in', objectPosition: 'center center' },
+      { src: '/renders/vega-room.webp', motion: 'pan-right', objectPosition: 'center center' },
+      { src: '/renders/brera-room.webp', motion: 'dolly-out', objectPosition: 'center center' },
+    ],
     instagramReelUrl: 'https://www.instagram.com/holzmobilya/reel/DHN3Fl_tHET/',
     views: '65 B',
+    startDelayMs: 1150,
   },
   {
     id: 'reel-yatak',
@@ -135,10 +151,14 @@ export const CINEMA_REELS: CinemaReelItem[] = [
     title: 'Yatak, Giyinme & TV',
     subtitle: 'Pirinç şeritli yatak başlığı, LED camlı giyinme ve duvar ünitesi',
     productId: 'palazzo',
-    videoSrc: '/video/reel-yatak.mp4',
-    posterSrc: '/video/reel-yatak-poster.webp',
+    frames: [
+      { src: '/renders/palazzo-room.webp', motion: 'dolly-in', objectPosition: 'center center' },
+      { src: '/renders/atelier-room.webp', motion: 'pan-left', objectPosition: 'center center' },
+      { src: '/renders/forma-room.webp', motion: 'pan-right', objectPosition: 'center center' },
+    ],
     instagramReelUrl: 'https://www.instagram.com/holzmobilya/reel/DDjmElLNWFb/',
     views: '42,5 B',
+    startDelayMs: 2300,
   },
   {
     id: 'reel-atolye',
@@ -146,10 +166,14 @@ export const CINEMA_REELS: CinemaReelItem[] = [
     title: 'Atölye, Yemek & Avize',
     subtitle: 'Siteler masif ceviz işçiliği, Aurelia yemek masası ve pirinç aydınlatma',
     productId: 'aurelia',
-    videoSrc: '/video/reel-atolye.mp4',
-    posterSrc: '/video/reel-atolye-poster.webp',
+    frames: [
+      { src: '/renders/hero-craftsmanship-wide.webp', motion: 'pan-right', objectPosition: 'center center' },
+      { src: '/renders/aurelia-room.webp', motion: 'dolly-in', objectPosition: 'center center' },
+      { src: '/renders/prisma-room.webp', motion: 'dolly-out', objectPosition: 'center center' },
+    ],
     instagramReelUrl: 'https://www.instagram.com/holzmobilya/reel/DQsFgTBDFr4/',
     views: '16,9 B',
+    startDelayMs: 3450,
   },
 ]
 
