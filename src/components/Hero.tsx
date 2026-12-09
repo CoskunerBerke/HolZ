@@ -26,6 +26,16 @@ const MOTION_CLASS: Record<CinemaMotionKind, string> = {
   'pan-left': 'cinema-pan-left',
 }
 
+const ROOM_HERO_FOCAL: Record<string, string> = {
+  'room-01': 'object-[56%_62%]',
+  'room-02': 'object-[50%_62%]',
+  'room-03': 'object-[52%_62%]',
+  'room-04': 'object-[46%_64%]',
+  'room-05': 'object-[56%_58%]',
+  'room-06': 'object-[54%_60%]',
+  'room-07': 'object-[54%_68%]',
+}
+
 export interface HeroProps {
   onSelectRoom: (roomIndex: number) => void
 }
@@ -105,17 +115,27 @@ export function Hero({ onSelectRoom }: HeroProps) {
                 alt=""
                 decoding="async"
                 fetchPriority={i === 0 ? 'high' : 'auto'}
-                className={`cinema-layer h-full w-full object-cover object-center ${MOTION_CLASS[motionKind]}`}
+                className={`cinema-layer h-full w-full object-cover ${
+                  ROOM_HERO_FOCAL[room.id] ?? 'object-center'
+                } ${MOTION_CLASS[motionKind]}`}
               />
             </div>
           )
         })}
       </motion.div>
 
-      {/* Refined obsidian directional scrims */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#100F0E]/88 via-[#100F0E]/54 to-[#100F0E]/20" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-[#100F0E]/75 to-transparent" />
+      {/* Refined obsidian directional scrims + soft architectural ceiling-glare vignette */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#100F0E]/88 via-[#100F0E]/54 to-[#100F0E]/18" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-48 bg-gradient-to-b from-[#100F0E]/85 via-[#100F0E]/36 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-52 bg-gradient-to-t from-[#100F0E]/94 via-[#100F0E]/50 to-transparent" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            'radial-gradient(ellipse 84% 78% at 62% 58%, rgba(16,15,14,0) 44%, rgba(16,15,14,0.46) 100%)',
+        }}
+      />
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pb-16 pt-28 sm:px-6 md:pb-20 lg:px-8 lg:pb-24 lg:pt-28 2xl:max-w-[1560px]">
         <motion.div

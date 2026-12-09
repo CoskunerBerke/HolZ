@@ -9,15 +9,59 @@ export interface WorkshopGalleryProps {
   onSelectRoom?: (roomIndex: number) => void
 }
 
-const CURATED_GALLERY_SLOTS = [
-  { roomIndex: 0, angleIndex: 2, number: '01' },
-  { roomIndex: 3, angleIndex: 1, number: '02' },
-  { roomIndex: 4, angleIndex: 1, number: '03' },
-  { roomIndex: 5, angleIndex: 2, number: '04' },
+const EDITORIAL_GALLERY_SLOTS = [
+  {
+    roomIndex: 2,
+    angleIndex: 1,
+    number: '01',
+    spanClass: 'lg:col-span-6',
+    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[400px]',
+    focalClass: 'object-[50%_56%]',
+  },
+  {
+    roomIndex: 0,
+    angleIndex: 2,
+    number: '02',
+    spanClass: 'lg:col-span-6',
+    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[400px]',
+    focalClass: 'object-[50%_58%]',
+  },
+  {
+    roomIndex: 4,
+    angleIndex: 1,
+    number: '03',
+    spanClass: 'lg:col-span-7',
+    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[380px]',
+    focalClass: 'object-[46%_56%]',
+  },
+  {
+    roomIndex: 5,
+    angleIndex: 2,
+    number: '04',
+    spanClass: 'lg:col-span-5',
+    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[380px]',
+    focalClass: 'object-[52%_58%]',
+  },
+  {
+    roomIndex: 1,
+    angleIndex: 2,
+    number: '05',
+    spanClass: 'lg:col-span-5',
+    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[380px]',
+    focalClass: 'object-[50%_58%]',
+  },
+  {
+    roomIndex: 3,
+    angleIndex: 1,
+    number: '06',
+    spanClass: 'lg:col-span-7',
+    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[380px]',
+    focalClass: 'object-[52%_58%]',
+  },
 ] as const
 
 export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
-  const tiles = CURATED_GALLERY_SLOTS.map((slot) => {
+  const tiles = EDITORIAL_GALLERY_SLOTS.map((slot) => {
     const room = DEMO_ROOMS[slot.roomIndex] ?? DEMO_ROOMS[0]
     const angle = room.angles[slot.angleIndex] ?? room.angles[0]
     return {
@@ -26,8 +70,12 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
       roomIndex: slot.roomIndex,
       roomNumber: room.number,
       title: room.title,
-      subtitle: `${angle?.label ?? room.shortTitle} · ${room.styleTag}`,
+      subtitle: angle?.caption ?? `${angle?.label ?? room.shortTitle} · ${room.styleTag}`,
+      angleLabel: angle?.label ?? room.shortTitle,
       image: angle?.image ?? room.mainImage,
+      spanClass: slot.spanClass,
+      heightClass: slot.heightClass,
+      focalClass: slot.focalClass,
     }
   })
 
@@ -42,80 +90,88 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.75, ease: EASE }}
-          className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
+          className="flex flex-col gap-8 border-b border-black/10 pb-10 lg:flex-row lg:items-end lg:justify-between"
         >
           <div className="max-w-2xl">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
               <p className="text-[11.5px] font-medium tracking-[0.26em] uppercase text-[#8C6740]">
-                Gerçek Showroom Perspektifleri
+                2.5K Gerçek Showroom Seçkisi
               </p>
             </div>
             <BlurRevealText
               as="h2"
-              text="7 konsept odadan gerçek çekim kareleri."
+              text="7 konsept odadan editoryal kareler."
               className="mt-5 font-display text-4xl font-medium leading-[1.06] tracking-[-0.01em] text-zinc-950 sm:text-5xl lg:text-6xl"
             />
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-zinc-600">
-            Ankara Siteler showroom’umuzdan birebir gerçek çekim kareleri. Herhangi bir kareye
-            tıklayarak o odanın interaktif parça incelemesine geçebilirsiniz.
+            Ankara Siteler showroom’umuzdan 2.5K Retina çözünürlükte birebir gerçek çekimler.
+            Herhangi bir kareye tıklayarak o odanın interaktif 2.15× parça incelemesine
+            geçebilirsiniz.
           </p>
         </motion.div>
 
-        {/* 2 × 2 3D Perspective Studio Gallery (aspect-[16/10]) */}
-        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {/* 6-Frame Asymmetric Editorial Bento Magazine Grid */}
+        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12">
           {tiles.map((tile, i) => (
             <motion.div
               key={tile.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.75, delay: (i % 2) * 0.1, ease: EASE }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.72, delay: (i % 2) * 0.08, ease: EASE }}
+              className={tile.spanClass}
             >
               <Perspective3DCard
                 tone="light"
-                maxTilt={9}
+                maxTilt={8}
                 glare
                 cursorLabel="İNCELE"
                 onClick={() => onSelectRoom?.(tile.roomIndex)}
-                className="group bg-white"
+                className="group h-full bg-white p-2.5 sm:p-3"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#E5DDD0]">
+                <div className={`relative overflow-hidden bg-[#100F0E] ${tile.heightClass}`}>
                   <img
                     src={tile.image}
-                    alt={`${tile.title} — ${tile.subtitle}`}
+                    alt={`${tile.title} — ${tile.angleLabel}`}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+                    className={`h-full w-full object-cover transition-transform duration-[950ms] ease-out group-hover:scale-[1.05] ${tile.focalClass}`}
                   />
+                  {/* Soft museum edge vignette calming ceiling lights */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100F0E]/45 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-80"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(16,15,14,0.3) 0%, rgba(16,15,14,0) 24%, rgba(16,15,14,0) 64%, rgba(16,15,14,0.58) 100%)',
+                    }}
                   />
                   <Perspective3DLayer
-                    translateZ={30}
-                    className="pointer-events-none absolute top-3.5 left-3.5"
+                    translateZ={28}
+                    className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2"
                   >
-                    <span className="inline-block border border-[#C5A072]/50 bg-[#100F0E]/88 px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#F4E4C8]">
-                      Oda {tile.roomNumber}
+                    <span className="inline-block border border-[#C5A072]/55 bg-[#100F0E]/88 px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#F4E4C8]">
+                      Oda {tile.roomNumber} · {tile.angleLabel}
+                    </span>
+                    <span className="inline-block bg-[#100F0E]/80 px-2 py-1 font-display text-sm italic text-[#C5A072]">
+                      {tile.number}
                     </span>
                   </Perspective3DLayer>
                 </div>
-                <Perspective3DLayer translateZ={26}>
-                  <div className="flex items-start justify-between gap-4 px-6 py-5">
+
+                <Perspective3DLayer translateZ={24}>
+                  <div className="flex items-start justify-between gap-4 px-3 pb-2 pt-4 sm:px-3.5">
                     <div className="min-w-0">
-                      <div className="font-display text-2xl font-medium text-zinc-950 transition-colors group-hover:text-[#8C6740]">
+                      <div className="font-display text-2xl font-medium leading-snug text-zinc-950 transition-colors group-hover:text-[#8C6740]">
                         {tile.title}
                       </div>
-                      <div className="mt-1 text-sm text-zinc-600">{tile.subtitle}</div>
+                      <div className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-zinc-600">
+                        {tile.subtitle}
+                      </div>
                     </div>
-                    <div className="flex shrink-0 items-center gap-2 pt-1">
-                      <span className="font-display text-2xl italic text-[#B58E63]">
-                        {tile.number}
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#8C6740]" />
-                    </div>
+                    <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#8C6740]" />
                   </div>
                 </Perspective3DLayer>
               </Perspective3DCard>

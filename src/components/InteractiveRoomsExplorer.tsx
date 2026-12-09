@@ -6,6 +6,7 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from 'react'
+import { createPortal } from 'react-dom'
 import {
   AnimatePresence,
   motion,
@@ -16,6 +17,7 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
+  Camera,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -28,7 +30,13 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
-import { DEMO_ROOMS, type DemoRoom, type RoomHotspot, type RoomSwatch } from '../data/rooms'
+import {
+  DEMO_ROOMS,
+  type DemoRoom,
+  type RoomAngle,
+  type RoomHotspot,
+  type RoomSwatch,
+} from '../data/rooms'
 import {
   BlurRevealText,
   BorderBeam,
@@ -64,6 +72,11 @@ function isLightHex(hex: string): boolean {
   if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) return false
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255
   return luminance > 0.62
+}
+
+function getAngleCaption(angle: RoomAngle | undefined): string | undefined {
+  const text = angle?.caption?.trim()
+  return text && text.length > 0 ? text : undefined
 }
 
 function buildBespokeMessage(
@@ -227,7 +240,9 @@ function HotspotDetailCard({
                     </span>
                     <span
                       className={`w-full truncate text-[9.5px] leading-tight ${
-                        isSelected ? 'font-medium text-white' : 'text-stone-400 group-hover:text-stone-200'
+                        isSelected
+                          ? 'font-medium text-white'
+                          : 'text-stone-400 group-hover:text-stone-200'
                       }`}
                     >
                       {swatch.name}
@@ -316,6 +331,278 @@ function HotspotDetailCard({
   )
 }
 
+interface RoomLightboxModalProps {
+  room: DemoRoom
+  angleIndex: number
+  onSelectAngle: (index: number) => void
+  onStepAngle: (delta: number) => void
+  onClose: () => void
+}
+
+function RoomLightboxModal({
+  room,
+  angleIndex,
+  onSelectAngle,
+  onStepAngle,
+  onClose,
+}: RoomLightboxModalProps) {
+  const safeAngleIdx =
+    room.angles.length > 0 ? clamp(angleIndex, 0, room.angles.length - 1) : 0
+  const angle = room.angles[safeAngleIdx] ?? room.angles[0]
+  const angleCaption = getAngleCaption(angle) ?? room.subtitle
+  const hasMultipleAngles = room.angles.length > 1
+
+  // Lock body scroll while gallery lightbox is active
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [])
+
+  // Keyboard navigation inside lightbox: Escape closes, Left/Right cycles real room angles
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        onClose()
+      } else if (e.key === 'ArrowRight' && hasMultipleAngles) {
+        e.preventDefault()
+        onStepAngle(1)
+      } else if (e.key === 'ArrowLeft' && hasMultipleAngles) {
+        e.preventDefault()
+        onStepAngle(-1)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [hasMultipleAngles, onClose, onStepAngle])
+
+  if (typeof document === 'undefined') return null
+
+  return createPortal(
+    <motion.div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Oda ${room.number} ${room.title} — 2.5K Tam Ekran Galeri`}
+      data-cursor=""
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      onClick={onClose}
+      className="fixed inset-0 z-[120] flex flex-col justify-between overflow-hidden bg-[#090807]/96 text-white backdrop-blur-xl"
+    >
+      {/* Lightbox Architectural Header */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#0D0C0B]/90 px-4 py-3 sm:px-7 sm:py-4"
+      >
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#C5A072]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 shrink-0 bg-[#C5A072]" aria-hidden="true" />
+              <span>ANKARA SİTELER · GERÇEK SHOWROOM ÇEKİMİ</span>
+            </span>
+            <span className="hidden text-white/25 sm:inline">|</span>
+            <span className="hidden text-stone-400 sm:inline">2560 × 1600 RETİNA</span>
+          </div>
+          <div className="mt-1 flex min-w-0 items-baseline gap-2.5">
+            <h3 className="truncate font-display text-lg font-medium text-white sm:text-2xl">
+              Oda {room.number} — {room.title}
+            </h3>
+            {angle ? (
+              <span className="hidden shrink-0 text-xs text-stone-400 md:inline">
+                · {angle.label}
+              </span>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {hasMultipleAngles ? (
+            <span className="hidden border border-white/12 bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-medium tabular-nums tracking-[0.14em] text-stone-300 sm:inline-block">
+              {String(safeAngleIdx + 1).padStart(2, '0')} /{' '}
+              {String(room.angles.length).padStart(2, '0')}
+            </span>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tam ekran galeriyi kapat"
+            className="inline-flex items-center gap-2 border border-white/20 bg-white/5 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white transition-colors hover:border-[#C5A072] hover:bg-[#C5A072] hover:text-[#100F0E] cursor-pointer"
+          >
+            <X className="h-4 w-4 shrink-0" />
+            <span className="hidden sm:inline">Kapat</span>
+            <span className="hidden border-l border-current/25 pl-2 text-[10px] opacity-75 md:inline">
+              ESC
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Main 2.5K Gallery Canvas */}
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-4 sm:px-14 sm:py-6">
+        {hasMultipleAngles ? (
+          <>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                onStepAngle(-1)
+              }}
+              aria-label="Önceki oda açısı"
+              className="absolute left-3 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-[#121110]/85 text-white backdrop-blur-md transition-colors hover:border-[#C5A072] hover:bg-[#C5A072] hover:text-[#100F0E] sm:inline-flex cursor-pointer"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                onStepAngle(1)
+              }}
+              aria-label="Sonraki oda açısı"
+              className="absolute right-3 top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-[#121110]/85 text-white backdrop-blur-md transition-colors hover:border-[#C5A072] hover:bg-[#C5A072] hover:text-[#100F0E] sm:inline-flex cursor-pointer"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </>
+        ) : null}
+
+        <motion.div
+          onClick={(e) => e.stopPropagation()}
+          initial={{ scale: 0.96, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.97, opacity: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="relative flex max-h-full max-w-full flex-col items-center"
+        >
+          {/* Museum Passe-Partout Photo Frame */}
+          <div className="relative overflow-hidden border border-white/15 bg-[#0D0C0B] p-1.5 shadow-[0_32px_100px_rgba(0,0,0,0.75)] sm:p-2.5">
+            {/* Precision bronze corner reticles */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1 top-1 z-10 h-3 w-3 border-l border-t border-[#C5A072]/80"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-1 top-1 z-10 h-3 w-3 border-r border-t border-[#C5A072]/80"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-1 left-1 z-10 h-3 w-3 border-b border-l border-[#C5A072]/80"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-1 right-1 z-10 h-3 w-3 border-b border-r border-[#C5A072]/80"
+            />
+
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.img
+                key={angle?.image ?? room.mainImage}
+                src={angle?.image ?? room.mainImage}
+                alt={`Oda ${room.number} — ${room.title} (${angle?.label ?? 'Ana Açı'}) 2.5K Retina`}
+                decoding="async"
+                draggable={false}
+                initial={{ opacity: 0, scale: 1.015 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.99 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="block max-h-[calc(100vh-235px)] w-auto max-w-[calc(100vw-2rem)] object-contain select-none sm:max-h-[calc(100vh-225px)] sm:max-w-[min(86vw,1460px)]"
+              />
+            </AnimatePresence>
+          </div>
+
+          {/* Subtle Editorial Caption under Frame */}
+          <p className="mt-3 max-w-2xl px-2 text-center text-xs leading-relaxed text-stone-300">
+            <span className="font-medium text-[#F4E4C8]">{angle?.label ?? 'Ana Açı'}</span>
+            <span className="mx-2 text-white/25">·</span>
+            <span>{angleCaption}</span>
+          </p>
+        </motion.div>
+      </div>
+
+      {/* Bottom 3-Angle Visual Film Strip inside Lightbox */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="border-t border-white/10 bg-[#0D0C0B]/92 px-4 py-3 sm:px-7"
+      >
+        <div className="mx-auto flex max-w-2xl items-center justify-center gap-2 sm:gap-3">
+          {hasMultipleAngles ? (
+            <button
+              type="button"
+              onClick={() => onStepAngle(-1)}
+              aria-label="Önceki açı"
+              className="inline-flex h-10 w-9 shrink-0 items-center justify-center border border-white/15 bg-white/5 text-stone-200 transition-colors hover:border-[#C5A072] hover:text-white sm:hidden cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+          ) : null}
+
+          <div
+            className={`grid min-w-0 flex-1 gap-2 sm:flex sm:flex-none sm:items-center sm:justify-center sm:gap-3 ${
+              room.angles.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+            }`}
+          >
+            {room.angles.map((item, idx) => {
+              const isSelected = idx === safeAngleIdx
+              return (
+                <button
+                  key={`lb-${item.id}`}
+                  type="button"
+                  onClick={() => onSelectAngle(idx)}
+                  aria-pressed={isSelected}
+                  className={`group relative overflow-hidden border text-left transition-all duration-250 cursor-pointer sm:w-[132px] ${
+                    isSelected
+                      ? 'border-[#C5A072] shadow-[0_0_20px_rgba(197,160,114,0.28)]'
+                      : 'border-white/15 opacity-60 hover:border-white/45 hover:opacity-100'
+                  }`}
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141413]">
+                    <img
+                      src={item.image}
+                      alt={item.label}
+                      decoding="async"
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
+                    />
+                    <span className="absolute left-1.5 top-1 font-display text-[11px] italic leading-none text-[#F4E4C8]">
+                      0{idx + 1}
+                    </span>
+                    <span className="absolute inset-x-1.5 bottom-1 truncate text-[9.5px] font-medium uppercase tracking-[0.11em] text-white">
+                      {idx === 0 ? 'Ana Açı' : `Açı 0${idx + 1}`}
+                    </span>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+
+          {hasMultipleAngles ? (
+            <button
+              type="button"
+              onClick={() => onStepAngle(1)}
+              aria-label="Sonraki açı"
+              className="inline-flex h-10 w-9 shrink-0 items-center justify-center border border-white/15 bg-white/5 text-stone-200 transition-colors hover:border-[#C5A072] hover:text-white sm:hidden cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          ) : null}
+        </div>
+      </div>
+    </motion.div>,
+    document.body
+  )
+}
+
 export function InteractiveRoomsExplorer({
   onRequestBespoke,
   externalRoomIndex,
@@ -329,6 +616,7 @@ export function InteractiveRoomsExplorer({
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>(null)
   const [hoveredHotspotId, setHoveredHotspotId] = useState<string | null>(null)
   const [selectedSwatchIndex, setSelectedSwatchIndex] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
   const [stageWidth, setStageWidth] = useState(1320)
   const [canParallax, setCanParallax] = useState(false)
   const [isDesktopLg, setIsDesktopLg] = useState<boolean>(() =>
@@ -356,7 +644,7 @@ export function InteractiveRoomsExplorer({
     totalRooms > 0 ? ((rawIndex % totalRooms) + totalRooms) % totalRooms : 0
   const room = DEMO_ROOMS[currentRoomIndex] ?? DEMO_ROOMS[0]
 
-  // Track room switch direction + reset angle, zoom & swatch when room changes
+  // Track room switch direction + reset angle, zoom, lightbox & swatch when room changes
   useEffect(() => {
     const prev = prevRoomIndexRef.current
     if (prev !== currentRoomIndex) {
@@ -369,6 +657,7 @@ export function InteractiveRoomsExplorer({
     setHoveredHotspotId(null)
     setActiveAngleIndex(0)
     setSelectedSwatchIndex(0)
+    setLightboxOpen(false)
     rawParallaxX.set(0)
     rawParallaxY.set(0)
   }, [currentRoomIndex, rawParallaxX, rawParallaxY, totalRooms])
@@ -455,6 +744,30 @@ export function InteractiveRoomsExplorer({
     [controlledRoomIndex, currentRoomIndex, legacyOnRoomChange, onRoomChange, totalRooms]
   )
 
+  const selectAngle = useCallback(
+    (idx: number) => {
+      if (room.angles.length === 0) return
+      const next = clamp(idx, 0, room.angles.length - 1)
+      setRoomDirection(next >= activeAngleIndex ? 1 : -1)
+      setActiveHotspotId(null)
+      setHoveredHotspotId(null)
+      setActiveAngleIndex(next)
+    },
+    [activeAngleIndex, room.angles.length]
+  )
+
+  const stepAngle = useCallback(
+    (delta: number) => {
+      if (room.angles.length === 0) return
+      const next = (activeAngleIndex + delta + room.angles.length) % room.angles.length
+      setRoomDirection(delta >= 0 ? 1 : -1)
+      setActiveHotspotId(null)
+      setHoveredHotspotId(null)
+      setActiveAngleIndex(next)
+    },
+    [activeAngleIndex, room.angles.length]
+  )
+
   const handleSelectFromTrail = useCallback(
     (_roomId: string, index: number) => {
       selectRoom(index)
@@ -479,24 +792,21 @@ export function InteractiveRoomsExplorer({
     return room.hotspots.find((h) => h.id === hoveredHotspotId) ?? null
   }, [activeHotspot, hoveredHotspotId, room.hotspots])
 
-  const selectHotspot = useCallback(
-    (hotspot: RoomHotspot, scrollToStage = false) => {
-      setActiveAngleIndex(0)
-      setActiveHotspotId((prev) => (prev === hotspot.id ? null : hotspot.id))
-      setHoveredHotspotId(null)
-      setSelectedSwatchIndex(0)
-      if (scrollToStage && stageRef.current) {
-        const rect = stageRef.current.getBoundingClientRect()
-        if (rect.top < 72 || rect.bottom > window.innerHeight) {
-          stageRef.current.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center',
-          })
-        }
+  const selectHotspot = useCallback((hotspot: RoomHotspot, scrollToStage = false) => {
+    setActiveAngleIndex(0)
+    setActiveHotspotId((prev) => (prev === hotspot.id ? null : hotspot.id))
+    setHoveredHotspotId(null)
+    setSelectedSwatchIndex(0)
+    if (scrollToStage && stageRef.current) {
+      const rect = stageRef.current.getBoundingClientRect()
+      if (rect.top < 72 || rect.bottom > window.innerHeight) {
+        stageRef.current.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        })
       }
-    },
-    []
-  )
+    }
+  }, [])
 
   const stepHotspot = useCallback(
     (delta: number) => {
@@ -510,9 +820,9 @@ export function InteractiveRoomsExplorer({
     [activeHotspotIndex, room.hotspots]
   )
 
-  // Keyboard navigation: Escape exits zoom, Left/Right steps hotspots while zoomed
+  // Keyboard navigation when zoomed (paused when Lightbox owns keyboard shortcuts)
   useEffect(() => {
-    if (!activeHotspot) return
+    if (!activeHotspot || lightboxOpen) return
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
@@ -529,7 +839,7 @@ export function InteractiveRoomsExplorer({
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [activeHotspot, stepHotspot])
+  }, [activeHotspot, lightboxOpen, stepHotspot])
 
   const dockItems: FloatingRoomDockItem[] = useMemo(
     () =>
@@ -557,6 +867,7 @@ export function InteractiveRoomsExplorer({
   )
 
   const currentAngle = room.angles[activeAngleIndex] ?? room.angles[0]
+  const currentAngleCaption = getAngleCaption(currentAngle)
   const activeImageSrc = activeHotspot ? room.mainImage : (currentAngle?.image ?? room.mainImage)
   const isMainAngle = activeAngleIndex === 0 || Boolean(activeHotspot)
 
@@ -651,7 +962,8 @@ export function InteractiveRoomsExplorer({
   const handleRequestCurrentHotspot = useCallback(() => {
     if (!activeHotspot) return
     const swatches = activeHotspot.swatches ?? []
-    const chosenSwatch = swatches[clamp(selectedSwatchIndex, 0, Math.max(0, swatches.length - 1))] ?? null
+    const chosenSwatch =
+      swatches[clamp(selectedSwatchIndex, 0, Math.max(0, swatches.length - 1))] ?? null
     onRequestBespoke(buildBespokeMessage(room, activeHotspot, chosenSwatch))
   }, [activeHotspot, onRequestBespoke, room, selectedSwatchIndex])
 
@@ -699,7 +1011,7 @@ export function InteractiveRoomsExplorer({
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
               <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8C6740]">
-                01 — {String(totalRooms).padStart(2, '0')} · Örnek Konsept Odalar
+                01 — {String(totalRooms).padStart(2, '0')} · Gerçek Showroom Odaları
               </span>
             </div>
 
@@ -710,9 +1022,9 @@ export function InteractiveRoomsExplorer({
             />
 
             <p className="max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-[15px]">
-              Sabit katalog satmıyoruz — bu 7 konsept oda Siteler atölyemizdeki işçilik
-              demolarımızdır. Bir mobilyaya tıklayın; sinematik kamerayla yakınlaşıp ölçüsünü,
-              malzeme tonunu ve örnek fiyat bandını inceleyin, evinize göre sıfırdan üretelim.
+              Sabit katalog satmıyoruz — bu 7 oda Ankara Siteler showroom’umuzdaki gerçek işçilik
+              demolarımızdır. Bir mobilyaya tıklayarak 2.5K yakın planda dikiş, ölçü ve kumaş
+              tonlarını inceleyin; evinize göre sıfırdan üretelim.
             </p>
           </div>
 
@@ -733,7 +1045,7 @@ export function InteractiveRoomsExplorer({
             </div>
             <p className="flex items-center gap-1.5 text-xs text-zinc-600">
               <ZoomIn className="h-3.5 w-3.5 shrink-0 text-[#8C6740]" aria-hidden="true" />
-              <span>Yakınlaşmak ve kumaş tonu seçmek için bronz noktalara dokunun</span>
+              <span>Yakınlaşmak için bronz noktalara veya 2.5K tam ekrana dokunun</span>
             </p>
           </div>
         </div>
@@ -747,521 +1059,643 @@ export function InteractiveRoomsExplorer({
           />
         </div>
 
-        {/* ContainerScrollStage: 3D Perspective Unfold on Scroll */}
+        {/* ContainerScrollStage: 3D Perspective Unfold + Museum Passe-Partout Gallery Frame */}
         <ContainerScrollStage maxRotateX={15} className="mt-5">
-          <div
-            ref={stageRef}
-            className="relative overflow-hidden border border-black/18 bg-[#100F0E] shadow-[0_32px_84px_rgba(16,15,14,0.24)]"
-          >
+          <div className="relative border border-black/25 bg-[#0D0C0B] p-2 shadow-[0_34px_92px_rgba(16,15,14,0.28)] sm:p-3 lg:p-3.5">
+            {/* Architectural Bronze Passe-Partout Outer Corner Marks */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1.5 top-1.5 z-30 h-3.5 w-3.5 border-l border-t border-[#C5A072]/75 sm:left-2 sm:top-2"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-1.5 top-1.5 z-30 h-3.5 w-3.5 border-r border-t border-[#C5A072]/75 sm:right-2 sm:top-2"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-1.5 left-1.5 z-30 h-3.5 w-3.5 border-b border-l border-[#C5A072]/75 sm:bottom-2 sm:left-2"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-1.5 right-1.5 z-30 h-3.5 w-3.5 border-b border-r border-[#C5A072]/75 sm:bottom-2 sm:right-2"
+            />
+
+            {/* Inner 16:10 2.5K Retina Photo Stage */}
             <div
-              data-cursor={activeHotspot ? 'GENİŞ AÇI' : 'İNCELE'}
-              onMouseMove={handleStageMouseMove}
-              onMouseLeave={handleStageMouseLeave}
-              className={`relative aspect-[16/10] w-full overflow-hidden select-none ${
-                activeHotspot ? 'cursor-zoom-out' : 'cursor-default'
-              }`}
-              onClick={() => {
-                if (activeHotspot) setActiveHotspotId(null)
-              }}
+              ref={stageRef}
+              className="relative overflow-hidden border border-white/12 bg-[#100F0E]"
             >
-              {/* Outer Live Mouse Parallax Layer (±1.4% while zoomed, zero React re-renders) */}
-              <motion.div
-                style={
-                  canParallax && activeHotspot
-                    ? { x: parallaxX, y: parallaxY }
-                    : undefined
-                }
-                className="absolute inset-0 will-change-transform"
+              <div
+                data-cursor={activeHotspot ? 'GENİŞ AÇI' : 'İNCELE'}
+                onMouseMove={handleStageMouseMove}
+                onMouseLeave={handleStageMouseLeave}
+                className={`relative aspect-[16/10] w-full overflow-hidden select-none ${
+                  activeHotspot ? 'cursor-zoom-out' : 'cursor-default'
+                }`}
+                onClick={() => {
+                  if (activeHotspot) setActiveHotspotId(null)
+                }}
               >
-                {/* Inner Camera Zoom & Pan Spring Rig */}
+                {/* Outer Live Mouse Parallax Layer (±1.4% while zoomed, zero React re-renders) */}
                 <motion.div
-                  className="absolute inset-0 origin-center will-change-transform"
-                  animate={{
-                    scale: zoomGeometry.scale,
-                    x: `${zoomGeometry.tx}%`,
-                    y: `${zoomGeometry.ty}%`,
-                  }}
-                  transition={springTransition}
+                  style={
+                    canParallax && activeHotspot
+                      ? { x: parallaxX, y: parallaxY }
+                      : undefined
+                  }
+                  className="absolute inset-0 will-change-transform"
                 >
-                  {/* Theatrical Awwwards Clip-Path Curtain Room / Angle Transition */}
-                  <AnimatePresence mode="sync" initial={false}>
-                    <motion.img
-                      key={`${room.id}-${activeImageSrc}`}
-                      src={activeImageSrc}
-                      alt={`Oda ${room.number} — ${room.title} (${currentAngle?.label ?? 'Ana Açı'})`}
-                      initial={curtainInitial}
-                      animate={curtainAnimate}
-                      exit={curtainExit}
-                      transition={{
-                        duration: 0.78,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      draggable={false}
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-                    />
-                  </AnimatePresence>
-
-                  {/* Soft editorial top/bottom edge legibility scrim in wide angle */}
-                  <div
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-                      activeHotspot ? 'opacity-0' : 'opacity-100'
-                    }`}
-                    style={{
-                      background:
-                        'linear-gradient(180deg, rgba(16,15,14,0.42) 0%, rgba(16,15,14,0.04) 24%, rgba(16,15,14,0) 64%, rgba(16,15,14,0.52) 100%)',
-                    }}
-                  />
-
-                  {/* Interactive Bronze Radar Furniture Hotspots (pixel-locked to room mainImage) */}
-                  {isMainAngle
-                    ? room.hotspots.map((hotspot) => {
-                        const isSelected = activeHotspot?.id === hotspot.id
-                        const isDimmed = Boolean(activeHotspot) && !isSelected
-                        const isHovered = hoveredHotspotId === hotspot.id
-
-                        return (
-                          <div
-                            key={hotspot.id}
-                            style={{ left: `${hotspot.xPct}%`, top: `${hotspot.yPct}%` }}
-                            className={`absolute -translate-x-1/2 -translate-y-1/2 ${
-                              isSelected || isHovered ? 'z-30' : 'z-20'
-                            }`}
-                          >
-                            <motion.div
-                              animate={{
-                                scale: activeHotspot ? 1 / zoomGeometry.scale : 1,
-                                opacity: isDimmed ? 0.3 : 1,
-                              }}
-                              whileHover={{ opacity: 1 }}
-                              transition={springTransition}
-                              className="relative"
-                            >
-                              <button
-                                type="button"
-                                data-cursor={isSelected ? 'GENİŞ AÇI' : 'YAKLAŞ'}
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  selectHotspot(hotspot)
-                                }}
-                                onMouseEnter={() => setHoveredHotspotId(hotspot.id)}
-                                onMouseLeave={() =>
-                                  setHoveredHotspotId((cur) => (cur === hotspot.id ? null : cur))
-                                }
-                                onFocus={() => setHoveredHotspotId(hotspot.id)}
-                                onBlur={() =>
-                                  setHoveredHotspotId((cur) => (cur === hotspot.id ? null : cur))
-                                }
-                                aria-label={`${hotspot.code} ${hotspot.name} — ${hotspot.examplePriceRange} detaylarını gör`}
-                                aria-pressed={isSelected}
-                                className="group relative flex h-9 w-9 items-center justify-center sm:h-10 sm:w-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072]"
-                              >
-                                {/* Double-ring bronze radar pulse */}
-                                <span
-                                  aria-hidden="true"
-                                  className={`pointer-events-none absolute inset-0 border transition-all duration-500 ${
-                                    isSelected
-                                      ? 'scale-125 border-[#F4E4C8] opacity-95'
-                                      : 'animate-ping border-[#C5A072]/75 opacity-60 [animation-duration:2.5s]'
-                                  }`}
-                                />
-                                <span
-                                  aria-hidden="true"
-                                  className={`pointer-events-none absolute -inset-2 border transition-all duration-500 ${
-                                    isSelected
-                                      ? 'scale-110 border-[#C5A072]/70 opacity-90'
-                                      : 'border-[#C5A072]/25 opacity-0 group-hover:scale-105 group-hover:border-[#C5A072]/70 group-hover:opacity-100'
-                                  }`}
-                                />
-
-                                {/* Precision architectural frame */}
-                                <span
-                                  aria-hidden="true"
-                                  className={`pointer-events-none absolute -inset-1 border transition-transform duration-300 ${
-                                    isSelected
-                                      ? 'scale-110 border-[#C5A072] bg-[#C5A072]/20 shadow-[0_0_20px_rgba(197,160,114,0.45)]'
-                                      : 'border-white/40 bg-black/25 group-hover:scale-110 group-hover:border-[#C5A072]'
-                                  }`}
-                                />
-
-                                {/* Core numbered bronze marker */}
-                                <span
-                                  className={`relative flex h-7 w-7 items-center justify-center border text-[10.5px] font-semibold tracking-wider tabular-nums shadow-[0_8px_22px_rgba(0,0,0,0.52)] transition-colors sm:h-8 sm:w-8 ${
-                                    isSelected
-                                      ? 'border-[#F7E8CE] bg-[#C5A072] text-[#100F0E]'
-                                      : 'border-[#C5A072] bg-[#121110]/92 text-[#F4E4C8] group-hover:bg-[#C5A072] group-hover:text-[#100F0E]'
-                                  }`}
-                                >
-                                  {hotspot.code}
-                                </span>
-                              </button>
-                            </motion.div>
-                          </div>
-                        )
-                      })
-                    : null}
-                </motion.div>
-              </motion.div>
-
-              {/* Wide-Angle Animated SVG Hover Leader Line + Frosted Glass Preview Card (Desktop lg+) */}
-              <AnimatePresence>
-                {hoveredHotspot && hoverLeaderSvg && !activeHotspot ? (
+                  {/* Inner Camera Zoom & Pan Spring Rig */}
                   <motion.div
-                    key={`hover-callout-${hoveredHotspot.id}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-30 hidden lg:block"
+                    className="absolute inset-0 origin-center will-change-transform"
+                    animate={{
+                      scale: zoomGeometry.scale,
+                      x: `${zoomGeometry.tx}%`,
+                      y: `${zoomGeometry.ty}%`,
+                    }}
+                    transition={springTransition}
                   >
-                    <svg
+                    {/* Theatrical Awwwards Clip-Path Curtain Room / Angle Transition */}
+                    <AnimatePresence mode="sync" initial={false}>
+                      <motion.img
+                        key={`${room.id}-${activeImageSrc}`}
+                        src={activeImageSrc}
+                        alt={`Oda ${room.number} — ${room.title} (${currentAngle?.label ?? 'Ana Açı'})`}
+                        decoding="async"
+                        initial={curtainInitial}
+                        animate={curtainAnimate}
+                        exit={curtainExit}
+                        transition={{
+                          duration: 0.78,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        draggable={false}
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                      />
+                    </AnimatePresence>
+
+                    {/* Refined Architectural Edge Vignette (soft ceiling burn + crisp corners; center furniture stays 100% luminous) */}
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                        activeHotspot ? 'opacity-0' : 'opacity-100'
+                      }`}
+                      style={{
+                        background:
+                          'linear-gradient(180deg, rgba(13,12,11,0.44) 0%, rgba(13,12,11,0.06) 19%, rgba(13,12,11,0) 36%, rgba(13,12,11,0) 76%, rgba(13,12,11,0.34) 100%), radial-gradient(ellipse 86% 80% at 50% 54%, rgba(13,12,11,0) 64%, rgba(13,12,11,0.32) 100%)',
+                      }}
+                    />
+
+                    {/* Interactive Bronze Radar Furniture Hotspots (pixel-locked to room mainImage) */}
+                    {isMainAngle
+                      ? room.hotspots.map((hotspot) => {
+                          const isSelected = activeHotspot?.id === hotspot.id
+                          const isDimmed = Boolean(activeHotspot) && !isSelected
+                          const isHovered = hoveredHotspotId === hotspot.id
+
+                          return (
+                            <div
+                              key={hotspot.id}
+                              style={{ left: `${hotspot.xPct}%`, top: `${hotspot.yPct}%` }}
+                              className={`absolute -translate-x-1/2 -translate-y-1/2 ${
+                                isSelected || isHovered ? 'z-30' : 'z-20'
+                              }`}
+                            >
+                              <motion.div
+                                animate={{
+                                  scale: activeHotspot ? 1 / zoomGeometry.scale : 1,
+                                  opacity: isDimmed ? 0.3 : 1,
+                                }}
+                                whileHover={{ opacity: 1 }}
+                                transition={springTransition}
+                                className="relative"
+                              >
+                                <button
+                                  type="button"
+                                  data-cursor={isSelected ? 'GENİŞ AÇI' : 'YAKLAŞ'}
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    selectHotspot(hotspot)
+                                  }}
+                                  onMouseEnter={() => setHoveredHotspotId(hotspot.id)}
+                                  onMouseLeave={() =>
+                                    setHoveredHotspotId((cur) => (cur === hotspot.id ? null : cur))
+                                  }
+                                  onFocus={() => setHoveredHotspotId(hotspot.id)}
+                                  onBlur={() =>
+                                    setHoveredHotspotId((cur) => (cur === hotspot.id ? null : cur))
+                                  }
+                                  aria-label={`${hotspot.code} ${hotspot.name} — ${hotspot.examplePriceRange} detaylarını gör`}
+                                  aria-pressed={isSelected}
+                                  className="group relative flex h-9 w-9 items-center justify-center sm:h-10 sm:w-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072]"
+                                >
+                                  {/* Double-ring bronze radar pulse */}
+                                  <span
+                                    aria-hidden="true"
+                                    className={`pointer-events-none absolute inset-0 border transition-all duration-500 ${
+                                      isSelected
+                                        ? 'scale-125 border-[#F4E4C8] opacity-95'
+                                        : 'animate-ping border-[#C5A072]/75 opacity-60 [animation-duration:2.5s]'
+                                    }`}
+                                  />
+                                  <span
+                                    aria-hidden="true"
+                                    className={`pointer-events-none absolute -inset-2 border transition-all duration-500 ${
+                                      isSelected
+                                        ? 'scale-110 border-[#C5A072]/70 opacity-90'
+                                        : 'border-[#C5A072]/25 opacity-0 group-hover:scale-105 group-hover:border-[#C5A072]/70 group-hover:opacity-100'
+                                    }`}
+                                  />
+
+                                  {/* Precision architectural frame */}
+                                  <span
+                                    aria-hidden="true"
+                                    className={`pointer-events-none absolute -inset-1 border transition-transform duration-300 ${
+                                      isSelected
+                                        ? 'scale-110 border-[#C5A072] bg-[#C5A072]/20 shadow-[0_0_20px_rgba(197,160,114,0.45)]'
+                                        : 'border-white/40 bg-black/25 group-hover:scale-110 group-hover:border-[#C5A072]'
+                                    }`}
+                                  />
+
+                                  {/* Core numbered bronze marker */}
+                                  <span
+                                    className={`relative flex h-7 w-7 items-center justify-center border text-[10.5px] font-semibold tracking-wider tabular-nums shadow-[0_8px_22px_rgba(0,0,0,0.52)] transition-colors sm:h-8 sm:w-8 ${
+                                      isSelected
+                                        ? 'border-[#F7E8CE] bg-[#C5A072] text-[#100F0E]'
+                                        : 'border-[#C5A072] bg-[#121110]/92 text-[#F4E4C8] group-hover:bg-[#C5A072] group-hover:text-[#100F0E]'
+                                    }`}
+                                  >
+                                    {hotspot.code}
+                                  </span>
+                                </button>
+                              </motion.div>
+                            </div>
+                          )
+                        })
+                      : null}
+                  </motion.div>
+                </motion.div>
+
+                {/* Wide-Angle Animated SVG Hover Leader Line + Frosted Glass Preview Card (Desktop lg+) */}
+                <AnimatePresence>
+                  {hoveredHotspot && hoverLeaderSvg && !activeHotspot ? (
+                    <motion.div
+                      key={`hover-callout-${hoveredHotspot.id}`}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-30 hidden lg:block"
+                    >
+                      <svg
+                        viewBox="0 0 1000 625"
+                        preserveAspectRatio="none"
+                        className="absolute inset-0 h-full w-full"
+                      >
+                        <motion.path
+                          d={hoverLeaderSvg.pathD}
+                          fill="none"
+                          stroke="#E8C99B"
+                          strokeWidth={1.35}
+                          initial={{ pathLength: 0 }}
+                          animate={{ pathLength: 1 }}
+                          exit={{ pathLength: 0 }}
+                          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                        />
+                        <circle
+                          cx={hoverLeaderSvg.x1}
+                          cy={hoverLeaderSvg.y1}
+                          r={3.5}
+                          fill="#C5A072"
+                        />
+                        <circle
+                          cx={hoverLeaderSvg.endX}
+                          cy={hoverLeaderSvg.endY}
+                          r={2.5}
+                          fill="#F7E8CE"
+                        />
+                      </svg>
+
+                      <motion.div
+                        initial={{ opacity: 0, y: hoverLeaderSvg.goUp ? 6 : -6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.22, delay: 0.08 }}
+                        style={{
+                          left: `${(hoverLeaderSvg.endX / 1000) * 100}%`,
+                          top: `${(hoverLeaderSvg.endY / 625) * 100}%`,
+                        }}
+                        className={`absolute -translate-y-1/2 ${
+                          hoverLeaderSvg.goRight ? 'ml-2' : '-translate-x-full -ml-2'
+                        } w-max max-w-[270px] border border-[#C5A072]/75 bg-[#121110]/94 px-3.5 py-2.5 text-left text-white shadow-[0_18px_42px_rgba(0,0,0,0.56)] backdrop-blur-md`}
+                      >
+                        <p className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#C5A072]">
+                          {hoveredHotspot.category} · Tıkla &amp; Yakınlaş
+                        </p>
+                        <p className="mt-0.5 text-xs font-medium leading-snug text-white">
+                          {hoveredHotspot.name}
+                        </p>
+                        <div className="mt-1.5 flex items-center justify-between gap-3">
+                          <span className="font-display text-sm font-medium text-[#F4E4C8] tabular-nums">
+                            {hoveredHotspot.examplePriceRange}
+                          </span>
+                          {hoveredHotspot.swatches?.length ? (
+                            <span className="flex items-center gap-1">
+                              {hoveredHotspot.swatches.slice(0, 4).map((sw) => (
+                                <span
+                                  key={sw.name}
+                                  className="h-2.5 w-2.5 border border-white/35"
+                                  style={{ backgroundColor: sw.hex }}
+                                />
+                              ))}
+                            </span>
+                          ) : null}
+                        </div>
+                      </motion.div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+
+                {/* Cinematic Editorial Vignette Spotlight focused on zoomed furniture */}
+                <AnimatePresence>
+                  {activeHotspot ? (
+                    <motion.div
+                      key="zoom-vignette"
+                      aria-hidden="true"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.45 }}
+                      className="pointer-events-none absolute inset-0 z-10"
+                      style={{
+                        background: `radial-gradient(circle at ${zoomGeometry.projX}% ${zoomGeometry.projY}%, rgba(16,15,14,0) 15%, rgba(16,15,14,0.34) 44%, rgba(10,10,9,0.74) 100%)`,
+                      }}
+                    />
+                  ) : null}
+                </AnimatePresence>
+
+                {/* Precision Architectural Viewfinder Corner Reticles (Zoomed State) */}
+                <AnimatePresence>
+                  {activeHotspot ? (
+                    <motion.div
+                      key="viewfinder-reticles"
+                      aria-hidden="true"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.35 }}
+                      className="pointer-events-none absolute inset-3 z-20 sm:inset-4"
+                    >
+                      <span className="absolute left-0 top-0 h-5 w-5 border-l border-t border-[#C5A072]/75" />
+                      <span className="absolute right-0 top-0 h-5 w-5 border-r border-t border-[#C5A072]/75" />
+                      <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-[#C5A072]/75" />
+                      <span className="absolute bottom-0 right-0 h-5 w-5 border-b border-r border-[#C5A072]/75" />
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+
+                {/* Animated SVG Architectural Leader Line (Zoomed Furniture Pin -> BorderBeam Card) */}
+                <AnimatePresence>
+                  {activeHotspot && zoomedLeaderSvg ? (
+                    <motion.svg
+                      key={`zoom-leader-${activeHotspot.id}`}
+                      aria-hidden="true"
                       viewBox="0 0 1000 625"
                       preserveAspectRatio="none"
-                      className="absolute inset-0 h-full w-full"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="pointer-events-none absolute inset-0 z-30 hidden h-full w-full lg:block"
                     >
+                      {/* Soft bronze glow stroke */}
                       <motion.path
-                        d={hoverLeaderSvg.pathD}
+                        d={zoomedLeaderSvg.pathD}
                         fill="none"
-                        stroke="#E8C99B"
-                        strokeWidth={1.35}
+                        stroke="#C5A072"
+                        strokeOpacity={0.35}
+                        strokeWidth={3.6}
+                        strokeLinecap="square"
                         initial={{ pathLength: 0 }}
                         animate={{ pathLength: 1 }}
                         exit={{ pathLength: 0 }}
-                        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{
+                          duration: 0.65,
+                          delay: 0.14,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                       />
-                      <circle cx={hoverLeaderSvg.x1} cy={hoverLeaderSvg.y1} r={3.5} fill="#C5A072" />
-                      <circle
-                        cx={hoverLeaderSvg.endX}
-                        cy={hoverLeaderSvg.endY}
-                        r={2.5}
+                      {/* Razor-sharp architectural champagne-bronze leader stroke */}
+                      <motion.path
+                        d={zoomedLeaderSvg.pathD}
+                        fill="none"
+                        stroke="#F4E4C8"
+                        strokeWidth={1.35}
+                        strokeLinecap="square"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        exit={{ pathLength: 0 }}
+                        transition={{
+                          duration: 0.65,
+                          delay: 0.14,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                      />
+                      {/* Origin precision reticle at focused furniture */}
+                      <motion.circle
+                        cx={zoomedLeaderSvg.x1}
+                        cy={zoomedLeaderSvg.y1}
+                        r={9}
+                        fill="none"
+                        stroke="#C5A072"
+                        strokeWidth={1.1}
+                        initial={{ scale: 0.4, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 0.9 }}
+                        transition={{ duration: 0.35, delay: 0.08 }}
+                      />
+                      <motion.circle
+                        cx={zoomedLeaderSvg.x1}
+                        cy={zoomedLeaderSvg.y1}
+                        r={3.5}
                         fill="#F7E8CE"
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.25, delay: 0.08 }}
                       />
-                    </svg>
+                      {/* Card edge architectural anchor square */}
+                      <motion.rect
+                        x={zoomedLeaderSvg.x2 - 3.5}
+                        y={zoomedLeaderSvg.y2 - 3.5}
+                        width={7}
+                        height={7}
+                        fill="#C5A072"
+                        stroke="#F7E8CE"
+                        strokeWidth={1}
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.25, delay: 0.55 }}
+                      />
+                    </motion.svg>
+                  ) : null}
+                </AnimatePresence>
 
-                    <motion.div
-                      initial={{ opacity: 0, y: hoverLeaderSvg.goUp ? 6 : -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.22, delay: 0.08 }}
-                      style={{
-                        left: `${(hoverLeaderSvg.endX / 1000) * 100}%`,
-                        top: `${(hoverLeaderSvg.endY / 625) * 100}%`,
-                      }}
-                      className={`absolute -translate-y-1/2 ${
-                        hoverLeaderSvg.goRight ? 'ml-2' : '-translate-x-full -ml-2'
-                      } w-max max-w-[270px] border border-[#C5A072]/75 bg-[#121110]/94 px-3.5 py-2.5 text-left text-white shadow-[0_18px_42px_rgba(0,0,0,0.56)] backdrop-blur-md`}
-                    >
-                      <p className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#C5A072]">
-                        {hoveredHotspot.category} · Tıkla &amp; Yakınlaş
-                      </p>
-                      <p className="mt-0.5 text-xs font-medium leading-snug text-white">
-                        {hoveredHotspot.name}
-                      </p>
-                      <div className="mt-1.5 flex items-center justify-between gap-3">
-                        <span className="font-display text-sm font-medium text-[#F4E4C8] tabular-nums">
-                          {hoveredHotspot.examplePriceRange}
+                {/* Top HUD Overlay: Room Title (left) + 2.5K Retina Lightbox & Zoom Indicator (right) */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-2 p-2.5 sm:p-4 lg:p-5">
+                  {/* Top-left caption / Back to Wide Angle */}
+                  <div className="pointer-events-auto min-w-0 max-w-[64%] sm:max-w-md" data-cursor="">
+                    {activeHotspot ? (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setActiveHotspotId(null)
+                        }}
+                        className="inline-flex items-center gap-2 border border-white/25 bg-[#100F0E]/90 px-3 py-2 text-[10.5px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md transition-colors hover:border-[#C5A072] hover:bg-[#100F0E] cursor-pointer sm:px-3.5 sm:text-[11px]"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
+                        <span className="whitespace-nowrap">Odaya Geri Dön</span>
+                        <span className="hidden border-l border-white/20 pl-2 text-[10px] text-stone-400 sm:inline">
+                          ESC
                         </span>
-                        {hoveredHotspot.swatches?.length ? (
-                          <span className="flex items-center gap-1">
-                            {hoveredHotspot.swatches.slice(0, 4).map((sw) => (
-                              <span
-                                key={sw.name}
-                                className="h-2.5 w-2.5 border border-white/35"
-                                style={{ backgroundColor: sw.hex }}
-                              />
-                            ))}
-                          </span>
-                        ) : null}
+                      </button>
+                    ) : (
+                      <div className="border-l-2 border-[#C5A072] bg-[#0D0C0B]/76 px-3 py-1.5 text-white backdrop-blur-md sm:px-3.5 sm:py-2">
+                        <p className="truncate text-[9.5px] uppercase tracking-[0.2em] text-[#C5A072] sm:text-[10px]">
+                          Oda {room.number} · {room.styleTag}
+                        </p>
+                        <p className="mt-0.5 truncate font-display text-base font-medium leading-tight text-white sm:text-2xl">
+                          {room.title}
+                        </p>
                       </div>
-                    </motion.div>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
+                    )}
+                  </div>
 
-              {/* Cinematic Editorial Vignette Spotlight focused on zoomed furniture */}
-              <AnimatePresence>
-                {activeHotspot ? (
-                  <motion.div
-                    key="zoom-vignette"
-                    aria-hidden="true"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.45 }}
-                    className="pointer-events-none absolute inset-0 z-10"
-                    style={{
-                      background: `radial-gradient(circle at ${zoomGeometry.projX}% ${zoomGeometry.projY}%, rgba(16,15,14,0) 15%, rgba(16,15,14,0.34) 44%, rgba(10,10,9,0.74) 100%)`,
-                    }}
-                  />
-                ) : null}
-              </AnimatePresence>
-
-              {/* Precision Architectural Viewfinder Corner Reticles (Zoomed State) */}
-              <AnimatePresence>
-                {activeHotspot ? (
-                  <motion.div
-                    key="viewfinder-reticles"
-                    aria-hidden="true"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.35 }}
-                    className="pointer-events-none absolute inset-3 z-20 sm:inset-4"
+                  {/* Top-right: Zoom badge (when zoomed) + Tam Ekran 2.5K Lightbox Trigger */}
+                  <div
+                    data-cursor=""
+                    className="pointer-events-auto flex shrink-0 items-center gap-1.5"
+                    onClick={(e) => e.stopPropagation()}
                   >
-                    <span className="absolute left-0 top-0 h-5 w-5 border-l border-t border-[#C5A072]/65" />
-                    <span className="absolute right-0 top-0 h-5 w-5 border-r border-t border-[#C5A072]/65" />
-                    <span className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-[#C5A072]/65" />
-                    <span className="absolute bottom-0 right-0 h-5 w-5 border-b border-r border-[#C5A072]/65" />
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
+                    {activeHotspot ? (
+                      <div className="hidden items-center gap-1.5 border border-[#C5A072]/60 bg-[#100F0E]/88 px-3 py-2 text-[10.5px] uppercase tracking-[0.15em] text-[#F4E4C8] backdrop-blur-md sm:inline-flex">
+                        <ZoomIn className="h-3 w-3 shrink-0 text-[#C5A072]" />
+                        <span className="tabular-nums whitespace-nowrap">
+                          {zoomGeometry.scale.toFixed(2)}× Yakın Plan
+                        </span>
+                      </div>
+                    ) : null}
 
-              {/* Animated SVG Architectural Leader Line (Zoomed Furniture Pin -> BorderBeam Card) */}
-              <AnimatePresence>
-                {activeHotspot && zoomedLeaderSvg ? (
-                  <motion.svg
-                    key={`zoom-leader-${activeHotspot.id}`}
-                    aria-hidden="true"
-                    viewBox="0 0 1000 625"
-                    preserveAspectRatio="none"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="pointer-events-none absolute inset-0 z-30 hidden h-full w-full lg:block"
-                  >
-                    {/* Soft bronze glow stroke */}
-                    <motion.path
-                      d={zoomedLeaderSvg.pathD}
-                      fill="none"
-                      stroke="#C5A072"
-                      strokeOpacity={0.35}
-                      strokeWidth={3.6}
-                      strokeLinecap="square"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      exit={{ pathLength: 0 }}
-                      transition={{
-                        duration: 0.65,
-                        delay: 0.14,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    />
-                    {/* Razor-sharp architectural champagne-bronze leader stroke */}
-                    <motion.path
-                      d={zoomedLeaderSvg.pathD}
-                      fill="none"
-                      stroke="#F4E4C8"
-                      strokeWidth={1.35}
-                      strokeLinecap="square"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      exit={{ pathLength: 0 }}
-                      transition={{
-                        duration: 0.65,
-                        delay: 0.14,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    />
-                    {/* Origin precision reticle at focused furniture */}
-                    <motion.circle
-                      cx={zoomedLeaderSvg.x1}
-                      cy={zoomedLeaderSvg.y1}
-                      r={9}
-                      fill="none"
-                      stroke="#C5A072"
-                      strokeWidth={1.1}
-                      initial={{ scale: 0.4, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 0.9 }}
-                      transition={{ duration: 0.35, delay: 0.08 }}
-                    />
-                    <motion.circle
-                      cx={zoomedLeaderSvg.x1}
-                      cy={zoomedLeaderSvg.y1}
-                      r={3.5}
-                      fill="#F7E8CE"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.25, delay: 0.08 }}
-                    />
-                    {/* Card edge architectural anchor square */}
-                    <motion.rect
-                      x={zoomedLeaderSvg.x2 - 3.5}
-                      y={zoomedLeaderSvg.y2 - 3.5}
-                      width={7}
-                      height={7}
-                      fill="#C5A072"
-                      stroke="#F7E8CE"
-                      strokeWidth={1}
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.25, delay: 0.55 }}
-                    />
-                  </motion.svg>
-                ) : null}
-              </AnimatePresence>
-
-              {/* Top HUD Overlay: Room Title (wide angle) + Angle Tabs / Exit Zoom Button */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-3 sm:p-5">
-                {/* Top-left caption */}
-                <div className="pointer-events-auto max-w-[66%] sm:max-w-md" data-cursor="">
-                  {activeHotspot ? (
                     <button
                       type="button"
+                      data-cursor="İNCELE"
+                      onClick={() => setLightboxOpen(true)}
+                      aria-label={`Oda ${room.number} fotoğrafını Tam Ekran 2.5K olarak incele`}
+                      className="inline-flex items-center gap-2 border border-[#C5A072]/65 bg-[#0D0C0B]/88 px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F4E4C8] backdrop-blur-md transition-colors hover:border-[#F4E4C8] hover:bg-[#C5A072] hover:text-[#100F0E] cursor-pointer sm:px-3.5 sm:text-[10.5px]"
+                    >
+                      <Maximize2 className="h-3.5 w-3.5 shrink-0" />
+                      <span className="whitespace-nowrap sm:hidden">2.5K</span>
+                      <span className="hidden whitespace-nowrap sm:inline">Tam Ekran 2.5K</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Wide-Angle Side Room Prev/Next Chevrons (Desktop) */}
+                {!activeHotspot ? (
+                  <>
+                    <button
+                      type="button"
+                      data-cursor="KEŞFET"
                       onClick={(e) => {
                         e.stopPropagation()
-                        setActiveHotspotId(null)
+                        selectRoom(currentRoomIndex - 1)
                       }}
-                      className="inline-flex items-center gap-2 border border-white/25 bg-[#121110]/90 px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md transition-colors hover:border-[#C5A072] hover:bg-[#100F0E] cursor-pointer"
+                      aria-label="Önceki oda"
+                      className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/22 bg-[#100F0E]/78 text-white backdrop-blur-md transition-colors hover:border-[#C5A072] hover:bg-[#100F0E] lg:inline-flex cursor-pointer"
                     >
-                      <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
-                      <span className="whitespace-nowrap">Odaya Geri Dön</span>
-                      <span className="hidden border-l border-white/20 pl-2 text-[10px] text-stone-400 sm:inline">
-                        ESC
-                      </span>
+                      <ChevronLeft className="h-5 w-5" />
                     </button>
-                  ) : (
-                    <div className="border-l-2 border-[#C5A072] bg-[#100F0E]/74 px-3.5 py-2 text-white backdrop-blur-md">
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-[#C5A072]">
-                        Oda {room.number} · {room.styleTag}
-                      </p>
-                      <p className="mt-0.5 font-display text-lg font-medium leading-tight text-white sm:text-2xl">
-                        {room.title}
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                {/* Top-right angle switcher (wide angle) or zoom badge (zoomed) */}
-                <div
-                  data-cursor=""
-                  className="pointer-events-auto flex items-center gap-1"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {activeHotspot ? (
-                    <div className="hidden items-center gap-2 border border-[#C5A072]/60 bg-[#121110]/88 px-3 py-1.5 text-[10.5px] uppercase tracking-[0.16em] text-[#F4E4C8] backdrop-blur-md sm:inline-flex">
-                      <Maximize2 className="h-3 w-3 text-[#C5A072]" />
-                      <span className="tabular-nums">
-                        {zoomGeometry.scale.toFixed(2)}× Yakın Plan
-                      </span>
-                    </div>
-                  ) : room.angles.length > 1 ? (
-                    <div
-                      role="group"
-                      aria-label="Oda kamera açıları"
-                      className="flex items-center border border-white/20 bg-[#100F0E]/84 p-0.5 backdrop-blur-md"
+                    <button
+                      type="button"
+                      data-cursor="KEŞFET"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        selectRoom(currentRoomIndex + 1)
+                      }}
+                      aria-label="Sonraki oda"
+                      className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/22 bg-[#100F0E]/78 text-white backdrop-blur-md transition-colors hover:border-[#C5A072] hover:bg-[#100F0E] lg:inline-flex cursor-pointer"
                     >
-                      {room.angles.map((angle, idx) => {
-                        const active = idx === activeAngleIndex
-                        return (
-                          <button
-                            key={angle.id}
-                            type="button"
-                            onClick={() => setActiveAngleIndex(idx)}
-                            className={`px-2.5 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.11em] whitespace-nowrap transition-colors cursor-pointer sm:px-3 ${
-                              active
-                                ? 'bg-[#F4F0EA] text-[#141413]'
-                                : 'text-stone-300 hover:text-white'
-                            }`}
-                          >
-                            {idx === 0 ? 'Ana Açı' : `Açı 0${idx + 1}`}
-                          </button>
-                        )
-                      })}
-                    </div>
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
+                  </>
+                ) : null}
+
+                {/* Alternate Angle Notice Strip (prompt to return to Main Angle for hotspots) */}
+                {!activeHotspot && !isMainAngle ? (
+                  <div
+                    data-cursor=""
+                    className="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 border border-white/15 bg-[#100F0E]/90 px-3.5 py-2 text-xs text-stone-200 backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-auto sm:px-4 sm:py-2.5"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span>
+                      <strong className="font-medium text-white">{currentAngle?.label}</strong> açısı
+                      görüntüleniyor — mobilya yakınlaştırması için Ana Açıya dönebilirsiniz.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => selectAngle(0)}
+                      className="border-b border-[#C5A072] pb-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C5A072] transition-colors hover:text-white cursor-pointer"
+                    >
+                      Ana Açıya Dön
+                    </button>
+                  </div>
+                ) : null}
+
+                {/* Desktop Floating BorderBeam Detail Card (Opposite side so zoomed furniture stays 100% clear) */}
+                <AnimatePresence>
+                  {activeHotspot ? (
+                    <motion.div
+                      key={`desktop-card-${activeHotspot.id}`}
+                      initial={{
+                        opacity: 0,
+                        x: activeHotspot.xPct < 50 ? 32 : -32,
+                      }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{
+                        opacity: 0,
+                        x: activeHotspot.xPct < 50 ? 22 : -22,
+                      }}
+                      transition={{
+                        duration: 0.38,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      onClick={(e) => e.stopPropagation()}
+                      className={`absolute top-16 bottom-4 z-40 hidden w-[356px] flex-col overflow-y-auto xl:w-[392px] lg:flex ${cardSideClass}`}
+                    >
+                      <div className="my-auto">
+                        <HotspotDetailCard
+                          room={room}
+                          hotspot={activeHotspot}
+                          hotspotIndex={activeHotspotIndex}
+                          totalHotspots={room.hotspots.length}
+                          selectedSwatchIndex={selectedSwatchIndex}
+                          onSelectSwatch={setSelectedSwatchIndex}
+                          onSelectSibling={stepHotspot}
+                          onRequestBespoke={handleRequestCurrentHotspot}
+                          onClose={() => setActiveHotspotId(null)}
+                        />
+                      </div>
+                    </motion.div>
                   ) : null}
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {/* Integrated Gallery Passe-Partout Footer Bar: Authentic Showroom Plaque + Visual 3-Angle Film Strip */}
+            <div className="mt-2 flex flex-col gap-3 border-t border-white/10 px-1 pt-2.5 text-white sm:mt-2.5 sm:pt-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+              {/* Left: Single-Line Architectural Authenticity Plaque + Active Angle Readout */}
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#C5A072]">
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <Camera className="h-3 w-3 shrink-0 text-[#C5A072]" aria-hidden="true" />
+                    <span>ANKARA SİTELER · GERÇEK SHOWROOM ÇEKİMİ</span>
+                  </span>
+                  <span className="hidden text-white/25 sm:inline">|</span>
+                  <span className="hidden whitespace-nowrap text-stone-400 sm:inline tabular-nums">
+                    ODA {room.number} · {String(activeAngleIndex + 1).padStart(2, '0')} /{' '}
+                    {String(room.angles.length).padStart(2, '0')}
+                  </span>
                 </div>
+                <p className="truncate text-xs text-stone-300">
+                  <span className="font-medium text-white">
+                    {currentAngle?.label ?? 'Ana Açı'}
+                  </span>
+                  {currentAngleCaption ? (
+                    <>
+                      <span className="mx-2 text-white/25">·</span>
+                      <span className="text-stone-400">{currentAngleCaption}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="mx-2 text-white/25">·</span>
+                      <span className="text-stone-400">{room.subtitle}</span>
+                    </>
+                  )}
+                </p>
               </div>
 
-              {/* Wide-Angle Side Room Prev/Next Chevrons (Desktop) */}
-              {!activeHotspot ? (
-                <>
-                  <button
-                    type="button"
-                    data-cursor="KEŞFET"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      selectRoom(currentRoomIndex - 1)
-                    }}
-                    aria-label="Önceki oda"
-                    className="absolute left-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/22 bg-[#100F0E]/78 text-white backdrop-blur-md transition-colors hover:border-[#C5A072] hover:bg-[#100F0E] lg:inline-flex cursor-pointer"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-                  <button
-                    type="button"
-                    data-cursor="KEŞFET"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      selectRoom(currentRoomIndex + 1)
-                    }}
-                    aria-label="Sonraki oda"
-                    className="absolute right-4 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/22 bg-[#100F0E]/78 text-white backdrop-blur-md transition-colors hover:border-[#C5A072] hover:bg-[#100F0E] lg:inline-flex cursor-pointer"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </button>
-                </>
-              ) : null}
-
-              {/* Alternate Angle Notice Strip (prompt to return to Main Angle for hotspots) */}
-              {!activeHotspot && !isMainAngle ? (
+              {/* Right: Multi-Angle Real Photo Thumbnail Film Strip (Zero hotspot overlap, 3 crisp real shots) */}
+              {room.angles.length > 1 ? (
                 <div
-                  data-cursor=""
-                  className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 border border-white/15 bg-[#121110]/88 px-4 py-2.5 text-xs text-stone-200 backdrop-blur-md sm:left-5 sm:right-auto"
-                  onClick={(e) => e.stopPropagation()}
+                  role="group"
+                  aria-label="Oda gerçek fotoğraf açıları"
+                  className={`grid shrink-0 gap-2 lg:flex lg:items-center lg:gap-2.5 ${
+                    room.angles.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+                  }`}
                 >
-                  <span>
-                    <strong className="font-medium text-white">{currentAngle?.label}</strong> açısı
-                    görüntüleniyor — mobilya yakınlaştırması için Ana Açıya dönebilirsiniz.
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveAngleIndex(0)}
-                    className="border-b border-[#C5A072] pb-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C5A072] transition-colors hover:text-white cursor-pointer"
-                  >
-                    Ana Açıya Dön
-                  </button>
+                  {room.angles.map((angle, idx) => {
+                    const isActive = activeHotspot ? idx === 0 : idx === activeAngleIndex
+                    const angleTitle = idx === 0 ? 'Ana Açı' : `Açı 0${idx + 1}`
+                    return (
+                      <button
+                        key={angle.id}
+                        type="button"
+                        data-cursor="KEŞFET"
+                        onClick={() => selectAngle(idx)}
+                        aria-pressed={isActive}
+                        aria-label={`${angleTitle}: ${angle.label}`}
+                        className={`group relative overflow-hidden border text-left transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072] lg:w-[124px] xl:w-[136px] ${
+                          isActive
+                            ? 'border-[#C5A072] bg-[#181614] shadow-[0_0_20px_rgba(197,160,114,0.22)]'
+                            : 'border-white/15 bg-[#121110] opacity-72 hover:border-white/45 hover:opacity-100'
+                        }`}
+                      >
+                        <div className="relative aspect-[16/10] w-full overflow-hidden">
+                          <img
+                            src={angle.image}
+                            alt={`Oda ${room.number} ${angle.label}`}
+                            decoding="async"
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0C0B]/88 via-[#0D0C0B]/20 to-transparent"
+                          />
+                          <span
+                            className={`absolute left-1.5 top-1 font-display text-[11px] italic leading-none tabular-nums ${
+                              isActive ? 'text-[#F7E8CE]' : 'text-stone-300'
+                            }`}
+                          >
+                            0{idx + 1}
+                          </span>
+                          <div className="absolute inset-x-1.5 bottom-1 flex flex-col">
+                            <span
+                              className={`truncate text-[9.5px] font-semibold uppercase tracking-[0.12em] leading-tight ${
+                                isActive ? 'text-[#F7E8CE]' : 'text-white/90'
+                              }`}
+                            >
+                              {angleTitle}
+                            </span>
+                            <span className="hidden truncate text-[9px] leading-tight text-stone-300/90 sm:block">
+                              {angle.label}
+                            </span>
+                          </div>
+                        </div>
+
+                        {isActive ? (
+                          <motion.span
+                            layoutId="holz-angle-filmstrip-active"
+                            aria-hidden="true"
+                            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#C5A072]"
+                          />
+                        ) : null}
+                      </button>
+                    )
+                  })}
                 </div>
               ) : null}
-
-              {/* Desktop Floating BorderBeam Detail Card (Opposite side so zoomed furniture stays 100% clear) */}
-              <AnimatePresence>
-                {activeHotspot ? (
-                  <motion.div
-                    key={`desktop-card-${activeHotspot.id}`}
-                    initial={{
-                      opacity: 0,
-                      x: activeHotspot.xPct < 50 ? 32 : -32,
-                    }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{
-                      opacity: 0,
-                      x: activeHotspot.xPct < 50 ? 22 : -22,
-                    }}
-                    transition={{
-                      duration: 0.38,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    onClick={(e) => e.stopPropagation()}
-                    className={`absolute top-16 bottom-4 z-40 hidden w-[356px] flex-col overflow-y-auto xl:w-[392px] lg:flex ${cardSideClass}`}
-                  >
-                    <div className="my-auto">
-                      <HotspotDetailCard
-                        room={room}
-                        hotspot={activeHotspot}
-                        hotspotIndex={activeHotspotIndex}
-                        totalHotspots={room.hotspots.length}
-                        selectedSwatchIndex={selectedSwatchIndex}
-                        onSelectSwatch={setSelectedSwatchIndex}
-                        onSelectSibling={stepHotspot}
-                        onRequestBespoke={handleRequestCurrentHotspot}
-                        onClose={() => setActiveHotspotId(null)}
-                      />
-                    </div>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
             </div>
           </div>
         </ContainerScrollStage>
@@ -1436,7 +1870,7 @@ export function InteractiveRoomsExplorer({
                 </span>
               </div>
               <h3 className="font-display text-2xl font-medium tracking-tight text-zinc-950 sm:text-3xl">
-                Yedi Stüdyo Mekânına Tek Bakışta Geçiş Yapın
+                Yedi Showroom Odasına Tek Bakışta Geçiş Yapın
               </h3>
             </div>
             <p className="max-w-sm text-xs leading-relaxed text-zinc-600 sm:text-right">
@@ -1452,6 +1886,19 @@ export function InteractiveRoomsExplorer({
           />
         </div>
       </div>
+
+      {/* 2.5K Retina Full-Screen Gallery Lightbox (rendered in document.body via createPortal) */}
+      <AnimatePresence>
+        {lightboxOpen ? (
+          <RoomLightboxModal
+            room={room}
+            angleIndex={activeAngleIndex}
+            onSelectAngle={selectAngle}
+            onStepAngle={stepAngle}
+            onClose={() => setLightboxOpen(false)}
+          />
+        ) : null}
+      </AnimatePresence>
     </section>
   )
 }

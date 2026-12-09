@@ -117,7 +117,7 @@ export function AboutWorkshop() {
             </div>
           </motion.div>
 
-          {/* Right: 3D Perspective photorealistic architectural craftsmanship vignette */}
+          {/* Right: 3D Perspective framed 2.5K authentic showroom exhibition print */}
           <motion.div
             initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -125,29 +125,60 @@ export function AboutWorkshop() {
             transition={{ duration: 0.9, ease: EASE }}
             className="lg:col-span-6"
           >
-            <div className="mx-auto max-w-[540px]">
+            <div className="mx-auto max-w-[560px]">
               <Perspective3DCard
                 tone="light"
                 maxTilt={8}
                 glare
                 cursorLabel="İNCELE"
-                className="bg-[#FBF9F5] p-3.5 sm:p-5"
+                className="border-black/15 bg-[#FBF9F5] p-4 sm:p-6"
               >
                 <Perspective3DLayer translateZ={24}>
-                  <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-t-[999px] border border-black/10 bg-[#E5DDD0]">
-                    <motion.img
-                      style={{ y: imgY }}
-                      src="/rooms/room-02-alt2.webp"
-                      alt="Holz Concept Ankara Siteler showroom masif ahşap yemek masası ve mimari kitaplık gerçek çekimi"
-                      loading="lazy"
-                      className="h-[108%] w-full -translate-y-[4%] object-cover object-center"
+                  <div className="relative bg-[#100F0E] p-2.5 sm:p-3">
+                    {/* Subtle architectural bronze corner marks */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-1.5 top-1.5 h-3 w-3 border-l border-t border-[#C5A072]/70"
                     />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-1.5 top-1.5 h-3 w-3 border-r border-t border-[#C5A072]/70"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b border-l border-[#C5A072]/70"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b border-r border-[#C5A072]/70"
+                    />
+
+                    <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-t-[999px] border border-white/10 bg-[#1A1816]">
+                      <motion.img
+                        style={{ y: imgY }}
+                        src="/rooms/room-02-alt2.webp"
+                        alt="Holz Concept Ankara Siteler showroom masif ahşap yemek masası ve mimari kitaplık 2.5K gerçek çekimi"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-[108%] w-full -translate-y-[4%] object-cover object-[50%_58%]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            'linear-gradient(180deg, rgba(16,15,14,0.28) 0%, rgba(16,15,14,0) 24%, rgba(16,15,14,0) 72%, rgba(16,15,14,0.42) 100%)',
+                        }}
+                      />
+                    </div>
                   </div>
                 </Perspective3DLayer>
                 <Perspective3DLayer translateZ={36}>
-                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-black/10 pt-3.5 text-[12px] text-zinc-600">
-                    <span className="font-medium text-zinc-900">Holz Concept · Gerçek Showroom Çekimi</span>
-                    <span>{SITE_INFO.addressShort}</span>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-3.5 text-[11px]">
+                    <span className="font-semibold tracking-[0.18em] uppercase text-[#8C6740]">
+                      SİTELER SHOWROOM · ANKARA
+                    </span>
+                    <span className="text-zinc-600">{SITE_INFO.addressShort}</span>
                   </div>
                 </Perspective3DLayer>
               </Perspective3DCard>

@@ -27,6 +27,7 @@ export interface RoomHotspot {
 export interface RoomAngle {
   id: string
   label: string
+  caption?: string
   image: string
 }
 
@@ -95,9 +96,9 @@ export const DEMO_ROOMS: DemoRoom[] = [
     areaEstimate: '36 – 45 m² salonlar için örnek yerleşim',
     mainImage: '/rooms/room-01-main.webp',
     angles: [
-      { id: 'r1-main', label: 'Ana Açı', image: '/rooms/room-01-main.webp' },
-      { id: 'r1-alt1', label: 'Berjer & Konsol', image: '/rooms/room-01-alt1.webp' },
-      { id: 'r1-alt2', label: 'Köşe & Kitaplık', image: '/rooms/room-01-alt2.webp' },
+      { id: 'r1-main', label: 'Ana Açı', caption: 'Kavisli krem bukle köşe kanepe, füme cam sehpalar ve metal-ceviz bölücü', image: '/rooms/room-01-main.webp' },
+      { id: 'r1-alt1', label: 'Berjer & Konsol', caption: 'Döner berjer, doğal taş görünümlü duvar panosu ve masif ceviz konsol', image: '/rooms/room-01-alt1.webp' },
+      { id: 'r1-alt2', label: 'Köşe & Kitaplık', caption: 'Modüler bukle oturum ön görünümü ve tavan yüksekliğinde mimari kitaplık', image: '/rooms/room-01-alt2.webp' },
     ],
     hotspots: [
       {
@@ -194,9 +195,9 @@ export const DEMO_ROOMS: DemoRoom[] = [
     areaEstimate: '32 – 42 m² salonlar için örnek yerleşim',
     mainImage: '/rooms/room-02-main.webp',
     angles: [
-      { id: 'r2-main', label: 'Ana Açı', image: '/rooms/room-02-main.webp' },
-      { id: 'r2-alt1', label: 'Berjer & Yemek Alanı', image: '/rooms/room-02-alt1.webp' },
-      { id: 'r2-alt2', label: 'Yemek Masası', image: '/rooms/room-02-alt2.webp' },
+      { id: 'r2-main', label: 'Ana Açı', caption: 'Karşılıklı vizon nubuk kanepeler, çapraz metal ceviz sehpa ve ahşap lameller', image: '/rooms/room-02-main.webp' },
+      { id: 'r2-alt1', label: 'Berjer & Yemek Alanı', caption: 'Desenli döner berjer, füme ahşap yemek takımı ve salon bütünlüğü', image: '/rooms/room-02-alt1.webp' },
+      { id: 'r2-alt2', label: 'Yemek Masası', caption: 'Masif füme ahşap yemek masası, dokulu sandalyeler ve vitrin arka planı', image: '/rooms/room-02-alt2.webp' },
     ],
     hotspots: [
       {
@@ -273,9 +274,9 @@ export const DEMO_ROOMS: DemoRoom[] = [
     areaEstimate: '40 – 52 m² açık salon + yemek alanları',
     mainImage: '/rooms/room-03-main.webp',
     angles: [
-      { id: 'r3-main', label: 'Ana Açı', image: '/rooms/room-03-main.webp' },
-      { id: 'r3-alt1', label: 'Yemek & TV Ünitesi', image: '/rooms/room-03-alt1.webp' },
-      { id: 'r3-alt2', label: 'Taba Deri Kanepe', image: '/rooms/room-03-alt2.webp' },
+      { id: 'r3-main', label: 'Ana Açı', caption: 'Konyak deri kanatlı koltuk, kademeli sehpa, yemek masası ve TV duvarı', image: '/rooms/room-03-main.webp' },
+      { id: 'r3-alt1', label: 'Yemek & TV Ünitesi', caption: 'Oval füme meşe yemek takımı ve tam duvar yivli TV-vitrin ünitesi', image: '/rooms/room-03-alt1.webp' },
+      { id: 'r3-alt2', label: 'Taba Deri Kanepe', caption: 'Konyak deri dış kabuk ve taş grisi keten minderli 3’lü kanepe ön açısı', image: '/rooms/room-03-alt2.webp' },
     ],
     hotspots: [
       {
@@ -372,9 +373,9 @@ export const DEMO_ROOMS: DemoRoom[] = [
     areaEstimate: '38 – 48 m² salon + yemek alanları',
     mainImage: '/rooms/room-04-main.webp',
     angles: [
-      { id: 'r4-main', label: 'Ana Açı', image: '/rooms/room-04-main.webp' },
-      { id: 'r4-alt1', label: 'Oturma & Yemek', image: '/rooms/room-04-alt1.webp' },
-      { id: 'r4-alt2', label: 'Bukle & Terakota', image: '/rooms/room-04-alt2.webp' },
+      { id: 'r4-main', label: 'Ana Açı', caption: 'Taba ve krem bukle oturma grubu, yuvarlatılmış yemek masası ve TV konsolu', image: '/rooms/room-04-main.webp' },
+      { id: 'r4-alt1', label: 'Oturma & Yemek', caption: 'Yemek alanından krem bukle kanepe ve taba oturma grubuna geniş bakış', image: '/rooms/room-04-alt1.webp' },
+      { id: 'r4-alt2', label: 'Bukle & Terakota', caption: 'Ekru bukle kavisli kanepe, ikili sehpa ve taba oturumun yakın kadrajı', image: '/rooms/room-04-alt2.webp' },
     ],
     hotspots: [
       {
@@ -382,8 +383,8 @@ export const DEMO_ROOMS: DemoRoom[] = [
         code: '01',
         name: 'Organik Kavisli Taba Bukle Kanepe',
         category: 'Oturma Grubu',
-        xPct: 16,
-        yPct: 81,
+        xPct: 9,
+        yPct: 86,
         zoomScale: 2.1,
         dimensionsCm: '295 × 112 × 78 cm',
         materials: 'Taba-tarçın ağır dokulu bukle kumaş, ergonomik kavisli sırt, doğal keten kırlentler',
@@ -397,8 +398,8 @@ export const DEMO_ROOMS: DemoRoom[] = [
         code: '02',
         name: 'Yuvarlatılmış Krem Yemek Masası & Sandalyeler',
         category: 'Yemek Odası',
-        xPct: 42,
-        yPct: 59,
+        xPct: 29,
+        yPct: 60,
         zoomScale: 2.2,
         dimensionsCm: 'Masa: 210 × 100 × 76 cm · 6 Sandalye',
         materials: 'İpek mat ekru lake tabla, masif ceviz ayak; yuvarlak sırtlı krem keten sandalyeler',
@@ -412,8 +413,8 @@ export const DEMO_ROOMS: DemoRoom[] = [
         code: '03',
         name: 'İkili Pirinç & Krem Lake Orta Sehpa',
         category: 'Orta Sehpa',
-        xPct: 64,
-        yPct: 73,
+        xPct: 50,
+        yPct: 72,
         zoomScale: 2.3,
         dimensionsCm: '120 × 70 × 38 cm + Ø 65 × 30 cm',
         materials: 'Mat krem lake üst tabla ve ceviz ayak + fırçalanmış pirinç kasnaklı füme cam alt sehpa',
@@ -427,7 +428,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         code: '04',
         name: 'Modüler Krem Lake TV Ünitesi & Duvar Kitaplığı',
         category: 'TV Ünitesi',
-        xPct: 79,
+        xPct: 74,
         yPct: 67,
         zoomScale: 2.15,
         dimensionsCm: '280 × 45 × 48 cm (Alt Baza + Üst Modüller)',
@@ -442,7 +443,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         code: '05',
         name: 'Geometrik Bakır Altıgen Sarkıt Avize',
         category: 'Aydınlatma',
-        xPct: 60,
+        xPct: 46,
         yPct: 19,
         zoomScale: 2.35,
         dimensionsCm: '75 × 45 × 110 cm (5’li Geometrik Küme)',
@@ -466,9 +467,9 @@ export const DEMO_ROOMS: DemoRoom[] = [
     areaEstimate: '24 – 36 m² ebeveyn yatak odaları',
     mainImage: '/rooms/room-05-main.webp',
     angles: [
-      { id: 'r5-main', label: 'Ana Açı', image: '/rooms/room-05-main.webp' },
-      { id: 'r5-alt1', label: 'Füme Cam Dolap & Süit', image: '/rooms/room-05-alt1.webp' },
-      { id: 'r5-alt2', label: 'Dinlenme & Makyaj', image: '/rooms/room-05-alt2.webp' },
+      { id: 'r5-main', label: 'Ana Açı', caption: 'Dikey dilimli kadife başlıklı karyola, kemer aynalı makyaj ünitesi ve berjer', image: '/rooms/room-05-main.webp' },
+      { id: 'r5-alt1', label: 'Füme Cam Dolap & Süit', caption: 'İç aydınlatmalı füme cam giyinme duvarı ve master yatak kompozisyonu', image: '/rooms/room-05-alt1.webp' },
+      { id: 'r5-alt2', label: 'Dinlenme & Makyaj', caption: 'Kapitone deri kanepe, dinlenme berjeri, traverten sehpa ve yivli makyaj masası', image: '/rooms/room-05-alt2.webp' },
     ],
     hotspots: [
       {
@@ -560,9 +561,9 @@ export const DEMO_ROOMS: DemoRoom[] = [
     areaEstimate: '42 – 58 m² geniş salonlar için örnek yerleşim',
     mainImage: '/rooms/room-06-main.webp',
     angles: [
-      { id: 'r6-main', label: 'Ana Açı', image: '/rooms/room-06-main.webp' },
-      { id: 'r6-alt1', label: 'Oval Yemek Odası', image: '/rooms/room-06-alt1.webp' },
-      { id: 'r6-alt2', label: 'Salon & Şömine', image: '/rooms/room-06-alt2.webp' },
+      { id: 'r6-main', label: 'Ana Açı', caption: 'Calacatta mermer şömineli TV duvarı, masif ceviz kitaplıklar ve zümrüt kanepe', image: '/rooms/room-06-main.webp' },
+      { id: 'r6-alt1', label: 'Oval Yemek Odası', caption: 'Siyah mat oval yemek masası, heykelsi sandalyeler ve salona geçiş', image: '/rooms/room-06-alt1.webp' },
+      { id: 'r6-alt2', label: 'Salon & Şömine', caption: 'İkili sanat camı sehpa, krem-zümrüt oturma grubu ve mermer şömine duvarı', image: '/rooms/room-06-alt2.webp' },
     ],
     hotspots: [
       {
@@ -669,9 +670,9 @@ export const DEMO_ROOMS: DemoRoom[] = [
     areaEstimate: '34 – 44 m² salonlar için örnek yerleşim',
     mainImage: '/rooms/room-07-main.webp',
     angles: [
-      { id: 'r7-main', label: 'Ana Açı', image: '/rooms/room-07-main.webp' },
-      { id: 'r7-alt1', label: 'Antrasit Kanepe & Pirinç', image: '/rooms/room-07-alt1.webp' },
-      { id: 'r7-alt2', label: 'Geniş Kompozisyon', image: '/rooms/room-07-alt2.webp' },
+      { id: 'r7-main', label: 'Ana Açı', caption: 'Kesintisiz ceviz kaideli krem & antrasit kanepeler, ceviz sehpa ve filigre avize', image: '/rooms/room-07-main.webp' },
+      { id: 'r7-alt1', label: 'Antrasit Kanepe & Pirinç', caption: 'Antrasit kadife kanepe, kahve deri bel yastığı ve pirinç çerçeveli aynalar', image: '/rooms/room-07-alt1.webp' },
+      { id: 'r7-alt2', label: 'Geniş Kompozisyon', caption: 'Çift tonlu oturma grubu, elmas form filigre sarkıtlar ve botanik fon', image: '/rooms/room-07-alt2.webp' },
     ],
     hotspots: [
       {
