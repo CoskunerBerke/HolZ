@@ -17,9 +17,12 @@ import {
 } from 'lucide-react'
 import { SITE_INFO } from '../data/siteData'
 import {
+  ArchitecturalLamp,
   BlurRevealText,
   BorderBeam,
   MagneticButton,
+  Perspective3DCard,
+  Perspective3DLayer,
   SpotlightCard,
   TracingBeam,
 } from './effects'
@@ -220,91 +223,124 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
   return (
     <section
       id="ozel-uretim"
-      className="scroll-mt-20 border-t border-black/10 bg-[#FBF9F5] py-24 text-[#1C1B19] sm:py-28 lg:py-32"
+      className="scroll-mt-20 border-t border-white/10 bg-[#FBF9F5] text-[#1C1B19]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Bölüm Üst Başlığı — Anti-AI Saf Mimari Tipografi */}
-        <div className="grid grid-cols-1 gap-8 border-b border-black/10 pb-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
-              <span className="text-[11.5px] font-medium uppercase tracking-[0.24em] text-[#8C6740]">
-                Özel Üretim · Pinterest’ten Atölyeye
-              </span>
-            </div>
-
-            <BlurRevealText
-              as="h2"
-              text="Sadece Gördüklerinizle Sınırlı Değilsiniz."
-              className="mt-4 font-display text-4xl font-medium leading-[1.08] tracking-[-0.015em] text-[#141413] sm:text-5xl lg:text-[3.5rem]"
-            />
-
-            <p className="mt-2 font-display text-2xl italic leading-snug text-[#8C6740] sm:text-3xl">
-              Pinterest’ten beğenin, evinizin ölçüsüne göre sıfırdan üretelim.
-            </p>
+      {/* Üst Sahne: Aceternity ArchitecturalLamp — Koyu Obsidian Üstünde Genişleyen Sıcak Bronz Işık Konisi */}
+      <ArchitecturalLamp className="border-b border-white/10">
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-[1px] w-8 bg-[#C5A072]" aria-hidden="true" />
+            <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#C5A072]">
+              Özel Üretim · Pinterest’ten Atölyeye
+            </span>
+            <span className="h-[1px] w-8 bg-[#C5A072]" aria-hidden="true" />
           </div>
 
-          <div className="space-y-4 lg:col-span-5 lg:pb-1">
-            <p className="text-sm leading-relaxed text-zinc-600 sm:text-[15px]">
-              Yukarıdaki 7 konsept oda yalnızca işçilik örneklerimizdir; sabit bir katalog
-              satmıyoruz. Hayalinizdeki koltuğu, yemek masasını, karyolayı ya da duvar ünitesini
-              bir görselle getirin — Ankara Siteler atölyemizde mekânınıza birebir uyarlayalım.
-            </p>
-            <p className="text-[11.5px] font-medium uppercase tracking-[0.16em] text-zinc-500">
-              Masif Ceviz · Doğal Traverten · İtalyan Deri &amp; Bukle · {SITE_INFO.addressShort}
-            </p>
-          </div>
+          <BlurRevealText
+            as="h2"
+            text="Sadece Gördüklerinizle Sınırlı Değilsiniz."
+            className="mt-5 font-display text-4xl font-medium leading-[1.08] tracking-[-0.015em] text-[#F4F0EA] sm:text-5xl lg:text-[4rem]"
+          />
+
+          <p className="mt-3 font-display text-2xl italic leading-snug text-[#C5A072] sm:text-3xl lg:text-[2.1rem]">
+            Pinterest’ten beğenin, evinizin ölçüsüne göre sıfırdan üretelim.
+          </p>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-stone-300 sm:text-[15px]">
+            Yukarıdaki 7 konsept oda yalnızca işçilik örneklerimizdir; sabit bir katalog
+            satmıyoruz. Hayalinizdeki koltuğu, yemek masasını, karyolayı ya da duvar ünitesini
+            bir görselle getirin — Ankara Siteler atölyemizde mekânınıza birebir uyarlayalım.
+          </p>
+
+          <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.2em] text-stone-500">
+            Masif Ceviz · Doğal Traverten · İtalyan Deri &amp; Bukle · {SITE_INFO.addressShort}
+          </p>
         </div>
+      </ArchitecturalLamp>
 
-        {/* İki Sütunlu Stüdyo Düzeni: Sol TracingBeam Süreç + Sağ BorderBeam Pinterest Teklif Stüdyosu */}
-        <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Sol Sütun (5): Aceternity TracingBeam ile 4 Adımda Özel Üretim */}
-          <div className="lg:col-span-5">
-            <div className="mb-7 flex items-baseline justify-between gap-4">
-              <h3 className="font-display text-2xl font-medium text-[#141413] sm:text-[1.75rem]">
-                Hayalinizden Evinize 4 Adım
-              </h3>
-              <span className="font-display text-base italic text-[#8C6740] tabular-nums">
-                01 — 04
-              </span>
+      {/* Alt Çalışma Alanı: Sol TracingBeam + Perspective3DCard | Sağ Parlak BorderBeam Pinterest Stüdyosu */}
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Sol Sütun (5): Aceternity TracingBeam Süreç + Perspective3DCard Atölye Vurgusu */}
+          <div className="space-y-8 lg:col-span-5">
+            <div>
+              <div className="mb-7 flex items-baseline justify-between gap-4">
+                <h3 className="font-display text-2xl font-medium text-[#141413] sm:text-[1.85rem]">
+                  Hayalinizden Evinize 4 Adım
+                </h3>
+                <span className="font-display text-base italic text-[#8C6740] tabular-nums">
+                  01 — 04
+                </span>
+              </div>
+
+              <TracingBeam>
+                <div className="space-y-4">
+                  {BESPOKE_STEPS.map((step) => (
+                    <SpotlightCard key={step.number} tone="light" className="p-6">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="font-display text-3xl italic leading-none text-[#B58E63] tabular-nums">
+                          {step.number}
+                        </span>
+                        <span className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
+                          {step.detail}
+                        </span>
+                      </div>
+                      <h4 className="mt-3.5 font-display text-[1.45rem] font-medium leading-tight text-[#141413]">
+                        {step.title}
+                      </h4>
+                      <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+                        {step.description}
+                      </p>
+                    </SpotlightCard>
+                  ))}
+                </div>
+              </TracingBeam>
             </div>
 
-            <TracingBeam>
-              <div className="space-y-4">
-                {BESPOKE_STEPS.map((step) => (
-                  <SpotlightCard key={step.number} tone="light" className="p-6">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span className="font-display text-3xl italic leading-none text-[#B58E63] tabular-nums">
-                        {step.number}
-                      </span>
-                      <span className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-zinc-500">
-                        {step.detail}
-                      </span>
-                    </div>
-                    <h4 className="mt-3.5 font-display text-[1.45rem] font-medium leading-tight text-[#141413]">
-                      {step.title}
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-                      {step.description}
-                    </p>
-                  </SpotlightCard>
-                ))}
-              </div>
-            </TracingBeam>
+            {/* Perspective3DCard — Gerçek Z-Derinlikli Özel İmalat Kartı */}
+            <Perspective3DCard tone="dark" maxTilt={9} cursorLabel="İNCELE" className="p-5 sm:p-6">
+              <Perspective3DLayer translateZ={20}>
+                <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/10 bg-[#100F0E]">
+                  <img
+                    src="/renders/hero-craftsmanship-wide.webp"
+                    alt="Holz Concept Ankara Siteler masif ceviz ve traverten özel üretim atölyesi"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100F0E]/85 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[#C5A072]">
+                    Ankara Siteler · Özel İmalat
+                  </span>
+                </div>
+              </Perspective3DLayer>
+
+              <Perspective3DLayer translateZ={34} className="mt-4">
+                <p className="font-display text-2xl font-medium leading-tight text-[#F4F0EA]">
+                  Standart ölçü değil,{' '}
+                  <span className="italic text-[#C5A072]">mekânınıza birebir form.</span>
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-stone-400">
+                  Beğendiğiniz bir Pinterest görselindeki koltuğun oturum derinliğini, ahşap
+                  kaidesini ve kumaş dokusunu odanızın milimetrik ölçüsüne göre yeniden
+                  projelendiriyoruz.
+                </p>
+              </Perspective3DLayer>
+            </Perspective3DCard>
           </div>
 
-          {/* Sağ Sütun (7): BorderBeam Çerçeveli İnteraktif Pinterest & Görsel Teklif Stüdyosu */}
-          <div className="lg:col-span-7">
-            <div className="relative border border-black/12 bg-[#F4F0EA]">
-              <BorderBeam duration={11} colorFrom="#C5A072" colorTo="#F4E4C8" borderWidth={1.25} />
+          {/* Sağ Sütun (7): Parlak BorderBeam Çerçeveli İnteraktif Pinterest & Görsel Teklif Stüdyosu */}
+          <div className="lg:col-span-7 lg:sticky lg:top-24">
+            <div className="relative border border-black/15 bg-[#F4F0EA] shadow-[0_24px_64px_rgba(16,15,14,0.1)]">
+              <BorderBeam duration={5.5} colorFrom="#C5A072" colorTo="#F7E8CE" borderWidth={2} />
 
               {/* Üst Obsidian Stüdyo Başlığı */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#141413] px-6 py-4 text-white sm:px-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#100F0E] px-6 py-5 text-white sm:px-8">
                 <div>
                   <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#C5A072]">
                     Pinterest / İlham Stüdyosu
                   </p>
-                  <h3 className="mt-1 font-display text-2xl font-medium leading-tight text-white">
+                  <h3 className="mt-1 font-display text-2xl font-medium leading-tight text-white sm:text-[1.75rem]">
                     Görselinizi Paylaşın, Özel Teklif Hazırlayalım
                   </h3>
                 </div>
@@ -339,7 +375,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
 
                   {previewImage ? (
                     <div className="mt-2.5 border border-black/15 bg-white">
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141413]">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#100F0E]">
                         <img
                           src={previewImage.url}
                           alt={`Seçilen ilham görseli: ${previewImage.name}`}
@@ -354,11 +390,11 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                             ekleyebilirsiniz.
                           </p>
                         </div>
-                        <div className="flex items-center gap-2 shrink-0">
+                        <div className="flex shrink-0 items-center gap-2">
                           <button
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
-                            className="border border-black/15 bg-[#F4F0EA] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-900 transition-colors hover:border-zinc-950 cursor-pointer whitespace-nowrap"
+                            className="cursor-pointer whitespace-nowrap border border-black/15 bg-[#F4F0EA] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-900 transition-colors hover:border-zinc-950"
                           >
                             Değiştir
                           </button>
@@ -366,7 +402,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                             type="button"
                             onClick={handleRemoveImage}
                             aria-label="Görseli kaldır"
-                            className="inline-flex items-center gap-1 border border-black/15 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-zinc-700 transition-colors hover:border-zinc-950 hover:text-zinc-950 cursor-pointer whitespace-nowrap"
+                            className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap border border-black/15 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-zinc-700 transition-colors hover:border-zinc-950 hover:text-zinc-950"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             <span>Kaldır</span>
@@ -378,6 +414,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                     <div
                       role="button"
                       tabIndex={0}
+                      data-cursor="YÜKLE"
                       onClick={() => fileInputRef.current?.click()}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -394,7 +431,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                       className={`mt-2.5 flex cursor-pointer flex-col items-center justify-center border border-dashed px-6 py-8 text-center transition-colors ${
                         isDragging
                           ? 'border-[#8C6740] bg-[#EFE8DC]'
-                          : 'border-stone-400/80 bg-white/80 hover:border-[#141413] hover:bg-white'
+                          : 'border-stone-400/80 bg-white/85 hover:border-[#141413] hover:bg-white'
                       }`}
                     >
                       <ImagePlus className="h-6 w-6 text-[#8C6740]" />
@@ -459,7 +496,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                           role="radio"
                           aria-checked={active}
                           onClick={() => setRoomType(option)}
-                          className={`border px-3 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${
+                          className={`cursor-pointer border px-3 py-2.5 text-left text-xs font-medium transition-colors ${
                             isLast ? 'col-span-2 sm:col-span-2' : ''
                           } ${
                             active
@@ -558,7 +595,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                     Showroom danışma hattı:{' '}
                     <a
                       href={SITE_INFO.mobileHref}
-                      className="font-semibold text-zinc-800 hover:text-[#8C6740] tabular-nums"
+                      className="font-semibold text-zinc-800 tabular-nums hover:text-[#8C6740]"
                     >
                       {SITE_INFO.mobileDisplay}
                     </a>{' '}

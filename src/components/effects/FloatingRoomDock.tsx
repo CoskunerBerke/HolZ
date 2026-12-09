@@ -1,5 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 export interface FloatingRoomDockItem {
@@ -22,7 +22,6 @@ export function FloatingRoomDock({
   onSelect,
   className = '',
 }: FloatingRoomDockProps) {
-  const prefersReducedMotion = useReducedMotion()
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const hasInteractedRef = useRef(false)
 
@@ -34,12 +33,12 @@ export function FloatingRoomDock({
     const activeBtn = tabRefs.current[safeIndex]
     if (activeBtn) {
       activeBtn.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        behavior: 'smooth',
         block: 'nearest',
         inline: 'center',
       })
     }
-  }, [safeIndex, prefersReducedMotion])
+  }, [safeIndex])
 
   if (items.length === 0) return null
 
@@ -103,6 +102,7 @@ export function FloatingRoomDock({
               role="tab"
               aria-selected={isActive}
               tabIndex={isActive ? 0 : -1}
+              data-cursor="KEŞFET"
               onClick={() => selectIndex(idx)}
               className={`relative flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-2.5 text-left transition-colors cursor-pointer sm:flex-1 sm:justify-center sm:px-3 ${
                 isActive ? 'text-white' : 'text-stone-400 hover:text-stone-100'
@@ -112,23 +112,15 @@ export function FloatingRoomDock({
                 <motion.span
                   layoutId="holz-room-dock-active"
                   aria-hidden="true"
-                  transition={
-                    prefersReducedMotion
-                      ? { duration: 0 }
-                      : { type: 'spring', stiffness: 380, damping: 32 }
-                  }
-                  className="pointer-events-none absolute inset-0 border border-[#C5A072]/70 bg-white/10"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  className="pointer-events-none absolute inset-0 border border-[#C5A072]/85 bg-white/12 shadow-[0_0_20px_rgba(197,160,114,0.22)]"
                 />
               ) : null}
               {isActive ? (
                 <motion.span
                   layoutId="holz-room-dock-underline"
                   aria-hidden="true"
-                  transition={
-                    prefersReducedMotion
-                      ? { duration: 0 }
-                      : { type: 'spring', stiffness: 380, damping: 32 }
-                  }
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#C5A072]"
                 />
               ) : null}

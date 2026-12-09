@@ -6,7 +6,7 @@
     --font-editorial: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --holz-ink: #1c1b19;
-    --holz-charcoal: #141413;
+    --holz-charcoal: #100f0e;
     --holz-stone: #f4f0ea;
     --holz-sand: #f2efe9;
     --holz-bronze: #b58e63;
@@ -29,6 +29,7 @@
   }
 
   /* Fixed navbar clearance for all section anchors */
+  #manifesto,
   #odalar,
   #ozel-uretim,
   #hakkimizda,
@@ -117,20 +118,6 @@
   transform: translateY(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-river-continuous {
-    animation-duration: 120s;
-  }
-  .reveal-fade {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 /* Slow editorial marquee under the hero */
 @keyframes marquee-slow {
   0% {
@@ -145,12 +132,6 @@
   display: flex;
   width: max-content;
   animation: marquee-slow 48s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee-slow {
-    animation-duration: 160s;
-  }
 }
 
 /* ============================================================================

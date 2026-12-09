@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 export interface MagneticButtonProps {
   children: ReactNode
@@ -18,11 +18,11 @@ export interface MagneticButtonProps {
 
 const VARIANT_CLASSES: Record<NonNullable<MagneticButtonProps['variant']>, string> = {
   primary:
-    'border border-[#141413] bg-[#141413] text-[#F4F0EA] hover:border-[#B58E63] hover:bg-[#23211E]',
+    'border border-[#141413] bg-[#141413] text-[#F4F0EA] hover:border-[#C5A072] hover:bg-[#1E1C19]',
   secondary:
     'border border-[#141413]/25 bg-[#F4F0EA] text-[#141413] hover:border-[#141413] hover:bg-white',
   ghost:
-    'border border-white/30 bg-white/5 text-white hover:border-[#C5A072] hover:bg-white/10',
+    'border border-white/30 bg-white/5 text-white hover:border-[#C5A072] hover:bg-white/12',
   custom: '',
 }
 
@@ -34,27 +34,33 @@ export function MagneticButton({
   rel,
   onClick,
   type = 'button',
-  strength = 6,
+  strength = 9,
   shimmer = false,
   variant = 'primary',
   ariaLabel,
   disabled = false,
 }: MagneticButtonProps) {
-  const prefersReducedMotion = useReducedMotion()
   const [canMagnetize, setCanMagnetize] = useState(false)
+  const [hoverSweepKey, setHoverSweepKey] = useState(0)
 
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
-  const springX = useSpring(rawX, { stiffness: 260, damping: 20, mass: 0.4 })
-  const springY = useSpring(rawY, { stiffness: 260, damping: 20, mass: 0.4 })
+  const springX = useSpring(rawX, { stiffness: 250, damping: 18, mass: 0.38 })
+  const springY = useSpring(rawY, { stiffness: 250, damping: 18, mass: 0.38 })
 
   useEffect(() => {
     if (typeof window === 'undefined') return
     const isFinePointer = window.matchMedia('(pointer: fine)').matches
-    setCanMagnetize(isFinePointer && !prefersReducedMotion)
-  }, [prefersReducedMotion])
+    setCanMagnetize(isFinePointer)
+  }, [])
 
-  const maxPull = Math.max(0, Math.min(6, strength))
+  const maxPull = Math.max(0, Math.min(10, strength))
+
+  const handleMouseEnter = () => {
+    if (shimmer && !disabled) {
+      setHoverSweepKey((k) => k + 1)
+    }
+  }
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     if (!canMagnetize || disabled || maxPull === 0) return
@@ -76,19 +82,31 @@ export function MagneticButton({
   const combinedClass = `${baseClass} ${VARIANT_CLASSES[variant]} ${className}`.trim()
 
   const shimmerOverlay =
-    shimmer && !prefersReducedMotion && !disabled ? (
-      <motion.span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 -skew-x-[18deg] bg-gradient-to-r from-transparent via-[#F4E4C8]/28 to-transparent"
-        initial={{ x: '-160%' }}
-        animate={{ x: ['-160%', '380%'] }}
-        transition={{
-          duration: 1.45,
-          repeat: Infinity,
-          repeatDelay: 3.4,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-      />
+    shimmer && !disabled ? (
+      <>
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 -skew-x-[20deg] bg-gradient-to-r from-transparent via-[#F7E8CE]/38 to-transparent"
+          initial={{ x: '-160%' }}
+          animate={{ x: ['-160%', '390%'] }}
+          transition={{
+            duration: 1.3,
+            repeat: Infinity,
+            repeatDelay: 2.6,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        />
+        {hoverSweepKey > 0 ? (
+          <motion.span
+            key={hoverSweepKey}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 -skew-x-[20deg] bg-gradient-to-r from-transparent via-[#F7E8CE]/45 to-transparent"
+            initial={{ x: '-160%' }}
+            animate={{ x: '390%' }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          />
+        ) : null}
+      </>
     ) : null
 
   const innerContent = (
@@ -109,9 +127,10 @@ export function MagneticButton({
         onClick={onClick}
         aria-label={ariaLabel}
         style={canMagnetize ? { x: springX, y: springY } : undefined}
+        onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
+        whileTap={{ scale: 0.98 }}
         className={combinedClass}
       >
         {innerContent}
@@ -126,9 +145,10 @@ export function MagneticButton({
       onClick={onClick}
       aria-label={ariaLabel}
       style={canMagnetize && !disabled ? { x: springX, y: springY } : undefined}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      whileTap={prefersReducedMotion || disabled ? undefined : { scale: 0.985 }}
+      whileTap={disabled ? undefined : { scale: 0.98 }}
       className={combinedClass}
     >
       {innerContent}

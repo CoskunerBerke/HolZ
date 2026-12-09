@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { DEMO_ROOMS } from '../data/rooms'
-import { SpotlightCard } from './effects'
+import { BlurRevealText, Perspective3DCard, Perspective3DLayer } from './effects'
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -48,47 +48,61 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
               <p className="text-[11.5px] font-medium tracking-[0.26em] uppercase text-[#8C6740]">
-                Showroom Detayları
+                Stüdyo Perspektifleri
               </p>
             </div>
-            <h2 className="mt-5 font-display text-4xl font-medium leading-[1.06] tracking-[-0.01em] sm:text-5xl lg:text-6xl">
-              7 konsept odadan <span className="italic text-[#8C6740]">mimari açılar.</span>
-            </h2>
+            <BlurRevealText
+              as="h2"
+              text="7 konsept odadan seçkin mimari kareler."
+              className="mt-5 font-display text-4xl font-medium leading-[1.06] tracking-[-0.01em] text-zinc-950 sm:text-5xl lg:text-6xl"
+            />
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-zinc-600">
-            Siteler showroom’umuzdaki gerçek işçilik kareleri. Herhangi bir kareye tıklayarak o
-            odanın interaktif parça incelemesine geçebilirsiniz.
+            V-Ray mimari ışık altında sunulan gerçek Siteler işçilik örneklerimiz. Herhangi bir
+            kareye tıklayarak o odanın interaktif 2.15× parça incelemesine geçebilirsiniz.
           </p>
         </motion.div>
 
-        {/* 2 × 2 Verified Showroom Frames (aspect-[16/10]) */}
-        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2">
+        {/* 2 × 2 3D Perspective Studio Gallery (aspect-[16/10]) */}
+        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
           {tiles.map((tile, i) => (
             <motion.div
               key={tile.id}
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.7, delay: (i % 2) * 0.1, ease: EASE }}
+              transition={{ duration: 0.75, delay: (i % 2) * 0.1, ease: EASE }}
             >
-              <SpotlightCard tone="light" className="group">
-                <button
-                  type="button"
-                  onClick={() => onSelectRoom?.(tile.roomIndex)}
-                  className="block w-full cursor-pointer text-left"
-                >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#E5DDD0]">
-                    <img
-                      src={tile.image}
-                      alt={`${tile.title} — ${tile.subtitle}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
-                    />
-                    <span className="absolute top-3.5 left-3.5 bg-[#141413]/85 px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#F4F0EA]">
+              <Perspective3DCard
+                tone="light"
+                maxTilt={9}
+                glare
+                cursorLabel="İNCELE"
+                onClick={() => onSelectRoom?.(tile.roomIndex)}
+                className="group bg-white"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#E5DDD0]">
+                  <img
+                    src={tile.image}
+                    alt={`${tile.title} — ${tile.subtitle}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100F0E]/45 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-80"
+                  />
+                  <Perspective3DLayer
+                    translateZ={30}
+                    className="pointer-events-none absolute top-3.5 left-3.5"
+                  >
+                    <span className="inline-block border border-[#C5A072]/50 bg-[#100F0E]/88 px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#F4E4C8]">
                       Oda {tile.roomNumber}
                     </span>
-                  </div>
+                  </Perspective3DLayer>
+                </div>
+                <Perspective3DLayer translateZ={26}>
                   <div className="flex items-start justify-between gap-4 px-6 py-5">
                     <div className="min-w-0">
                       <div className="font-display text-2xl font-medium text-zinc-950 transition-colors group-hover:text-[#8C6740]">
@@ -103,8 +117,8 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
                       <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#8C6740]" />
                     </div>
                   </div>
-                </button>
-              </SpotlightCard>
+                </Perspective3DLayer>
+              </Perspective3DCard>
             </motion.div>
           ))}
         </div>

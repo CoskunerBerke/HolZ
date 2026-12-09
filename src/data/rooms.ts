@@ -1,3 +1,9 @@
+export interface RoomSwatch {
+  name: string
+  hex: string
+  material: string
+}
+
 export interface RoomHotspot {
   id: string
   code: string
@@ -7,13 +13,15 @@ export interface RoomHotspot {
   xPct: number
   /** Dikey yüzde koordinatı (0-100, mainImage üzerinde gerçek mobilya merkezi) */
   yPct: number
-  /** Tıklanınca uygulanacak sinematik yakınlaştırma katsayısı (1.85-2.35) */
+  /** Tıklanınca uygulanacak sinematik yakınlaştırma katsayısı (1.95-2.35) */
   zoomScale: number
   dimensionsCm: string
   materials: string
   examplePriceRange: string
   leadTime: string
   note: string
+  /** Özel üretimde seçilebilecek örnek kumaş / ahşap / taş tonları */
+  swatches: RoomSwatch[]
 }
 
 export interface RoomAngle {
@@ -39,6 +47,41 @@ export interface DemoRoom {
 const BESPOKE_NOTE =
   'Örnek showroom parçasıdır — evinizin ölçüsüne, kumaşına, ahşap tonuna ve hayalinizdeki detaylara göre Ankara Siteler atölyemizde sıfırdan üretilir.'
 
+const UPHOLSTERY_CREAM_SWATCHES: RoomSwatch[] = [
+  { name: 'Krem Bukle', hex: '#E8E1D5', material: 'Ekru Bukle Kumaş' },
+  { name: 'Sıcak Taş Keten', hex: '#CFC5B7', material: 'Doğal İtalyan Keten' },
+  { name: 'Vizon Nubuk', hex: '#8F8273', material: 'Silinebilir Nubuk' },
+  { name: 'Antrasit Kadife', hex: '#3D3E42', material: 'Mat İpek Kadife' },
+]
+
+const UPHOLSTERY_EARTH_SWATCHES: RoomSwatch[] = [
+  { name: 'Taba Bukle', hex: '#B47952', material: 'Ağır Dokulu Bukle' },
+  { name: 'Konyak Deri', hex: '#8B4F2F', material: 'Hakiki Anilin Deri' },
+  { name: 'Krem Keten', hex: '#E6DFD3', material: 'Doğal Dokuma Keten' },
+  { name: 'Zümrüt Kadife', hex: '#42513B', material: 'İpek Mat Kadife' },
+]
+
+const UPHOLSTERY_DARK_SWATCHES: RoomSwatch[] = [
+  { name: 'Antrasit Kadife', hex: '#3D3E42', material: 'Mat İpek Kadife' },
+  { name: 'Vizon Nubuk', hex: '#8D8170', material: 'Silinebilir Nubuk' },
+  { name: 'Krem Bukle', hex: '#E8E1D5', material: 'Ekru Bukle Kumaş' },
+  { name: 'Espresso Deri', hex: '#4A372B', material: 'Kapitone Deri' },
+]
+
+const WOOD_STONE_SWATCHES: RoomSwatch[] = [
+  { name: 'Amerikan Ceviz', hex: '#5C3D28', material: 'Doğal Yağlı Masif Ceviz' },
+  { name: 'Füme Meşe', hex: '#332C27', material: 'Fırçalı Füme Meşe' },
+  { name: 'Honlu Traverten', hex: '#DDD3C2', material: 'Doğal Roma Traverteni' },
+  { name: 'Krem İpek Lake', hex: '#EFECE5', material: 'Mat İpek Lake' },
+]
+
+const METAL_LIGHTING_SWATCHES: RoomSwatch[] = [
+  { name: 'Fırçalı Bronz', hex: '#C5A072', material: 'Fırçalanmış Bronz Metal' },
+  { name: 'Rose Bakır', hex: '#B87B5E', material: 'Elektrostatik Rose-Bronz' },
+  { name: 'Mat Obsidian', hex: '#222120', material: 'Statik Mat Siyah Metal' },
+  { name: 'Füme Krom', hex: '#63666B', material: 'Füme Polisaj Krom' },
+]
+
 export const DEMO_ROOMS: DemoRoom[] = [
   {
     id: 'room-01',
@@ -54,7 +97,6 @@ export const DEMO_ROOMS: DemoRoom[] = [
     angles: [
       { id: 'r1-main', label: 'Ana Açı', image: '/rooms/room-01-main.webp' },
       { id: 'r1-alt1', label: 'Berjer & Konsol', image: '/rooms/room-01-alt1.webp' },
-      { id: 'r1-alt2', label: 'Geniş Perspektif', image: '/rooms/room-01-alt2.webp' },
     ],
     hotspots: [
       {
@@ -64,12 +106,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'Oturma Grubu',
         xPct: 60,
         yPct: 56,
-        zoomScale: 2.0,
+        zoomScale: 2.1,
         dimensionsCm: '340 × 115 × 78 cm',
-        materials: 'Ekru dokulu bukle kumaş, yuvarlatılmış masif ceviz kaide, desenli keten kırlentler',
+        materials: 'Ekru dokulu bukle kumaş, yuvarlatılmış masif ceviz kaide, doğal keten kırlentler',
         examplePriceRange: '₺118.000 – ₺155.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: UPHOLSTERY_CREAM_SWATCHES,
       },
       {
         id: 'r1-ada-puf',
@@ -78,12 +121,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'Oturma Grubu',
         xPct: 72,
         yPct: 83,
-        zoomScale: 2.05,
+        zoomScale: 2.15,
         dimensionsCm: '185 × 105 × 74 cm',
         materials: 'Yüksek yoğunluklu HR sünger, krem bukle döşeme, masif ceviz alt çerçeve',
         examplePriceRange: '₺54.000 – ₺72.000',
         leadTime: '20–30 iş günü',
         note: BESPOKE_NOTE,
+        swatches: UPHOLSTERY_CREAM_SWATCHES,
       },
       {
         id: 'r1-sehpa-seti',
@@ -98,6 +142,12 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺38.000 – ₺52.000',
         leadTime: '15–25 iş günü',
         note: BESPOKE_NOTE,
+        swatches: [
+          { name: 'Konyak Saddle Deri', hex: '#8B5A36', material: 'Saddle Deri & Füme Cam' },
+          { name: 'Espresso Deri', hex: '#4A372B', material: 'Koyu Kahve Deri & Bronz Cam' },
+          { name: 'Honlu Traverten', hex: '#DDD3C2', material: 'Traverten & Füme Cam' },
+          { name: 'Mat Obsidian', hex: '#232221', material: 'Siyah Lake & Füme Cam' },
+        ],
       },
       {
         id: 'r1-kitaplik',
@@ -106,12 +156,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'Kitaplık & Bölücü',
         xPct: 76,
         yPct: 32,
-        zoomScale: 2.0,
+        zoomScale: 2.05,
         dimensionsCm: '320 × 38 × 260 cm (Mekâna Özel)',
         materials: 'Mat siyah elektrostatik ince metal profil, doğal Amerikan ceviz raf ve bölmeler',
         examplePriceRange: '₺68.000 – ₺96.000',
         leadTime: '20–30 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r1-avize',
@@ -126,6 +177,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺19.500 – ₺28.000',
         leadTime: '10–15 iş günü',
         note: BESPOKE_NOTE,
+        swatches: METAL_LIGHTING_SWATCHES,
       },
     ],
   },
@@ -142,8 +194,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
     mainImage: '/rooms/room-02-main.webp',
     angles: [
       { id: 'r2-main', label: 'Ana Açı', image: '/rooms/room-02-main.webp' },
-      { id: 'r2-alt1', label: 'Berjer & Salon', image: '/rooms/room-02-alt1.webp' },
-      { id: 'r2-alt2', label: 'Yemek Masası', image: '/rooms/room-02-alt2.webp' },
+      { id: 'r2-alt1', label: 'Berjer & Yemek Alanı', image: '/rooms/room-02-alt1.webp' },
     ],
     hotspots: [
       {
@@ -159,6 +210,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺74.000 – ₺98.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: UPHOLSTERY_DARK_SWATCHES,
       },
       {
         id: 'r2-sag-kanepe',
@@ -167,12 +219,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'Oturma Grubu',
         xPct: 77,
         yPct: 64,
-        zoomScale: 2.05,
+        zoomScale: 2.1,
         dimensionsCm: '275 × 102 × 82 cm',
         materials: 'Taş-vizon dokulu kadife/nubuk döşeme, kuş tüyü destekli oturum minderi, siyah metal baza',
         examplePriceRange: '₺79.000 – ₺105.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: UPHOLSTERY_DARK_SWATCHES,
       },
       {
         id: 'r2-orta-sehpa',
@@ -187,6 +240,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺29.000 – ₺41.000',
         leadTime: '15–20 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r2-ahsap-panel',
@@ -195,12 +249,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'Mimari Duvar & Panel',
         xPct: 80,
         yPct: 28,
-        zoomScale: 2.0,
+        zoomScale: 2.05,
         dimensionsCm: '340 × 280 cm (Tavan Ölçüsüne Özel)',
         materials: 'Doğal ceviz kaplamalı açılı mimari ahşap lameller, gizli metal tavan-zemin montaj rayı',
         examplePriceRange: '₺58.000 – ₺84.000',
         leadTime: '20–30 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
     ],
   },
@@ -217,8 +272,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
     mainImage: '/rooms/room-03-main.webp',
     angles: [
       { id: 'r3-main', label: 'Ana Açı', image: '/rooms/room-03-main.webp' },
-      { id: 'r3-alt1', label: 'Yemek Alanı', image: '/rooms/room-03-alt1.webp' },
-      { id: 'r3-alt2', label: 'Konyak Kanepe', image: '/rooms/room-03-alt2.webp' },
+      { id: 'r3-alt1', label: 'Yemek & Salon', image: '/rooms/room-03-alt1.webp' },
     ],
     hotspots: [
       {
@@ -228,26 +282,33 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'Oturma Grubu',
         xPct: 25,
         yPct: 81,
-        zoomScale: 2.05,
+        zoomScale: 2.1,
         dimensionsCm: '245 × 98 × 80 cm',
         materials: 'Konyak deri dış kabuk ve kolçak, taş grisi keten minder, fırçalanmış bronz ince ayak',
         examplePriceRange: '₺84.000 – ₺115.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: [
+          { name: 'Konyak Deri & Keten', hex: '#8B4F2F', material: 'Konyak Deri + Taş Keten' },
+          { name: 'Espresso Deri & Ekru', hex: '#4A372B', material: 'Espresso Deri + Ekru Keten' },
+          { name: 'Taba Nubuk', hex: '#B47952', material: 'Taba Nubuk + Krem Keten' },
+          { name: 'Antrasit Kadife', hex: '#3D3E42', material: 'Tam Antrasit Kadife' },
+        ],
       },
       {
         id: 'r3-katmanli-sehpa',
         code: '02',
-        name: 'Kademeli Antrasit & Siyah Orta Sehpa',
+        name: 'Kademeli Antrasit & Ceviz Orta Sehpa',
         category: 'Orta Sehpa',
         xPct: 56,
         yPct: 72,
         zoomScale: 2.25,
         dimensionsCm: '135 × 110 × 38 cm (3 Katmanlı)',
-        materials: 'Mat füme-antrasit ipek lake gövde, siyah temperli üst tabla, gizli çekmeceli modüller',
+        materials: 'Mat füme-vizon ipek lake gövde, fırçalı ceviz üst tabla, gizli çekmeceli modüller',
         examplePriceRange: '₺34.000 – ₺48.000',
         leadTime: '15–25 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r3-yemek-takimi',
@@ -258,10 +319,11 @@ export const DEMO_ROOMS: DemoRoom[] = [
         yPct: 56,
         zoomScale: 2.2,
         dimensionsCm: 'Masa: 220 × 110 × 76 cm · 6 Sandalye',
-        materials: 'Siyah fırçalı meşe oval tabla, silindir kaide; krem bukle ve taba deri heykelsi sandalyeler',
+        materials: 'Füme meşe oval tabla, silindir kaide; krem bukle ve taba deri heykelsi sandalyeler',
         examplePriceRange: '₺92.000 – ₺128.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r3-tv-unitesi',
@@ -270,12 +332,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'TV Ünitesi',
         xPct: 74,
         yPct: 45,
-        zoomScale: 1.95,
+        zoomScale: 2.05,
         dimensionsCm: '380 × 45 × 265 cm (Duvara Özel)',
-        materials: 'Saten gri-haki lake baza ve nişler, dikey yivli akustik arka panel, pirinç kulp ve LED vitrin',
+        materials: 'Saten taş-haki lake baza ve nişler, dikey yivli ceviz panel, pirinç kulp ve LED vitrin',
         examplePriceRange: '₺98.000 – ₺142.000',
         leadTime: '25–40 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r3-avize',
@@ -290,6 +353,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺22.000 – ₺31.000',
         leadTime: '10–15 iş günü',
         note: BESPOKE_NOTE,
+        swatches: METAL_LIGHTING_SWATCHES,
       },
     ],
   },
@@ -306,8 +370,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
     mainImage: '/rooms/room-04-main.webp',
     angles: [
       { id: 'r4-main', label: 'Ana Açı', image: '/rooms/room-04-main.webp' },
-      { id: 'r4-alt1', label: 'Taba Kanepe', image: '/rooms/room-04-alt1.webp' },
-      { id: 'r4-alt2', label: 'Ekru Oturma Açısı', image: '/rooms/room-04-alt2.webp' },
+      { id: 'r4-alt1', label: 'Taba Kanepe & Ahşap Duvar', image: '/rooms/room-04-alt1.webp' },
     ],
     hotspots: [
       {
@@ -317,12 +380,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'Oturma Grubu',
         xPct: 16,
         yPct: 81,
-        zoomScale: 2.05,
+        zoomScale: 2.1,
         dimensionsCm: '295 × 112 × 78 cm',
         materials: 'Taba-tarçın ağır dokulu bukle kumaş, ergonomik kavisli sırt, doğal keten kırlentler',
         examplePriceRange: '₺86.000 – ₺116.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: UPHOLSTERY_EARTH_SWATCHES,
       },
       {
         id: 'r4-yemek-masasi',
@@ -337,6 +401,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺84.000 – ₺112.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r4-sehpa-ikili',
@@ -351,6 +416,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺32.000 – ₺45.000',
         leadTime: '15–20 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r4-tv-konsol',
@@ -365,6 +431,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺62.000 – ₺88.000',
         leadTime: '20–30 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r4-avize',
@@ -379,6 +446,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺16.500 – ₺24.000',
         leadTime: '10–15 iş günü',
         note: BESPOKE_NOTE,
+        swatches: METAL_LIGHTING_SWATCHES,
       },
     ],
   },
@@ -395,8 +463,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
     mainImage: '/rooms/room-05-main.webp',
     angles: [
       { id: 'r5-main', label: 'Ana Açı', image: '/rooms/room-05-main.webp' },
-      { id: 'r5-alt1', label: 'Füme Cam Dolap', image: '/rooms/room-05-alt1.webp' },
-      { id: 'r5-alt2', label: 'Makyaj & Berjer', image: '/rooms/room-05-alt2.webp' },
+      { id: 'r5-alt1', label: 'Füme Cam Dolap & Süit', image: '/rooms/room-05-alt1.webp' },
     ],
     hotspots: [
       {
@@ -406,12 +473,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'Yatak & Başlık',
         xPct: 81,
         yPct: 71,
-        zoomScale: 2.0,
+        zoomScale: 2.1,
         dimensionsCm: 'Başlık: 310 × 145 cm · Yatak: 180 × 200 cm',
         materials: 'Gümüş-vizon yumuşak kadife dikey kanallı başlık, döşemeli baza ve pirinç ince ayaklar',
         examplePriceRange: '₺78.000 – ₺112.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: UPHOLSTERY_CREAM_SWATCHES,
       },
       {
         id: 'r5-makyaj-masasi',
@@ -426,6 +494,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺56.000 – ₺78.000',
         leadTime: '20–30 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r5-berjer',
@@ -440,6 +509,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺32.000 – ₺46.000',
         leadTime: '20–25 iş günü',
         note: BESPOKE_NOTE,
+        swatches: UPHOLSTERY_DARK_SWATCHES,
       },
       {
         id: 'r5-sehpa',
@@ -454,6 +524,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺24.000 – ₺35.000',
         leadTime: '15–20 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r5-avize',
@@ -468,6 +539,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺16.500 – ₺24.000',
         leadTime: '10–15 iş günü',
         note: BESPOKE_NOTE,
+        swatches: METAL_LIGHTING_SWATCHES,
       },
     ],
   },
@@ -485,7 +557,6 @@ export const DEMO_ROOMS: DemoRoom[] = [
     angles: [
       { id: 'r6-main', label: 'Ana Açı', image: '/rooms/room-06-main.webp' },
       { id: 'r6-alt1', label: 'Oval Yemek Odası', image: '/rooms/room-06-alt1.webp' },
-      { id: 'r6-alt2', label: 'Kitaplık & Berjer', image: '/rooms/room-06-alt2.webp' },
     ],
     hotspots: [
       {
@@ -495,12 +566,18 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'TV & Şömine Ünitesi',
         xPct: 36,
         yPct: 47,
-        zoomScale: 2.0,
+        zoomScale: 2.05,
         dimensionsCm: '240 × 38 × 265 cm (Duvar Ölçüsüne Özel)',
         materials: 'Calacatta damarlı porselen/mermer blok, krem lake klasik profil çerçeve ve şömine nişi',
         examplePriceRange: '₺95.000 – ₺138.000',
         leadTime: '25–40 iş günü',
         note: BESPOKE_NOTE,
+        swatches: [
+          { name: 'Calacatta Mermer', hex: '#F2EEE8', material: 'Calacatta Damarlı Porselen' },
+          { name: 'Honlu Traverten', hex: '#DDD3C2', material: 'Doğal Roma Traverteni' },
+          { name: 'Nero Marquina', hex: '#232221', material: 'Siyah Damarlı Mermer' },
+          { name: 'Amerikan Ceviz', hex: '#5C3D28', material: 'Masif Ceviz Çerçeve' },
+        ],
       },
       {
         id: 'r6-ceviz-kitaplik',
@@ -515,6 +592,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺54.000 – ₺76.000',
         leadTime: '20–30 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r6-zumrut-kanepe',
@@ -529,6 +607,12 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺98.000 – ₺134.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: [
+          { name: 'Zümrüt Zeytin', hex: '#42513B', material: 'İpek Mat Kadife' },
+          { name: 'Krem Bukle', hex: '#E8E1D5', material: 'Ekru Bukle Kumaş' },
+          { name: 'Taba Kadife', hex: '#A56A46', material: 'Yumuşak Mat Kadife' },
+          { name: 'Antrasit Kadife', hex: '#3D3E42', material: 'Antrasit İpek Kadife' },
+        ],
       },
       {
         id: 'r6-sehpa-ikili',
@@ -543,6 +627,12 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺36.000 – ₺50.000',
         leadTime: '15–25 iş günü',
         note: BESPOKE_NOTE,
+        swatches: [
+          { name: 'Kobalt & Bakır Cam', hex: '#2D4159', material: 'Sanat Camı & Vizon Lake' },
+          { name: 'Honlu Traverten', hex: '#DDD3C2', material: 'Traverten & Yivli Kaide' },
+          { name: 'Füme Cam & Bronz', hex: '#4C4641', material: 'Temperli Füme Cam & Bronz' },
+          { name: 'Calacatta Mermer', hex: '#F2EEE8', material: 'Doğal Mermer & Pirinç' },
+        ],
       },
       {
         id: 'r6-avize',
@@ -557,6 +647,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺24.000 – ₺36.000',
         leadTime: '10–15 iş günü',
         note: BESPOKE_NOTE,
+        swatches: METAL_LIGHTING_SWATCHES,
       },
     ],
   },
@@ -573,8 +664,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
     mainImage: '/rooms/room-07-main.webp',
     angles: [
       { id: 'r7-main', label: 'Ana Açı', image: '/rooms/room-07-main.webp' },
-      { id: 'r7-alt1', label: 'Antrasit Kanepe', image: '/rooms/room-07-alt1.webp' },
-      { id: 'r7-alt2', label: 'Geniş Perspektif', image: '/rooms/room-07-alt2.webp' },
+      { id: 'r7-alt1', label: 'Antrasit Kanepe & Pirinç', image: '/rooms/room-07-alt1.webp' },
     ],
     hotspots: [
       {
@@ -584,12 +674,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'Oturma Grubu',
         xPct: 30,
         yPct: 78,
-        zoomScale: 2.0,
+        zoomScale: 2.1,
         dimensionsCm: '260 × 100 × 80 cm',
         materials: 'Krem ipek kadife döşeme, kesintisiz masif ceviz alt kaide, koyu kahve deri bel yastığı',
         examplePriceRange: '₺76.000 – ₺102.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: UPHOLSTERY_CREAM_SWATCHES,
       },
       {
         id: 'r7-antrasit-kanepe',
@@ -598,19 +689,20 @@ export const DEMO_ROOMS: DemoRoom[] = [
         category: 'Oturma Grubu',
         xPct: 84,
         yPct: 74,
-        zoomScale: 2.1,
+        zoomScale: 2.15,
         dimensionsCm: '245 × 100 × 80 cm',
         materials: 'Antrasit füme kadife kumaş, doğal yağlı masif ceviz baza, kahve deri kontrast kırlent',
         examplePriceRange: '₺74.000 – ₺98.000',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
+        swatches: UPHOLSTERY_DARK_SWATCHES,
       },
       {
         id: 'r7-ceviz-sehpa',
         code: '03',
         name: 'Organik Formlu Masif Ceviz Orta Sehpa Takımı',
         category: 'Orta Sehpa',
-        xPct: 68,
+        xPct: 64,
         yPct: 91,
         zoomScale: 2.2,
         dimensionsCm: '145 × 90 × 36 cm + 85 × 65 × 42 cm',
@@ -618,6 +710,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺35.000 – ₺49.000',
         leadTime: '15–25 iş günü',
         note: BESPOKE_NOTE,
+        swatches: WOOD_STONE_SWATCHES,
       },
       {
         id: 'r7-elmas-avize',
@@ -632,6 +725,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         examplePriceRange: '₺26.000 – ₺38.000',
         leadTime: '12–18 iş günü',
         note: BESPOKE_NOTE,
+        swatches: METAL_LIGHTING_SWATCHES,
       },
     ],
   },

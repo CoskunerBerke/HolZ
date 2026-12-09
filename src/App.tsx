@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { InteractiveRoomsExplorer } from './components/InteractiveRoomsExplorer'
@@ -10,6 +10,26 @@ import { WorkshopGallery } from './components/WorkshopGallery'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
 import { MobileQuickBar } from './components/MobileQuickBar'
+import {
+  MagneticCursor,
+  ScrollTextReveal,
+  ScrollVelocityRibbon,
+} from './components/effects'
+
+const MANIFESTO_TEXT =
+  'Sabit bir katalog satmıyoruz. Showroom’daki 7 konsept oda yalnızca işçilik örneklerimizdir. Pinterest’ten beğendiğiniz tasarımı getirin ya da hayalinizdeki odayı tarif edin — Ankara Siteler atölyemizde evinizin ölçüsüne göre sıfırdan üretelim.'
+
+const MANIFESTO_HIGHLIGHTS = [
+  'Sabit bir katalog',
+  '7 konsept oda',
+  'Pinterest’ten beğendiğiniz tasarımı',
+  'sıfırdan üretelim.',
+] as const
+
+const VELOCITY_RIBBON_ROWS = [
+  'Mimarlık · Üretim · Proje · Tasarım · Özel Ölçü Mobilya',
+  '7 Konsept Demo Oda · Pinterest’ten Birebir Üretim · Ankara Siteler',
+] as const
 
 export function App() {
   const [activeRoomIndex, setActiveRoomIndex] = useState(0)
@@ -31,29 +51,44 @@ export function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#F4F0EA] text-zinc-950">
-      <motion.div
-        style={{ scaleX }}
-        aria-hidden="true"
-        className="fixed left-0 right-0 top-0 z-[80] h-[2px] origin-left bg-[#B58E63]"
-      />
-      <Navbar />
-      <main>
-        <Hero onSelectRoom={handleJumpToRoom} />
-        <InteractiveRoomsExplorer
-          activeRoomIndex={activeRoomIndex}
-          onActiveRoomChange={setActiveRoomIndex}
-          onRequestBespoke={handleInquiryToContact}
+    <MotionConfig reducedMotion="never">
+      <div className="min-h-screen bg-[#F4F0EA] text-zinc-950">
+        <MagneticCursor />
+        <motion.div
+          style={{ scaleX }}
+          aria-hidden="true"
+          className="fixed left-0 right-0 top-0 z-[80] h-[2px] origin-left bg-[#C5A072]"
         />
-        <BespokePinterestStudio onSendToContact={handleInquiryToContact} />
-        <AboutWorkshop />
-        <ReviewRiver />
-        <WorkshopGallery onSelectRoom={handleJumpToRoom} />
-        <ContactSection prefilledNote={inquiryTopic} prefillVersion={inquiryVersion} />
-      </main>
-      <Footer />
-      <MobileQuickBar />
-    </div>
+        <Navbar />
+        <main>
+          <Hero onSelectRoom={handleJumpToRoom} />
+          <div id="manifesto">
+            <ScrollTextReveal
+              eyebrow="ÖZEL ÜRETİM MANİFESTOSU"
+              text={MANIFESTO_TEXT}
+              highlightPhrases={MANIFESTO_HIGHLIGHTS}
+            />
+          </div>
+          <InteractiveRoomsExplorer
+            externalRoomIndex={activeRoomIndex}
+            onRoomChange={setActiveRoomIndex}
+            onRequestBespoke={handleInquiryToContact}
+          />
+          <ScrollVelocityRibbon
+            tone="dark"
+            baseVelocity={2.4}
+            rows={VELOCITY_RIBBON_ROWS}
+          />
+          <BespokePinterestStudio onSendToContact={handleInquiryToContact} />
+          <AboutWorkshop />
+          <ReviewRiver />
+          <WorkshopGallery onSelectRoom={handleJumpToRoom} />
+          <ContactSection prefilledNote={inquiryTopic} prefillVersion={inquiryVersion} />
+        </main>
+        <Footer />
+        <MobileQuickBar />
+      </div>
+    </MotionConfig>
   )
 }
 

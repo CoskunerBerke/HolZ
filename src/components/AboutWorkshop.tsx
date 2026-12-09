@@ -1,7 +1,13 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { CORPORATE_PILLARS, MATERIAL_SWATCHES, SITE_INFO } from '../data/siteData'
-import { BlurRevealText, NumberTicker, SpotlightCard } from './effects'
+import {
+  BlurRevealText,
+  NumberTicker,
+  Perspective3DCard,
+  Perspective3DLayer,
+  SpotlightCard,
+} from './effects'
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -111,7 +117,7 @@ export function AboutWorkshop() {
             </div>
           </motion.div>
 
-          {/* Right: full-bleed photorealistic architectural craftsmanship vignette */}
+          {/* Right: 3D Perspective photorealistic architectural craftsmanship vignette */}
           <motion.div
             initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -120,19 +126,31 @@ export function AboutWorkshop() {
             className="lg:col-span-6"
           >
             <div className="mx-auto max-w-[540px]">
-              <div className="relative aspect-[3/3.75] w-full overflow-hidden rounded-t-[999px] border border-black/10 bg-[#E5DDD0]">
-                <motion.img
-                  style={{ y: imgY }}
-                  src="/renders/about-atelier.webp"
-                  alt="Masif Amerikan ceviz konsol, doğal traverten kase ve krem bukle berjer atölye detayı"
-                  loading="lazy"
-                  className="h-[108%] w-full -translate-y-[4%] object-cover object-center"
-                />
-              </div>
-              <div className="mt-4 flex items-center justify-between gap-3 border-t border-black/10 pt-3.5 text-[12px] text-zinc-600">
-                <span className="font-medium text-zinc-900">Holz Concept · Özel Ölçü Üretim</span>
-                <span>{SITE_INFO.addressShort}</span>
-              </div>
+              <Perspective3DCard
+                tone="light"
+                maxTilt={8}
+                glare
+                cursorLabel="İNCELE"
+                className="bg-[#FBF9F5] p-3.5 sm:p-5"
+              >
+                <Perspective3DLayer translateZ={24}>
+                  <div className="relative aspect-[3/3.6] w-full overflow-hidden rounded-t-[999px] border border-black/10 bg-[#E5DDD0]">
+                    <motion.img
+                      style={{ y: imgY }}
+                      src="/renders/about-atelier.webp"
+                      alt="Masif Amerikan ceviz konsol, doğal traverten kase ve krem bukle berjer atölye detayı"
+                      loading="lazy"
+                      className="h-[108%] w-full -translate-y-[4%] object-cover object-center"
+                    />
+                  </div>
+                </Perspective3DLayer>
+                <Perspective3DLayer translateZ={36}>
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-black/10 pt-3.5 text-[12px] text-zinc-600">
+                    <span className="font-medium text-zinc-900">Holz Concept · Özel Ölçü Üretim</span>
+                    <span>{SITE_INFO.addressShort}</span>
+                  </div>
+                </Perspective3DLayer>
+              </Perspective3DCard>
             </div>
           </motion.div>
         </div>

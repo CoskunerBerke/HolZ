@@ -11,7 +11,7 @@ export function ReviewRiver() {
     <section
       id="yorumlar"
       ref={ref}
-      className="bg-[#141413] py-24 sm:py-28 text-white overflow-hidden"
+      className="bg-[#100F0E] py-24 sm:py-28 text-white overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
@@ -69,8 +69,8 @@ export function ReviewRiver() {
 
       {/* Continuous Right-to-Left Flowing Review River */}
       <div className="relative mt-12">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#141413] to-transparent sm:w-28" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#141413] to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#100F0E] to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#100F0E] to-transparent sm:w-28" />
 
         <div className="animate-river-continuous gap-6 px-3">
           {riverItems.map((review, index) => (

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 
 export interface BorderBeamProps {
   className?: string
@@ -12,16 +12,15 @@ export interface BorderBeamProps {
 
 export function BorderBeam({
   className = '',
-  duration = 9,
+  duration = 5.5,
   colorFrom = '#C5A072',
-  colorTo = '#F4E4C8',
-  borderWidth = 1.25,
+  colorTo = '#F7E8CE',
+  borderWidth = 2,
   active = true,
 }: BorderBeamProps) {
   const uid = useId().replace(/:/g, '')
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 })
-  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     const el = containerRef.current
@@ -74,67 +73,83 @@ export function BorderBeam({
               x2="100%"
               y2="100%"
             >
-              <stop offset="0%" stopColor={colorFrom} stopOpacity="0.18" />
-              <stop offset="45%" stopColor={colorFrom} stopOpacity="0.95" />
+              <stop offset="0%" stopColor={colorFrom} stopOpacity="0.25" />
+              <stop offset="38%" stopColor={colorFrom} stopOpacity="1" />
               <stop offset="72%" stopColor={colorTo} stopOpacity="1" />
-              <stop offset="100%" stopColor={colorFrom} stopOpacity="0.22" />
+              <stop offset="100%" stopColor={colorFrom} stopOpacity="0.3" />
             </linearGradient>
+            <filter id={`${uid}-glow`} x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="2.6" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
           </defs>
 
-          {prefersReducedMotion ? (
-            <rect
+          <>
+            {/* Luminous outer bronze aura */}
+            <motion.rect
               x={inset}
               y={inset}
               width={rectW}
               height={rectH}
+              pathLength={100}
               stroke={colorFrom}
-              strokeOpacity="0.45"
-              strokeWidth={borderWidth}
+              strokeWidth={Math.max(4.5, borderWidth * 2.5)}
+              strokeOpacity="0.36"
+              strokeLinecap="square"
+              strokeDasharray="24 76"
+              filter={`url(#${uid}-glow)`}
+              initial={{ strokeDashoffset: 0 }}
+              animate={{ strokeDashoffset: -100 }}
+              transition={{
+                duration,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
             />
-          ) : (
-            <>
-              {/* Subtle atmospheric bronze halo */}
-              <motion.rect
-                x={inset}
-                y={inset}
-                width={rectW}
-                height={rectH}
-                pathLength={100}
-                stroke={`url(#${uid}-beam)`}
-                strokeWidth={borderWidth * 2.6}
-                strokeOpacity="0.22"
-                strokeLinecap="square"
-                strokeDasharray="18 82"
-                initial={{ strokeDashoffset: 0 }}
-                animate={{ strokeDashoffset: -100 }}
-                transition={{
-                  duration,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-              />
-              {/* Razor-sharp 1px architectural bronze light beam */}
-              <motion.rect
-                x={inset}
-                y={inset}
-                width={rectW}
-                height={rectH}
-                pathLength={100}
-                stroke={`url(#${uid}-beam)`}
-                strokeWidth={borderWidth}
-                strokeOpacity="0.96"
-                strokeLinecap="square"
-                strokeDasharray="16 84"
-                initial={{ strokeDashoffset: 0 }}
-                animate={{ strokeDashoffset: -100 }}
-                transition={{
-                  duration,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-              />
-            </>
-          )}
+            {/* Razor-bright champagne-bronze primary beam */}
+            <motion.rect
+              x={inset}
+              y={inset}
+              width={rectW}
+              height={rectH}
+              pathLength={100}
+              stroke={`url(#${uid}-beam)`}
+              strokeWidth={borderWidth}
+              strokeOpacity="1"
+              strokeLinecap="square"
+              strokeDasharray="22 78"
+              initial={{ strokeDashoffset: 0 }}
+              animate={{ strokeDashoffset: -100 }}
+              transition={{
+                duration,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
+            />
+            {/* Subtle counter-phase secondary glint on opposite corner */}
+            <motion.rect
+              x={inset}
+              y={inset}
+              width={rectW}
+              height={rectH}
+              pathLength={100}
+              stroke={colorFrom}
+              strokeWidth={Math.max(1.25, borderWidth * 0.7)}
+              strokeOpacity="0.55"
+              strokeLinecap="square"
+              strokeDasharray="10 90"
+              initial={{ strokeDashoffset: -50 }}
+              animate={{ strokeDashoffset: -150 }}
+              transition={{
+                duration,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
+            />
+          </>
         </svg>
       ) : null}
     </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { animate, useInView, useReducedMotion } from 'framer-motion'
+import { animate, useInView } from 'framer-motion'
 
 export interface NumberTickerProps {
   value: number
@@ -27,18 +27,10 @@ export function NumberTicker({
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement | null>(null)
   const isInView = useInView(ref, { once: true, amount: 0.4 })
-  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     const node = ref.current
-    if (!node) return
-
-    if (prefersReducedMotion) {
-      node.textContent = `${prefix}${formatNumber(value, decimals)}${suffix}`
-      return
-    }
-
-    if (!isInView) return
+    if (!node || !isInView) return
 
     const controls = animate(0, value, {
       duration,
@@ -56,11 +48,9 @@ export function NumberTicker({
     })
 
     return () => controls.stop()
-  }, [value, decimals, prefix, suffix, duration, isInView, prefersReducedMotion])
+  }, [value, decimals, prefix, suffix, duration, isInView])
 
-  const initialText = prefersReducedMotion
-    ? `${prefix}${formatNumber(value, decimals)}${suffix}`
-    : `${prefix}${formatNumber(0, decimals)}${suffix}`
+  const initialText = `${prefix}${formatNumber(0, decimals)}${suffix}`
 
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
