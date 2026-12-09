@@ -134,11 +134,11 @@ export function AboutWorkshop() {
                 className="bg-[#FBF9F5] p-3.5 sm:p-5"
               >
                 <Perspective3DLayer translateZ={24}>
-                  <div className="relative aspect-[3/3.6] w-full overflow-hidden rounded-t-[999px] border border-black/10 bg-[#E5DDD0]">
+                  <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-t-[999px] border border-black/10 bg-[#E5DDD0]">
                     <motion.img
                       style={{ y: imgY }}
-                      src="/renders/about-atelier.webp"
-                      alt="Masif Amerikan ceviz konsol, doğal traverten kase ve krem bukle berjer atölye detayı"
+                      src="/rooms/room-02-alt2.webp"
+                      alt="Holz Concept Ankara Siteler showroom masif ahşap yemek masası ve mimari kitaplık gerçek çekimi"
                       loading="lazy"
                       className="h-[108%] w-full -translate-y-[4%] object-cover object-center"
                     />
@@ -146,7 +146,7 @@ export function AboutWorkshop() {
                 </Perspective3DLayer>
                 <Perspective3DLayer translateZ={36}>
                   <div className="mt-4 flex items-center justify-between gap-3 border-t border-black/10 pt-3.5 text-[12px] text-zinc-600">
-                    <span className="font-medium text-zinc-900">Holz Concept · Özel Ölçü Üretim</span>
+                    <span className="font-medium text-zinc-900">Holz Concept · Gerçek Showroom Çekimi</span>
                     <span>{SITE_INFO.addressShort}</span>
                   </div>
                 </Perspective3DLayer>

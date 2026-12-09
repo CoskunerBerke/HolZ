@@ -45,7 +45,7 @@ export function Hero({ onSelectRoom }: HeroProps) {
   const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%'])
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.18])
 
-  // Preload all 7 V-Ray studio concept rooms for zero-flicker GPU cross-dissolves
+  // Preload all 7 authentic showroom concept rooms for zero-flicker GPU cross-dissolves
   useEffect(() => {
     DEMO_ROOMS.forEach((room) => {
       const img = new Image()
@@ -73,7 +73,7 @@ export function Hero({ onSelectRoom }: HeroProps) {
       aria-label="Holz Concept"
       className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#100F0E] text-white"
     >
-      {/* Full-bleed Native GPU Compositor Cinema Film across all 7 V-Ray studio rooms + scroll depth parallax */}
+      {/* Full-bleed Native GPU Compositor Cinema Film across all 7 authentic showroom rooms + scroll depth parallax */}
       <motion.div
         aria-hidden="true"
         style={{ scale: bgScale, y: bgY }}

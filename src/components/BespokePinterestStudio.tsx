@@ -302,8 +302,8 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
               <Perspective3DLayer translateZ={20}>
                 <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/10 bg-[#100F0E]">
                   <img
-                    src="/renders/hero-craftsmanship-wide.webp"
-                    alt="Holz Concept Ankara Siteler masif ceviz ve traverten özel üretim atölyesi"
+                    src="/rooms/room-01-alt2.webp"
+                    alt="Holz Concept Ankara Siteler showroom — kavisli krem bukle köşe kanepe ve siyah metal ceviz kitaplık özel üretimi"
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover"

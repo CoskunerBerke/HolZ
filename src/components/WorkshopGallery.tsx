@@ -10,10 +10,10 @@ export interface WorkshopGalleryProps {
 }
 
 const CURATED_GALLERY_SLOTS = [
-  { roomIndex: 0, angleIndex: 1, number: '01' },
-  { roomIndex: 2, angleIndex: 1, number: '02' },
+  { roomIndex: 0, angleIndex: 2, number: '01' },
+  { roomIndex: 3, angleIndex: 1, number: '02' },
   { roomIndex: 4, angleIndex: 1, number: '03' },
-  { roomIndex: 5, angleIndex: 1, number: '04' },
+  { roomIndex: 5, angleIndex: 2, number: '04' },
 ] as const
 
 export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
@@ -48,18 +48,18 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
               <p className="text-[11.5px] font-medium tracking-[0.26em] uppercase text-[#8C6740]">
-                Stüdyo Perspektifleri
+                Gerçek Showroom Perspektifleri
               </p>
             </div>
             <BlurRevealText
               as="h2"
-              text="7 konsept odadan seçkin mimari kareler."
+              text="7 konsept odadan gerçek çekim kareleri."
               className="mt-5 font-display text-4xl font-medium leading-[1.06] tracking-[-0.01em] text-zinc-950 sm:text-5xl lg:text-6xl"
             />
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-zinc-600">
-            V-Ray mimari ışık altında sunulan gerçek Siteler işçilik örneklerimiz. Herhangi bir
-            kareye tıklayarak o odanın interaktif 2.15× parça incelemesine geçebilirsiniz.
+            Ankara Siteler showroom’umuzdan birebir gerçek çekim kareleri. Herhangi bir kareye
+            tıklayarak o odanın interaktif parça incelemesine geçebilirsiniz.
           </p>
         </motion.div>
 
