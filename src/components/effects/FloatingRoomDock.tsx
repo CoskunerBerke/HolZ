@@ -1,0 +1,168 @@
+import { useEffect, useRef, type KeyboardEvent } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+
+export interface FloatingRoomDockItem {
+  id: string
+  number: string
+  label: string
+  subtitle?: string
+}
+
+export interface FloatingRoomDockProps {
+  items: ReadonlyArray<FloatingRoomDockItem>
+  activeIndex: number
+  onSelect: (index: number) => void
+  className?: string
+}
+
+export function FloatingRoomDock({
+  items,
+  activeIndex,
+  onSelect,
+  className = '',
+}: FloatingRoomDockProps) {
+  const prefersReducedMotion = useReducedMotion()
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const hasInteractedRef = useRef(false)
+
+  const safeIndex =
+    items.length > 0 ? Math.max(0, Math.min(items.length - 1, activeIndex)) : 0
+
+  useEffect(() => {
+    if (!hasInteractedRef.current) return
+    const activeBtn = tabRefs.current[safeIndex]
+    if (activeBtn) {
+      activeBtn.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'nearest',
+        inline: 'center',
+      })
+    }
+  }, [safeIndex, prefersReducedMotion])
+
+  if (items.length === 0) return null
+
+  const selectIndex = (nextIdx: number) => {
+    hasInteractedRef.current = true
+    const wrapped = ((nextIdx % items.length) + items.length) % items.length
+    onSelect(wrapped)
+  }
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      const next = (safeIndex + 1) % items.length
+      selectIndex(next)
+      tabRefs.current[next]?.focus()
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      const prev = (safeIndex - 1 + items.length) % items.length
+      selectIndex(prev)
+      tabRefs.current[prev]?.focus()
+    } else if (e.key === 'Home') {
+      e.preventDefault()
+      selectIndex(0)
+      tabRefs.current[0]?.focus()
+    } else if (e.key === 'End') {
+      e.preventDefault()
+      const last = items.length - 1
+      selectIndex(last)
+      tabRefs.current[last]?.focus()
+    }
+  }
+
+  return (
+    <div
+      className={`flex w-full max-w-full items-center gap-1.5 border border-black/12 bg-[#141413] p-1.5 text-white shadow-[0_14px_38px_rgba(20,20,19,0.14)] ${className}`}
+    >
+      <button
+        type="button"
+        onClick={() => selectIndex(safeIndex - 1)}
+        aria-label="Önceki konsept oda"
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/12 bg-white/5 text-stone-300 transition-colors hover:border-[#C5A072] hover:bg-white/10 hover:text-white cursor-pointer"
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+
+      <div
+        role="tablist"
+        aria-label="Konsept odalar"
+        onKeyDown={handleKeyDown}
+        className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {items.map((item, idx) => {
+          const isActive = idx === safeIndex
+          return (
+            <button
+              key={item.id}
+              ref={(el) => {
+                tabRefs.current[idx] = el
+              }}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              tabIndex={isActive ? 0 : -1}
+              onClick={() => selectIndex(idx)}
+              className={`relative flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-2.5 text-left transition-colors cursor-pointer sm:flex-1 sm:justify-center sm:px-3 ${
+                isActive ? 'text-white' : 'text-stone-400 hover:text-stone-100'
+              }`}
+            >
+              {isActive ? (
+                <motion.span
+                  layoutId="holz-room-dock-active"
+                  aria-hidden="true"
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { type: 'spring', stiffness: 380, damping: 32 }
+                  }
+                  className="pointer-events-none absolute inset-0 border border-[#C5A072]/70 bg-white/10"
+                />
+              ) : null}
+              {isActive ? (
+                <motion.span
+                  layoutId="holz-room-dock-underline"
+                  aria-hidden="true"
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { type: 'spring', stiffness: 380, damping: 32 }
+                  }
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#C5A072]"
+                />
+              ) : null}
+
+              <span
+                className={`relative z-10 font-display text-base italic leading-none tabular-nums ${
+                  isActive ? 'text-[#C5A072]' : 'text-stone-500'
+                }`}
+              >
+                {item.number}
+              </span>
+              <span className="relative z-10 flex flex-col">
+                <span className="text-[11.5px] font-semibold uppercase tracking-[0.11em] leading-none">
+                  {item.label}
+                </span>
+                {item.subtitle ? (
+                  <span className="mt-1 hidden text-[10px] font-normal tracking-normal text-stone-400 xl:block">
+                    {item.subtitle}
+                  </span>
+                ) : null}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => selectIndex(safeIndex + 1)}
+        aria-label="Sonraki konsept oda"
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/12 bg-white/5 text-stone-300 transition-colors hover:border-[#C5A072] hover:bg-white/10 hover:text-white cursor-pointer"
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+    </div>
+  )
+}

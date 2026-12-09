@@ -5,9 +5,13 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 
 interface ContactSectionProps {
   prefilledNote?: string
+  prefillVersion?: number
 }
 
-export function ContactSection({ prefilledNote = '' }: ContactSectionProps) {
+export function ContactSection({
+  prefilledNote = '',
+  prefillVersion = 0,
+}: ContactSectionProps) {
   const { ref, visible } = useScrollReveal<HTMLElement>()
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -15,11 +19,16 @@ export function ContactSection({ prefilledNote = '' }: ContactSectionProps) {
   const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
-    if (prefilledNote) {
-      setMessage(`${prefilledNote} hakkında ölçü ve güncel fiyat bilgisi almak istiyorum.`)
-      setSubmitted(false)
-    }
-  }, [prefilledNote])
+    const trimmed = prefilledNote.trim()
+    if (!trimmed) return
+    const looksComplete = /[.!?]$/.test(trimmed) || trimmed.length > 68 || trimmed.includes('\n')
+    setMessage(
+      looksComplete
+        ? trimmed
+        : `${trimmed} hakkında özel ölçü, kumaş seçenekleri ve güncel üretim teklifi almak istiyorum.`
+    )
+    setSubmitted(false)
+  }, [prefilledNote, prefillVersion])
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -122,11 +131,18 @@ export function ContactSection({ prefilledNote = '' }: ContactSectionProps) {
             <div className="border border-black/10 bg-[#F4F0EA] p-7 sm:p-10">
               <div className="border-b border-black/10 pb-5">
                 <h3 className="font-display text-2xl font-medium tracking-tight text-zinc-950">
-                  Showroom Randevu &amp; Bilgi Formu
+                  Özel Üretim &amp; Showroom Randevu Formu
                 </h3>
                 <p className="mt-1 text-sm text-zinc-600">
-                  İletişim bilgilerinizi bırakın, mimar ekibimiz aynı gün içerisinde sizi arasın.
+                  İletişim bilgilerinizi ve ölçü/ilham notunuzu bırakın; mimar ekibimiz aynı gün
+                  içerisinde sizi arasın.
                 </p>
+                {prefilledNote.trim() && !submitted && (
+                  <p className="mt-3 border-l-2 border-[#B58E63] bg-white/75 px-3.5 py-2 text-xs text-zinc-700">
+                    Seçtiğiniz parça / özel üretim talebi aşağıdaki mesaj alanına otomatik
+                    aktarıldı.
+                  </p>
+                )}
               </div>
 
               {submitted ? (

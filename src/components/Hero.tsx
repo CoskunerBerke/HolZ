@@ -1,72 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import { MARQUEE_ITEMS, SITE_INFO } from '../data/siteData'
+import { SITE_INFO } from '../data/siteData'
+import { DEMO_ROOMS } from '../data/rooms'
 import type { CinemaMotionKind } from '../data/products'
+import { BlurRevealText, BorderBeam, MagneticButton } from './effects'
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 const HERO_STEP_MS = 5500
 
-interface HeroProps {
-  onOpenProduct: (productId: string) => void
-}
-
-const HERO_CHAPTERS: ReadonlyArray<{
-  number: string
-  title: string
-  productId: string
-  cta: string
-  src: string
-  motion: CinemaMotionKind
-}> = [
-  {
-    number: '01',
-    title: 'Showroom Ana Galeri',
-    productId: 'modena',
-    cta: 'Modena Köşe',
-    src: '/renders/hero-showroom-wide.webp',
-    motion: 'dolly-in',
-  },
-  {
-    number: '02',
-    title: 'Modena Kavisli Köşe',
-    productId: 'modena',
-    cta: 'Modena Köşe',
-    src: '/renders/modena-room.webp',
-    motion: 'pan-right',
-  },
-  {
-    number: '03',
-    title: 'Savona Deri Chester',
-    productId: 'savona',
-    cta: 'Savona Chester',
-    src: '/renders/savona-room.webp',
-    motion: 'dolly-out',
-  },
-  {
-    number: '04',
-    title: 'Aurelia Yemek Odası',
-    productId: 'aurelia',
-    cta: 'Aurelia Masa',
-    src: '/renders/aurelia-room.webp',
-    motion: 'pan-left',
-  },
-  {
-    number: '05',
-    title: 'Palazzo Yatak Odası',
-    productId: 'palazzo',
-    cta: 'Palazzo Yatak',
-    src: '/renders/palazzo-room.webp',
-    motion: 'dolly-in',
-  },
-  {
-    number: '06',
-    title: 'Atelier Giyinme Odası',
-    productId: 'atelier',
-    cta: 'Atelier Dolap',
-    src: '/renders/atelier-room.webp',
-    motion: 'pan-right',
-  },
+const MOTION_CYCLE: readonly CinemaMotionKind[] = [
+  'dolly-in',
+  'pan-right',
+  'dolly-out',
+  'pan-left',
+  'dolly-in',
+  'pan-right',
+  'dolly-out',
 ]
 
 const MOTION_CLASS: Record<CinemaMotionKind, string> = {
@@ -76,7 +26,20 @@ const MOTION_CLASS: Record<CinemaMotionKind, string> = {
   'pan-left': 'cinema-pan-left',
 }
 
-export function Hero({ onOpenProduct }: HeroProps) {
+const HERO_MARQUEE_ITEMS = [
+  '7 Konsept Demo Odası',
+  'Pinterest’ten Birebir Özel Üretim',
+  'Evinize Özel Santimetre Ölçü',
+  'Masif Amerikan Ceviz',
+  'Doğal Traverten & Calacatta Mermer',
+  'Ankara Siteler Atölye İşçiliği',
+] as const
+
+export interface HeroProps {
+  onSelectRoom: (roomIndex: number) => void
+}
+
+export function Hero({ onSelectRoom }: HeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [step, setStep] = useState(0)
 
@@ -86,15 +49,15 @@ export function Hero({ onOpenProduct }: HeroProps) {
   })
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-8%'])
 
-  // Preload all 6 architectural scenes cleanly so cross-dissolves are instant on every device
+  // Preload all 7 curated concept room frames for zero-flicker GPU cross-dissolves
   useEffect(() => {
-    HERO_CHAPTERS.forEach((ch) => {
+    DEMO_ROOMS.forEach((room) => {
       const img = new Image()
-      img.src = ch.src
+      img.src = room.mainImage
     })
   }, [])
 
-  // Unstoppable continuous showroom sequence (zero pause control, pure GPU compositor transitions)
+  // Continuous unstoppable GPU compositor showroom sequence (zero pause control, zero <video>)
   useEffect(() => {
     const id = window.setInterval(() => {
       setStep((s) => s + 1)
@@ -102,182 +65,188 @@ export function Hero({ onOpenProduct }: HeroProps) {
     return () => window.clearInterval(id)
   }, [])
 
-  const activeIdx = step % HERO_CHAPTERS.length
-  const prevIdx = step > 0 ? (step - 1) % HERO_CHAPTERS.length : null
-  const activeChapter = HERO_CHAPTERS[activeIdx]
+  const totalRooms = DEMO_ROOMS.length
+  const activeIdx = step % totalRooms
+  const prevIdx = step > 0 ? (step - 1) % totalRooms : null
+  const activeRoom = DEMO_ROOMS[activeIdx]
 
   return (
     <section
       id="top"
       ref={sectionRef}
       aria-label="Holz Concept"
-      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-zinc-950 text-white"
+      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#141413] text-white"
     >
-      {/* Full-bleed Native GPU Compositor Cinema Film (60Hz / 120Hz / 144Hz / 4K TV — zero 30fps video judder) */}
+      {/* Full-bleed Native GPU Compositor Cinema Film across all 7 real showroom concept rooms */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 -z-20 overflow-hidden bg-zinc-950"
+        className="pointer-events-none select-none absolute inset-0 -z-20 overflow-hidden bg-[#141413]"
       >
-        {HERO_CHAPTERS.map((ch, i) => {
+        {DEMO_ROOMS.map((room, i) => {
           const isActive = i === activeIdx
           const isPrev = prevIdx !== null && i === prevIdx
           if (!isActive && !isPrev) return null
 
-          // Keep a stable key for the outgoing layer while it fades out so its GPU motion never resets!
-          const layerCycle = isActive ? Math.floor(step / HERO_CHAPTERS.length) : Math.floor((step - 1) / HERO_CHAPTERS.length)
+          const layerCycle = isActive
+            ? Math.floor(step / totalRooms)
+            : Math.floor((step - 1) / totalRooms)
+          const motionKind = MOTION_CYCLE[i % MOTION_CYCLE.length]
 
           return (
             <div
-              key={`${ch.number}-${layerCycle}`}
+              key={`${room.id}-${layerCycle}`}
               className={`cinema-layer absolute inset-0 ${
-                isActive ? (step > 0 ? 'z-10 cinema-fade-in' : 'z-10 opacity-100') : 'z-0 opacity-100'
+                isActive
+                  ? step > 0
+                    ? 'z-10 cinema-fade-in'
+                    : 'z-10 opacity-100'
+                  : 'z-0 opacity-100'
               }`}
             >
               <img
-                src={ch.src}
+                src={room.mainImage}
                 alt=""
                 decoding="async"
                 fetchPriority={i === 0 ? 'high' : 'auto'}
-                className={`cinema-layer h-full w-full object-cover object-center ${MOTION_CLASS[ch.motion]}`}
+                className={`cinema-layer h-full w-full object-cover object-center ${MOTION_CLASS[motionKind]}`}
               />
             </div>
           )
         })}
       </div>
 
-      {/* Cinematic readability scrim */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-zinc-950/84 via-zinc-950/46 to-zinc-950/18" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-zinc-950/70 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-44 bg-gradient-to-t from-zinc-950/90 via-zinc-950/45 to-transparent" />
+      {/* Cinematic obsidian readability scrim */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#141413]/88 via-[#141413]/56 to-[#141413]/22" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-[#141413]/75 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-[#141413]/92 via-[#141413]/48 to-transparent" />
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pb-24 pt-28 sm:px-6 md:pb-28 lg:px-8 lg:pb-32 lg:pt-28 2xl:max-w-[1560px]">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 pb-20 pt-28 sm:px-6 md:pb-24 lg:px-8 lg:pb-28 lg:pt-28 2xl:max-w-[1560px]">
         <div className="grid w-full grid-cols-1 items-end gap-10 lg:grid-cols-12">
           <motion.div style={{ y: textY }} className="lg:col-span-7">
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE }}
-              className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#C5A072] sm:text-[11.5px]"
+              className="flex items-center gap-3"
             >
-              Ankara Siteler · {SITE_INFO.tagline}
-            </motion.p>
+              <span className="h-[1px] w-8 bg-[#C5A072] shrink-0" aria-hidden="true" />
+              <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#C5A072] sm:text-[11.5px]">
+                Ankara Siteler · {SITE_INFO.tagline}
+              </p>
+            </motion.div>
 
-            <h1 className="mt-5 font-display text-[3.1rem] font-medium leading-[0.95] tracking-[-0.01em] sm:mt-6 sm:text-7xl lg:text-[5.75rem] 2xl:text-[6.5rem]">
-              <span className="block overflow-hidden">
-                <motion.span
-                  className="block"
-                  initial={{ y: '105%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, ease: EASE }}
-                >
-                  Zamansız
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden">
-                <motion.span
-                  className="block italic text-[#C5A072]"
-                  initial={{ y: '105%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
-                >
-                  formlar,
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden">
-                <motion.span
-                  className="block"
-                  initial={{ y: '105%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-                >
-                  ustalıkla.
-                </motion.span>
-              </span>
+            <h1 className="mt-5 font-display text-[2.85rem] font-medium leading-[1.03] tracking-[-0.01em] text-white sm:mt-6 sm:text-6xl lg:text-[5rem] 2xl:text-[5.75rem]">
+              <BlurRevealText
+                as="span"
+                text="Siz hayal edin,"
+                immediate
+                delay={0.08}
+                stagger={0.055}
+                className="block"
+              />
+              <BlurRevealText
+                as="span"
+                text="biz ölçünüze göre üretelim."
+                immediate
+                delay={0.28}
+                stagger={0.055}
+                className="block italic text-[#C5A072]"
+              />
             </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
-              className="mt-6 max-w-lg text-[14.5px] leading-relaxed text-white/82 sm:mt-7 sm:text-[15.5px]"
+              transition={{ duration: 0.8, delay: 0.52, ease: EASE }}
+              className="mt-6 max-w-xl text-[14.5px] leading-relaxed text-white/85 sm:mt-7 sm:text-[15.5px]"
             >
-              Masif Amerikan ceviz, hakiki İtalyan deri, doğal Nero mermer ve traverteni
-              mekânınızın ölçüsüne göre Siteler’deki atölyemizde üretiyoruz.
+              Sabit katalog satmıyoruz — showroom’umuzdaki 7 konsept oda ustalık örneklerimizdir.
+              Pinterest’ten beğendiğiniz bir tasarımı getirin ya da hayalinizdeki odayı tarif edin;
+              evinizin ölçüsüne göre Siteler atölyemizde sıfırdan üretelim.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5, ease: EASE }}
-              className="mt-8 flex flex-wrap items-center gap-3 sm:mt-9"
+              transition={{ duration: 0.8, delay: 0.64, ease: EASE }}
+              className="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-9"
             >
-              <a
-                href="#urunler"
-                className="inline-flex items-center gap-2 whitespace-nowrap bg-white px-6 py-3.5 text-[12px] font-semibold tracking-[0.11em] uppercase text-zinc-950 transition-colors hover:bg-[#C5A072]"
+              <MagneticButton
+                href="#odalar"
+                shimmer
+                variant="custom"
+                className="border border-[#F4F0EA] bg-[#F4F0EA] px-6 py-3.5 text-[#141413] hover:border-[#C5A072] hover:bg-[#C5A072]"
               >
-                <span>Koleksiyonu Keşfet</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#iletisim"
-                className="inline-flex items-center whitespace-nowrap border border-white/70 bg-zinc-950/30 px-6 py-3.5 text-[12px] font-semibold tracking-[0.11em] uppercase text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-zinc-950"
+                <span>7 Konsept Odayı Keşfet</span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </MagneticButton>
+
+              <MagneticButton
+                href="#ozel-uretim"
+                variant="ghost"
+                className="backdrop-blur-xs"
               >
-                Showroom Randevusu
-              </a>
+                <span>Pinterest ile Özel Üretim</span>
+              </MagneticButton>
             </motion.div>
           </motion.div>
 
-          {/* Non-stoppable live scene indicator with pure GPU CSS progress bar (zero pause control) */}
+          {/* Non-stoppable live ODA 01 / 07 architectural indicator with BorderBeam & GPU progress bar */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.55, ease: EASE }}
+            transition={{ duration: 0.9, delay: 0.62, ease: EASE }}
             className="hidden md:col-span-12 md:flex md:justify-end lg:col-span-5"
           >
-            <div className="w-full max-w-xs border border-white/20 bg-zinc-950/55 p-5 backdrop-blur-md">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-[10.5px] font-medium tracking-[0.22em] uppercase text-[#C5A072]">
-                  Showroom · 2026
-                </span>
-                <span className="font-display text-lg italic text-white/80 tabular-nums">
-                  {activeChapter.number} / 0{HERO_CHAPTERS.length}
-                </span>
-              </div>
-              <div className="mt-1.5 font-display text-2xl leading-tight text-white">
-                {activeChapter.title}
-              </div>
-              <div className="mt-4 h-[2px] w-full overflow-hidden bg-white/15">
-                <div key={`bar-${step}`} className="cinema-bar-fill h-full w-full bg-[#C5A072]" />
-              </div>
-              <div className="mt-3.5 flex items-center justify-between gap-3 text-[12px] text-white/75">
-                <span>12 Özel Tasarım Seri</span>
-                <button
-                  type="button"
-                  onClick={() => onOpenProduct(activeChapter.productId)}
-                  className="whitespace-nowrap font-semibold tracking-[0.1em] uppercase text-[#C5A072] transition-colors hover:text-white cursor-pointer"
-                >
-                  {activeChapter.cta} →
-                </button>
+            <div className="relative w-full max-w-xs border border-white/20 bg-[#141413]/72 p-5 backdrop-blur-md">
+              <BorderBeam duration={10} borderWidth={1} />
+              <div className="relative z-10">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[10.5px] font-medium tracking-[0.22em] uppercase text-[#C5A072]">
+                    Konsept Demo · {activeRoom.styleTag}
+                  </span>
+                  <span className="font-display text-lg italic text-white/90 tabular-nums whitespace-nowrap">
+                    ODA {activeRoom.number} / 0{totalRooms}
+                  </span>
+                </div>
+                <div className="mt-2 font-display text-2xl leading-snug text-white">
+                  {activeRoom.title}
+                </div>
+                <div className="mt-4 h-[2px] w-full overflow-hidden bg-white/15">
+                  <div key={`bar-${step}`} className="cinema-bar-fill h-full w-full bg-[#C5A072]" />
+                </div>
+                <div className="mt-3.5 flex items-center justify-between gap-3 text-[12px] text-white/75">
+                  <span>{activeRoom.hotspots.length} İnteraktif Parça</span>
+                  <button
+                    type="button"
+                    onClick={() => onSelectRoom(activeIdx)}
+                    className="cursor-pointer whitespace-nowrap font-semibold tracking-[0.1em] uppercase text-[#C5A072] transition-colors hover:text-white"
+                  >
+                    Odayı İncele →
+                  </button>
+                </div>
               </div>
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Bottom material marquee */}
-      <div className="relative z-10 border-y border-white/12 bg-zinc-950/75 py-3.5 backdrop-blur-sm">
+      {/* Bottom architectural bespoke marquee */}
+      <div className="relative z-10 border-y border-white/12 bg-[#141413]/82 py-3.5 backdrop-blur-sm">
         <div className="animate-marquee-slow">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-            <span
-              key={`${item}-${i}`}
-              className="flex shrink-0 items-center gap-8 pr-8 font-display text-xl italic text-white/80"
-            >
-              <span>{item}</span>
-              <span className="text-[#C5A072]" aria-hidden="true">
-                ✦
+          {[...HERO_MARQUEE_ITEMS, ...HERO_MARQUEE_ITEMS, ...HERO_MARQUEE_ITEMS, ...HERO_MARQUEE_ITEMS].map(
+            (item, i) => (
+              <span
+                key={`${item}-${i}`}
+                className="flex shrink-0 items-center gap-8 pr-8 font-display text-xl italic text-white/85"
+              >
+                <span>{item}</span>
+                <span className="text-[#C5A072]" aria-hidden="true">
+                  ✦
+                </span>
               </span>
-            </span>
-          ))}
+            )
+          )}
         </div>
       </div>
     </section>

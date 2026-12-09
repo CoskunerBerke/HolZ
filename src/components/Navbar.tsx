@@ -1,11 +1,22 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Menu, Phone, X } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
-import { NAV_LINKS, SITE_INFO } from '../data/siteData'
+import { SITE_INFO } from '../data/siteData'
+
+const HOLZ_NAV_LINKS = [
+  { no: '01', label: 'Odalar', href: '#odalar', id: 'odalar' },
+  { no: '02', label: 'Özel Üretim', href: '#ozel-uretim', id: 'ozel-uretim' },
+  { no: '03', label: 'Atölye', href: '#hakkimizda', id: 'hakkimizda' },
+  { no: '04', label: 'Yorumlar', href: '#yorumlar', id: 'yorumlar' },
+  { no: '05', label: 'İletişim', href: '#iletisim', id: 'iletisim' },
+] as const
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeId, setActiveId] = useState<string>('odalar')
+  const [hoveredId, setHoveredId] = useState<string | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -14,52 +25,124 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return
+    const sectionEls = HOLZ_NAV_LINKS.map((item) => document.getElementById(item.id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    )
+    if (sectionEls.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.target.id) {
+            setActiveId(entry.target.id)
+          }
+        }
+      },
+      { rootMargin: '-32% 0px -52% 0px', threshold: 0.05 }
+    )
+    sectionEls.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', onResize, { passive: true })
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [mobileOpen])
+
   const onDark = !scrolled && !mobileOpen
-  const linkTone = onDark ? 'text-white/85 hover:text-white' : 'text-zinc-700 hover:text-zinc-950'
+  const highlightedId = hoveredId ?? activeId
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
         scrolled || mobileOpen
-          ? 'border-black/10 bg-[#F4F0EA]/92 backdrop-blur-md'
-          : 'border-transparent bg-transparent'
+          ? 'border-black/10 bg-[#F4F0EA]/92 backdrop-blur-md shadow-[0_8px_24px_rgba(20,20,19,0.06)]'
+          : 'border-white/10 bg-zinc-950/35 backdrop-blur-xs'
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 2xl:max-w-[1560px]">
         <a
           href="#top"
-          className="shrink-0"
+          className="shrink-0 whitespace-nowrap"
           aria-label="Holz Concept Ana Sayfa"
           onClick={() => setMobileOpen(false)}
         >
           <BrandLogo size="md" light={onDark} />
         </a>
 
-        <nav aria-label="Ana Menü" className="hidden lg:flex items-center gap-9">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`whitespace-nowrap text-[12.5px] font-medium tracking-[0.12em] uppercase transition-colors ${linkTone}`}
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav
+          aria-label="Ana Menü"
+          onMouseLeave={() => setHoveredId(null)}
+          className="hidden lg:flex items-center gap-7 xl:gap-9"
+        >
+          {HOLZ_NAV_LINKS.map((item) => {
+            const isHighlighted = highlightedId === item.id
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onMouseEnter={() => setHoveredId(item.id)}
+                onFocus={() => setHoveredId(item.id)}
+                onBlur={() => setHoveredId(null)}
+                onClick={() => setActiveId(item.id)}
+                className={`relative shrink-0 whitespace-nowrap py-2 text-[12px] font-medium tracking-[0.14em] uppercase transition-colors ${
+                  isHighlighted
+                    ? onDark
+                      ? 'text-white'
+                      : 'text-zinc-950'
+                    : onDark
+                    ? 'text-white/80 hover:text-white'
+                    : 'text-zinc-600 hover:text-zinc-950'
+                }`}
+              >
+                <span>{item.label}</span>
+                {isHighlighted && (
+                  <motion.span
+                    layoutId="holz-nav-indicator"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 bottom-0 h-[1.5px] ${
+                      onDark ? 'bg-[#C5A072]' : 'bg-[#8C6740]'
+                    }`}
+                  />
+                )}
+              </a>
+            )
+          })}
         </nav>
 
         <div className="hidden md:flex items-center gap-3 shrink-0">
           <a
             href={SITE_INFO.phoneHref}
-            className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-2.5 text-[13px] font-medium transition-colors hover:text-[#C5A072] ${onDark ? 'text-white' : 'text-zinc-800'}`}
+            className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3 py-2.5 text-[13px] font-medium tabular-nums transition-colors hover:text-[#C5A072] ${
+              onDark ? 'text-white/95' : 'text-zinc-800'
+            }`}
           >
-            <Phone className="h-3.5 w-3.5 shrink-0 text-[#8C6740]" />
-            <span>{SITE_INFO.phoneCompact}</span>
+            <Phone className={`h-3.5 w-3.5 shrink-0 ${onDark ? 'text-[#C5A072]' : 'text-[#8C6740]'}`} />
+            <span className="whitespace-nowrap">{SITE_INFO.phoneCompact}</span>
           </a>
           <a
             href="#iletisim"
-            className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap px-5 py-2.5 text-[12.5px] font-semibold tracking-[0.08em] transition-colors ${onDark ? 'bg-white text-zinc-950 hover:bg-[#C5A072]' : 'bg-zinc-950 text-white hover:bg-[#8C6740]'}`}
+            className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap px-5 py-2.5 text-[12px] font-semibold tracking-[0.12em] uppercase transition-colors ${
+              onDark
+                ? 'bg-[#F4F0EA] text-[#141413] hover:bg-[#C5A072]'
+                : 'bg-[#141413] text-white hover:bg-[#8C6740]'
+            }`}
           >
-            Randevu Al
+            Teklif Al
           </a>
         </div>
 
@@ -68,10 +151,11 @@ export function Navbar() {
           onClick={() => setMobileOpen((p) => !p)}
           aria-label={mobileOpen ? 'Menüyü kapat' : 'Menüyü aç'}
           aria-expanded={mobileOpen}
-          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center border transition-colors lg:hidden ${
+          aria-controls="holz-mobile-menu"
+          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center border transition-colors lg:hidden cursor-pointer ${
             onDark
               ? 'border-white/30 bg-white/10 text-white hover:bg-white/20'
-              : 'border-black/15 bg-white/75 text-zinc-950 hover:bg-white'
+              : 'border-black/15 bg-white/80 text-zinc-950 hover:bg-white'
           }`}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -79,36 +163,52 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-black/10 bg-[#F4F0EA] px-4 py-5 sm:px-6 lg:hidden">
-          <nav className="flex flex-col divide-y divide-black/10" aria-label="Mobil Menü">
-            {NAV_LINKS.map((item) => (
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 top-20 z-40 bg-black/45 lg:hidden"
+          />
+          <div
+            id="holz-mobile-menu"
+            className="relative z-50 border-t border-black/10 bg-[#F4F0EA] px-4 py-5 sm:px-6 lg:hidden shadow-2xl"
+          >
+            <nav className="flex flex-col divide-y divide-black/10" aria-label="Mobil Menü">
+              {HOLZ_NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => {
+                    setActiveId(item.id)
+                    setMobileOpen(false)
+                  }}
+                  className="flex items-center justify-between whitespace-nowrap py-3.5 text-sm font-medium tracking-[0.12em] uppercase text-zinc-800 hover:text-[#8C6740] transition-colors"
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="font-display text-base italic text-[#8C6740]">{item.no}</span>
+                    <span>{item.label}</span>
+                  </span>
+                </a>
+              ))}
+            </nav>
+            <div className="mt-5 grid grid-cols-2 gap-3 border-t border-black/10 pt-4">
               <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="whitespace-nowrap py-3.5 text-sm font-medium tracking-[0.1em] uppercase text-zinc-800"
+                href={SITE_INFO.phoneHref}
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-black/20 bg-white px-3 py-3 text-xs font-medium tabular-nums text-zinc-900"
               >
-                {item.label}
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#8C6740]" />
+                <span>{SITE_INFO.phoneCompact}</span>
               </a>
-            ))}
-          </nav>
-          <div className="mt-5 grid grid-cols-2 gap-3 border-t border-black/10 pt-4">
-            <a
-              href={SITE_INFO.phoneHref}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-black/20 px-3 py-3 text-xs font-medium text-zinc-900"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#8C6740]" />
-              <span>{SITE_INFO.phoneCompact}</span>
-            </a>
-            <a
-              href="#iletisim"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center whitespace-nowrap bg-zinc-950 px-3 py-3 text-xs font-semibold text-white"
-            >
-              Randevu Al
-            </a>
+              <a
+                href="#iletisim"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex items-center justify-center whitespace-nowrap bg-[#141413] px-3 py-3 text-xs font-semibold tracking-[0.1em] uppercase text-white"
+              >
+                Teklif Al
+              </a>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   )

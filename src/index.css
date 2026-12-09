@@ -28,6 +28,16 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Fixed navbar clearance for all section anchors */
+  #odalar,
+  #ozel-uretim,
+  #hakkimizda,
+  #yorumlar,
+  #galeri,
+  #iletisim {
+    scroll-margin-top: 5rem;
+  }
+
   video {
     transform: translateZ(0);
     backface-visibility: hidden;
@@ -37,7 +47,8 @@
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
-  textarea:focus-visible {
+  textarea:focus-visible,
+  select:focus-visible {
     outline: 2px solid #c5a072;
     outline-offset: 3px;
   }

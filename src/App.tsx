@@ -1,27 +1,34 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
+import { InteractiveRoomsExplorer } from './components/InteractiveRoomsExplorer'
+import { BespokePinterestStudio } from './components/BespokePinterestStudio'
 import { AboutWorkshop } from './components/AboutWorkshop'
-import { Services } from './components/Services'
 import { ReviewRiver } from './components/ReviewRiver'
-import { ReelsSection } from './components/ReelsSection'
 import { WorkshopGallery } from './components/WorkshopGallery'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
 import { MobileQuickBar } from './components/MobileQuickBar'
 
 export function App() {
+  const [activeRoomIndex, setActiveRoomIndex] = useState(0)
   const [inquiryTopic, setInquiryTopic] = useState('')
-  const [openProductId, setOpenProductId] = useState<string | null>(null)
+  const [inquiryVersion, setInquiryVersion] = useState(0)
 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 32, restDelta: 0.001 })
 
-  const openProduct = (id: string) => {
-    setOpenProductId(null)
-    window.setTimeout(() => setOpenProductId(id), 0)
-  }
+  const handleJumpToRoom = useCallback((roomIndex: number) => {
+    setActiveRoomIndex(roomIndex)
+    document.getElementById('odalar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [])
+
+  const handleInquiryToContact = useCallback((prefillText: string) => {
+    setInquiryTopic(prefillText)
+    setInquiryVersion((v) => v + 1)
+    document.getElementById('iletisim')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [])
 
   return (
     <div className="min-h-screen bg-[#F4F0EA] text-zinc-950">
@@ -32,17 +39,17 @@ export function App() {
       />
       <Navbar />
       <main>
-        <Hero onOpenProduct={openProduct} />
-        <AboutWorkshop />
-        <Services
-          openProductId={openProductId}
-          onProductClosed={() => setOpenProductId(null)}
-          onInquiry={setInquiryTopic}
+        <Hero onSelectRoom={handleJumpToRoom} />
+        <InteractiveRoomsExplorer
+          activeRoomIndex={activeRoomIndex}
+          onActiveRoomChange={setActiveRoomIndex}
+          onRequestBespoke={handleInquiryToContact}
         />
-        <ReelsSection onOpenProduct={openProduct} />
+        <BespokePinterestStudio onSendToContact={handleInquiryToContact} />
+        <AboutWorkshop />
         <ReviewRiver />
-        <WorkshopGallery onOpenProduct={openProduct} />
-        <ContactSection prefilledNote={inquiryTopic} />
+        <WorkshopGallery onSelectRoom={handleJumpToRoom} />
+        <ContactSection prefilledNote={inquiryTopic} prefillVersion={inquiryVersion} />
       </main>
       <Footer />
       <MobileQuickBar />

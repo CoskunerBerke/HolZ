@@ -1,6 +1,7 @@
 import { ArrowUpRight, Star } from 'lucide-react'
 import { GOOGLE_REVIEWS, SITE_INFO } from '../data/siteData'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import { NumberTicker } from './effects'
 
 export function ReviewRiver() {
   const { ref, visible } = useScrollReveal<HTMLElement>()
@@ -10,7 +11,7 @@ export function ReviewRiver() {
     <section
       id="yorumlar"
       ref={ref}
-      className="bg-zinc-950 py-24 sm:py-28 text-white overflow-hidden"
+      className="bg-[#141413] py-24 sm:py-28 text-white overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
@@ -19,10 +20,13 @@ export function ReviewRiver() {
           }`}
         >
           <div className="max-w-2xl">
-            <p className="text-[11.5px] font-medium tracking-[0.26em] uppercase text-[#C5A072]">
-              Doğrulanmış Google Haritalar Yorumları
-            </p>
-            <h2 className="mt-4 font-display text-4xl font-medium leading-[1.04] tracking-[-0.01em] text-white sm:text-5xl">
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
+              <p className="text-[11.5px] font-medium tracking-[0.26em] uppercase text-[#C5A072]">
+                Doğrulanmış Google Haritalar Yorumları
+              </p>
+            </div>
+            <h2 className="mt-4 font-display text-4xl font-medium leading-[1.06] tracking-[-0.01em] text-white sm:text-5xl">
               Müşterilerimizin gerçek{' '}
               <span className="italic text-[#C5A072]">Google değerlendirmeleri.</span>
             </h2>
@@ -32,7 +36,7 @@ export function ReviewRiver() {
           <div className="flex flex-wrap items-center gap-6 border-l border-white/15 pl-5">
             <div className="flex items-center gap-4">
               <div className="font-sans text-3xl font-semibold tracking-tight tabular-nums text-white">
-                {SITE_INFO.googleRating}
+                <NumberTicker value={Number(SITE_INFO.googleRating)} decimals={1} />
               </div>
               <div>
                 <div
@@ -44,7 +48,8 @@ export function ReviewRiver() {
                   ))}
                 </div>
                 <div className="mt-1 text-xs tracking-wide text-zinc-400">
-                  Google Haritalar · {SITE_INFO.googleReviewCount} gerçek yorum
+                  Google Haritalar ·{' '}
+                  <NumberTicker value={SITE_INFO.googleReviewCount} /> gerçek yorum
                 </div>
               </div>
             </div>
@@ -64,14 +69,14 @@ export function ReviewRiver() {
 
       {/* Continuous Right-to-Left Flowing Review River */}
       <div className="relative mt-12">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-zinc-950 to-transparent sm:w-28" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-zinc-950 to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#141413] to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#141413] to-transparent sm:w-28" />
 
         <div className="animate-river-continuous gap-6 px-3">
           {riverItems.map((review, index) => (
             <article
               key={`${review.id}-${index}`}
-              className="flex w-[320px] shrink-0 flex-col justify-between border border-white/10 bg-zinc-900/70 p-7 sm:w-[400px]"
+              className="flex w-[320px] shrink-0 flex-col justify-between border border-white/10 bg-[#1B1A18] p-7 sm:w-[400px]"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
