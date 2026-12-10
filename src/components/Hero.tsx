@@ -81,7 +81,7 @@ export function Hero({ onSelectRoom }: HeroProps) {
       id="top"
       ref={sectionRef}
       aria-label="Holz Concept"
-      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#100F0E] text-white"
+      className="min-h-svh-safe relative isolate flex flex-col justify-between overflow-hidden bg-[#100F0E] text-white"
     >
       {/* Full-bleed Native GPU Compositor Cinema Film across all 7 authentic showroom rooms + scroll depth parallax */}
       <motion.div
@@ -231,10 +231,10 @@ export function Hero({ onSelectRoom }: HeroProps) {
               type="button"
               onClick={() => onSelectRoom(activeIdx)}
               data-cursor="İNCELE"
-              className="group relative w-full max-w-[340px] cursor-pointer border border-white/20 bg-[#100F0E]/72 p-5 text-left backdrop-blur-md transition-colors hover:border-[#C5A072]/70"
+              className="group relative block w-full max-w-[340px] cursor-pointer border border-white/20 bg-[#100F0E]/72 p-5 text-left backdrop-blur-md transition-colors hover:border-[#C5A072]/70"
             >
               <BorderBeam duration={5.5} borderWidth={2} />
-              <div className="relative z-10">
+              <div className="relative z-10 w-full">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="text-[10.5px] font-medium tracking-[0.22em] uppercase text-[#C5A072]">
                     Konsept Demo · {activeRoom.styleTag}

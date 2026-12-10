@@ -15,7 +15,7 @@ const EDITORIAL_GALLERY_SLOTS = [
     angleIndex: 1,
     number: '01',
     spanClass: 'lg:col-span-6',
-    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[400px]',
+    heightClass: 'h-0 pb-[62.5%] lg:h-[400px] lg:pb-0',
     focalClass: 'object-[50%_56%]',
   },
   {
@@ -23,7 +23,7 @@ const EDITORIAL_GALLERY_SLOTS = [
     angleIndex: 2,
     number: '02',
     spanClass: 'lg:col-span-6',
-    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[400px]',
+    heightClass: 'h-0 pb-[62.5%] lg:h-[400px] lg:pb-0',
     focalClass: 'object-[50%_58%]',
   },
   {
@@ -31,7 +31,7 @@ const EDITORIAL_GALLERY_SLOTS = [
     angleIndex: 1,
     number: '03',
     spanClass: 'lg:col-span-7',
-    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[380px]',
+    heightClass: 'h-0 pb-[62.5%] lg:h-[380px] lg:pb-0',
     focalClass: 'object-[46%_56%]',
   },
   {
@@ -39,7 +39,7 @@ const EDITORIAL_GALLERY_SLOTS = [
     angleIndex: 2,
     number: '04',
     spanClass: 'lg:col-span-5',
-    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[380px]',
+    heightClass: 'h-0 pb-[62.5%] lg:h-[380px] lg:pb-0',
     focalClass: 'object-[52%_58%]',
   },
   {
@@ -47,7 +47,7 @@ const EDITORIAL_GALLERY_SLOTS = [
     angleIndex: 2,
     number: '05',
     spanClass: 'lg:col-span-5',
-    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[380px]',
+    heightClass: 'h-0 pb-[62.5%] lg:h-[380px] lg:pb-0',
     focalClass: 'object-[50%_58%]',
   },
   {
@@ -55,7 +55,7 @@ const EDITORIAL_GALLERY_SLOTS = [
     angleIndex: 1,
     number: '06',
     spanClass: 'lg:col-span-7',
-    heightClass: 'aspect-[16/10] lg:aspect-auto lg:h-[380px]',
+    heightClass: 'h-0 pb-[62.5%] lg:h-[380px] lg:pb-0',
     focalClass: 'object-[52%_58%]',
   },
 ] as const
@@ -131,13 +131,13 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
                 onClick={() => onSelectRoom?.(tile.roomIndex)}
                 className="group h-full bg-white p-2.5 sm:p-3"
               >
-                <div className={`relative overflow-hidden bg-[#100F0E] ${tile.heightClass}`}>
+                <div className={`relative w-full overflow-hidden bg-[#100F0E] ${tile.heightClass}`}>
                   <img
                     src={tile.image}
                     alt={`${tile.title} — ${tile.angleLabel}`}
                     loading="lazy"
                     decoding="async"
-                    className={`h-full w-full object-cover transition-transform duration-[950ms] ease-out group-hover:scale-[1.05] ${tile.focalClass}`}
+                    className={`absolute inset-0 block h-full w-full object-cover transition-transform duration-[950ms] ease-out group-hover:scale-[1.05] ${tile.focalClass}`}
                   />
                   {/* Soft museum edge vignette calming ceiling lights */}
                   <div

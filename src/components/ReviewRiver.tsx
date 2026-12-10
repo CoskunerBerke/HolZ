@@ -76,7 +76,7 @@ export function ReviewRiver() {
           {riverItems.map((review, index) => (
             <article
               key={`${review.id}-${index}`}
-              className="flex w-[320px] shrink-0 flex-col justify-between border border-white/10 bg-[#1B1A18] p-7 sm:w-[400px]"
+              className="flex w-[288px] shrink-0 flex-col justify-between border border-white/10 bg-[#1B1A18] p-6 min-[360px]:w-[320px] sm:w-[400px] sm:p-7"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">

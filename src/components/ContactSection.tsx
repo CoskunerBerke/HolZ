@@ -198,7 +198,7 @@ export function ContactSection({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Örn. Ahmet Yılmaz"
-                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none"
+                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3.5 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none sm:text-sm"
                     />
                   </div>
 
@@ -216,7 +216,7 @@ export function ContactSection({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="05XX XXX XX XX"
-                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none"
+                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3.5 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none sm:text-sm"
                     />
                   </div>
 
@@ -233,7 +233,7 @@ export function ContactSection({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="İlgilendiğiniz ürün grubunu, yaklaşık ölçüleri veya showroom ziyaret tarihinizi yazabilirsiniz."
-                      className="mt-2 block w-full resize-none border border-stone-300 bg-white px-4 py-3.5 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none"
+                      className="mt-2 block w-full resize-none border border-stone-300 bg-white px-4 py-3.5 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none sm:text-sm"
                     />
                   </div>
 

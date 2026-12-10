@@ -205,7 +205,7 @@ function HotspotDetailCard({
             <div
               role="radiogroup"
               aria-label="Özel üretim kumaş ve malzeme tonu seçimi"
-              className="mt-2 grid grid-cols-4 gap-1.5"
+              className="mt-2 grid grid-cols-2 gap-1.5 min-[380px]:grid-cols-4"
             >
               {swatches.map((swatch, idx) => {
                 const isSelected = idx === safeSwatchIdx
@@ -219,7 +219,7 @@ function HotspotDetailCard({
                     aria-label={`${swatch.name} — ${swatch.material}`}
                     title={`${swatch.name} (${swatch.material})`}
                     onClick={() => onSelectSwatch(idx)}
-                    className={`group relative flex flex-col items-start gap-1 border p-1.5 text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072] ${
+                    className={`group relative flex w-full min-w-0 flex-col items-stretch gap-1 border p-1.5 text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072] ${
                       isSelected
                         ? 'border-[#C5A072] bg-white/10 shadow-[0_0_16px_rgba(197,160,114,0.22)]'
                         : 'border-white/12 bg-white/[0.03] hover:border-white/35 hover:bg-white/[0.06]'
@@ -239,7 +239,7 @@ function HotspotDetailCard({
                       ) : null}
                     </span>
                     <span
-                      className={`w-full truncate text-[9.5px] leading-tight ${
+                      className={`block w-full truncate text-[9.5px] leading-tight ${
                         isSelected
                           ? 'font-medium text-white'
                           : 'text-stone-400 group-hover:text-stone-200'
@@ -393,12 +393,12 @@ function RoomLightboxModal({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       onClick={onClose}
-      className="fixed inset-0 z-[120] flex flex-col justify-between overflow-hidden bg-[#090807]/96 text-white backdrop-blur-xl"
+      className="h-dvh-safe fixed inset-0 z-[120] flex w-full flex-col justify-between overflow-hidden bg-[#090807]/96 text-white backdrop-blur-xl"
     >
       {/* Lightbox Architectural Header */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#0D0C0B]/90 px-4 py-3 sm:px-7 sm:py-4"
+        className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#0D0C0B]/90 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-7 sm:py-4"
       >
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#C5A072]">
@@ -512,7 +512,7 @@ function RoomLightboxModal({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.99 }}
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                className="block max-h-[calc(100vh-235px)] w-auto max-w-[calc(100vw-2rem)] object-contain select-none sm:max-h-[calc(100vh-225px)] sm:max-w-[min(86vw,1460px)]"
+                className="lightbox-img-bounds block w-auto max-w-[calc(100vw-2rem)] object-contain select-none sm:max-w-[min(86vw,1460px)]"
               />
             </AnimatePresence>
           </div>
@@ -529,7 +529,7 @@ function RoomLightboxModal({
       {/* Bottom 3-Angle Visual Film Strip inside Lightbox */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="border-t border-white/10 bg-[#0D0C0B]/92 px-4 py-3 sm:px-7"
+        className="shrink-0 border-t border-white/10 bg-[#0D0C0B]/92 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-7 sm:py-3"
       >
         <div className="mx-auto flex max-w-2xl items-center justify-center gap-2 sm:gap-3">
           {hasMultipleAngles ? (
@@ -556,31 +556,29 @@ function RoomLightboxModal({
                   type="button"
                   onClick={() => onSelectAngle(idx)}
                   aria-pressed={isSelected}
-                  className={`group relative overflow-hidden border text-left transition-all duration-250 cursor-pointer sm:w-[132px] ${
+                  className={`group relative block h-[56px] w-full min-w-0 appearance-none overflow-hidden border bg-[#141413] p-0 m-0 text-left transition-all duration-250 cursor-pointer min-[375px]:h-[64px] sm:h-[82px] sm:w-[132px] ${
                     isSelected
                       ? 'border-[#C5A072] shadow-[0_0_20px_rgba(197,160,114,0.28)]'
                       : 'border-white/15 opacity-60 hover:border-white/45 hover:opacity-100'
                   }`}
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141413]">
-                    <img
-                      src={item.image}
-                      alt={item.label}
-                      decoding="async"
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"
-                    />
-                    <span className="absolute left-1.5 top-1 font-display text-[11px] italic leading-none text-[#F4E4C8]">
-                      0{idx + 1}
-                    </span>
-                    <span className="absolute inset-x-1.5 bottom-1 truncate text-[9.5px] font-medium uppercase tracking-[0.11em] text-white">
-                      {idx === 0 ? 'Ana Açı' : `Açı 0${idx + 1}`}
-                    </span>
-                  </div>
+                  <img
+                    src={item.image}
+                    alt={item.label}
+                    decoding="async"
+                    loading="eager"
+                    className="pointer-events-none absolute inset-0 block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 block bg-gradient-to-t from-black/80 via-black/15 to-transparent"
+                  />
+                  <span className="pointer-events-none absolute left-1.5 top-1 z-10 font-display text-[11px] italic leading-none text-[#F4E4C8]">
+                    0{idx + 1}
+                  </span>
+                  <span className="pointer-events-none absolute inset-x-1.5 bottom-1 z-10 block truncate text-[9.5px] font-medium uppercase tracking-[0.11em] text-white">
+                    {idx === 0 ? 'Ana Açı' : `Açı 0${idx + 1}`}
+                  </span>
                 </button>
               )
             })}
@@ -1002,7 +1000,7 @@ export function InteractiveRoomsExplorer({
     <section
       id="odalar"
       aria-label="Örnek Konsept Odalar"
-      className="relative border-b border-black/10 bg-[#F4F0EA] py-20 text-zinc-950 lg:py-28"
+      className="relative overflow-x-clip border-b border-black/10 bg-[#F4F0EA] py-20 text-zinc-950 lg:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Editorial Section Header (Anti-AI: crisp bronze hairline, zero rounded-full pills) */}
@@ -1061,7 +1059,7 @@ export function InteractiveRoomsExplorer({
 
         {/* ContainerScrollStage: 3D Perspective Unfold + Museum Passe-Partout Gallery Frame */}
         <ContainerScrollStage maxRotateX={15} className="mt-5">
-          <div className="relative border border-black/25 bg-[#0D0C0B] p-2 shadow-[0_34px_92px_rgba(16,15,14,0.28)] sm:p-3 lg:p-3.5">
+          <div className="relative overflow-hidden border border-black/25 bg-[#0D0C0B] p-2 shadow-[0_34px_92px_rgba(16,15,14,0.28)] sm:p-3 lg:p-3.5">
             {/* Architectural Bronze Passe-Partout Outer Corner Marks */}
             <span
               aria-hidden="true"
@@ -1080,7 +1078,41 @@ export function InteractiveRoomsExplorer({
               className="pointer-events-none absolute bottom-1.5 right-1.5 z-30 h-3.5 w-3.5 border-b border-r border-[#C5A072]/75 sm:bottom-2 sm:right-2"
             />
 
-            {/* Inner 16:10 2.5K Retina Photo Stage */}
+            {/* Mobile & Tablet Passe-Partout Header Strip (< lg: Keeps 100% of 16:10 photo & all 5 hotspots unobstructed on phones & iPads) */}
+            <div className="mb-2 flex items-center justify-between gap-3 border-b border-white/10 px-1 pb-2 text-white sm:mb-2.5 sm:pb-2.5 lg:hidden">
+              {activeHotspot ? (
+                <button
+                  type="button"
+                  onClick={() => setActiveHotspotId(null)}
+                  className="inline-flex shrink-0 items-center gap-1.5 border border-white/25 bg-white/[0.06] px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:border-[#C5A072] cursor-pointer sm:px-3.5 sm:py-2 sm:text-[11px]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
+                  <span className="whitespace-nowrap">Odaya Geri Dön</span>
+                </button>
+              ) : (
+                <div className="min-w-0 flex-1 border-l-2 border-[#C5A072] pl-2.5 sm:pl-3">
+                  <p className="truncate text-[9.5px] font-medium uppercase tracking-[0.16em] text-[#C5A072] sm:text-[10.5px]">
+                    Oda {room.number} · {room.styleTag}
+                  </p>
+                  <p className="mt-0.5 font-display text-[17px] font-medium leading-tight text-white sm:text-2xl">
+                    {room.title}
+                  </p>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label={`Oda ${room.number} fotoğrafını Tam Ekran 2.5K olarak incele`}
+                className="inline-flex shrink-0 items-center gap-1.5 border border-[#C5A072]/65 bg-white/[0.05] px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F4E4C8] transition-colors hover:border-[#F4E4C8] hover:bg-[#C5A072] hover:text-[#100F0E] cursor-pointer sm:px-3.5 sm:py-2 sm:text-[10.5px]"
+              >
+                <Maximize2 className="h-3.5 w-3.5 shrink-0" />
+                <span className="whitespace-nowrap sm:hidden">2.5K</span>
+                <span className="hidden whitespace-nowrap sm:inline">Tam Ekran 2.5K</span>
+              </button>
+            </div>
+
+            {/* Inner 16:10 2.5K Retina Photo Stage (Universal padding-bottom ratio works identically on iOS Safari, Android, Firefox, iPad & Smart TV) */}
             <div
               ref={stageRef}
               className="relative overflow-hidden border border-white/12 bg-[#100F0E]"
@@ -1089,7 +1121,7 @@ export function InteractiveRoomsExplorer({
                 data-cursor={activeHotspot ? 'GENİŞ AÇI' : 'İNCELE'}
                 onMouseMove={handleStageMouseMove}
                 onMouseLeave={handleStageMouseLeave}
-                className={`relative aspect-[16/10] w-full overflow-hidden select-none ${
+                className={`relative h-0 w-full pb-[62.5%] overflow-hidden select-none ${
                   activeHotspot ? 'cursor-zoom-out' : 'cursor-default'
                 }`}
                 onClick={() => {
@@ -1187,7 +1219,7 @@ export function InteractiveRoomsExplorer({
                                   }
                                   aria-label={`${hotspot.code} ${hotspot.name} — ${hotspot.examplePriceRange} detaylarını gör`}
                                   aria-pressed={isSelected}
-                                  className="group relative flex h-9 w-9 items-center justify-center sm:h-10 sm:w-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072]"
+                                  className="group relative flex h-8 w-8 items-center justify-center sm:h-10 sm:w-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072]"
                                 >
                                   {/* Double-ring bronze radar pulse */}
                                   <span
@@ -1219,7 +1251,7 @@ export function InteractiveRoomsExplorer({
 
                                   {/* Core numbered bronze marker */}
                                   <span
-                                    className={`relative flex h-7 w-7 items-center justify-center border text-[10.5px] font-semibold tracking-wider tabular-nums shadow-[0_8px_22px_rgba(0,0,0,0.52)] transition-colors sm:h-8 sm:w-8 ${
+                                    className={`relative flex h-6 w-6 items-center justify-center border text-[10px] font-semibold tracking-wider tabular-nums shadow-[0_8px_22px_rgba(0,0,0,0.52)] transition-colors sm:h-8 sm:w-8 sm:text-[10.5px] ${
                                       isSelected
                                         ? 'border-[#F7E8CE] bg-[#C5A072] text-[#100F0E]'
                                         : 'border-[#C5A072] bg-[#121110]/92 text-[#F4E4C8] group-hover:bg-[#C5A072] group-hover:text-[#100F0E]'
@@ -1440,8 +1472,8 @@ export function InteractiveRoomsExplorer({
                   ) : null}
                 </AnimatePresence>
 
-                {/* Top HUD Overlay: Room Title (left) + 2.5K Retina Lightbox & Zoom Indicator (right) */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-2 p-2.5 sm:p-4 lg:p-5">
+                {/* Top HUD Overlay: Room Title (left) + 2.5K Retina Lightbox & Zoom Indicator (right) — Desktop & Smart TV */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-30 hidden items-start justify-between gap-2 p-5 lg:flex">
                   {/* Top-left caption / Back to Wide Angle */}
                   <div className="pointer-events-auto min-w-0 max-w-[64%] sm:max-w-md" data-cursor="">
                     {activeHotspot ? (
@@ -1534,7 +1566,7 @@ export function InteractiveRoomsExplorer({
                 {!activeHotspot && !isMainAngle ? (
                   <div
                     data-cursor=""
-                    className="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 border border-white/15 bg-[#100F0E]/90 px-3.5 py-2 text-xs text-stone-200 backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-auto sm:px-4 sm:py-2.5"
+                    className="absolute bottom-2 left-2 right-2 z-20 flex flex-wrap items-center justify-between gap-2 border border-white/15 bg-[#100F0E]/90 px-2.5 py-1.5 text-[11px] text-stone-200 backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-auto sm:px-4 sm:py-2.5 sm:text-xs"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <span>
@@ -1595,10 +1627,10 @@ export function InteractiveRoomsExplorer({
             <div className="mt-2 flex flex-col gap-3 border-t border-white/10 px-1 pt-2.5 text-white sm:mt-2.5 sm:pt-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
               {/* Left: Single-Line Architectural Authenticity Plaque + Active Angle Readout */}
               <div className="min-w-0 space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#C5A072]">
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#C5A072] sm:gap-x-2.5 sm:text-[10px] sm:tracking-[0.2em]">
+                  <span className="inline-flex min-w-0 items-center gap-1.5">
                     <Camera className="h-3 w-3 shrink-0 text-[#C5A072]" aria-hidden="true" />
-                    <span>ANKARA SİTELER · GERÇEK SHOWROOM ÇEKİMİ</span>
+                    <span className="truncate">ANKARA SİTELER · GERÇEK SHOWROOM ÇEKİMİ</span>
                   </span>
                   <span className="hidden text-white/25 sm:inline">|</span>
                   <span className="hidden whitespace-nowrap text-stone-400 sm:inline tabular-nums">
@@ -1624,12 +1656,12 @@ export function InteractiveRoomsExplorer({
                 </p>
               </div>
 
-              {/* Right: Multi-Angle Real Photo Thumbnail Film Strip (Zero hotspot overlap, 3 crisp real shots) */}
+              {/* Right: Multi-Angle Real Photo Thumbnail Film Strip (Explicit pixel heights + absolute images = 100% immune to iOS Safari button/aspect-ratio bugs) */}
               {room.angles.length > 1 ? (
                 <div
                   role="group"
                   aria-label="Oda gerçek fotoğraf açıları"
-                  className={`grid shrink-0 gap-2 lg:flex lg:items-center lg:gap-2.5 ${
+                  className={`grid w-full shrink-0 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-2.5 ${
                     room.angles.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
                   }`}
                 >
@@ -1644,53 +1676,48 @@ export function InteractiveRoomsExplorer({
                         onClick={() => selectAngle(idx)}
                         aria-pressed={isActive}
                         aria-label={`${angleTitle}: ${angle.label}`}
-                        className={`group relative overflow-hidden border text-left transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072] lg:w-[124px] xl:w-[136px] ${
+                        className={`group relative block h-[58px] w-full min-w-0 appearance-none overflow-hidden border p-0 m-0 text-left transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072] min-[375px]:h-[68px] sm:h-[82px] sm:w-[132px] lg:h-[78px] lg:w-[126px] xl:h-[86px] xl:w-[138px] ${
                           isActive
                             ? 'border-[#C5A072] bg-[#181614] shadow-[0_0_20px_rgba(197,160,114,0.22)]'
-                            : 'border-white/15 bg-[#121110] opacity-72 hover:border-white/45 hover:opacity-100'
+                            : 'border-white/15 bg-[#121110] opacity-75 hover:border-white/45 hover:opacity-100'
                         }`}
                       >
-                        <div className="relative aspect-[16/10] w-full overflow-hidden">
-                          <img
-                            src={angle.image}
-                            alt={`Oda ${room.number} ${angle.label}`}
-                            decoding="async"
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0C0B]/88 via-[#0D0C0B]/20 to-transparent"
-                          />
+                        <img
+                          src={angle.image}
+                          alt={`Oda ${room.number} ${angle.label}`}
+                          decoding="async"
+                          loading="eager"
+                          className="pointer-events-none absolute inset-0 block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 block bg-gradient-to-t from-[#0D0C0B]/88 via-[#0D0C0B]/20 to-transparent"
+                        />
+                        <span
+                          className={`pointer-events-none absolute left-1.5 top-1 z-10 font-display text-[11px] italic leading-none tabular-nums ${
+                            isActive ? 'text-[#F7E8CE]' : 'text-stone-300'
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                        <span className="pointer-events-none absolute inset-x-1.5 bottom-1 z-10 flex flex-col">
                           <span
-                            className={`absolute left-1.5 top-1 font-display text-[11px] italic leading-none tabular-nums ${
-                              isActive ? 'text-[#F7E8CE]' : 'text-stone-300'
+                            className={`block truncate text-[9.5px] font-semibold uppercase tracking-[0.12em] leading-tight ${
+                              isActive ? 'text-[#F7E8CE]' : 'text-white/90'
                             }`}
                           >
-                            0{idx + 1}
+                            {angleTitle}
                           </span>
-                          <div className="absolute inset-x-1.5 bottom-1 flex flex-col">
-                            <span
-                              className={`truncate text-[9.5px] font-semibold uppercase tracking-[0.12em] leading-tight ${
-                                isActive ? 'text-[#F7E8CE]' : 'text-white/90'
-                              }`}
-                            >
-                              {angleTitle}
-                            </span>
-                            <span className="hidden truncate text-[9px] leading-tight text-stone-300/90 sm:block">
-                              {angle.label}
-                            </span>
-                          </div>
-                        </div>
-
-                        {isActive ? (
-                          <motion.span
-                            layoutId="holz-angle-filmstrip-active"
-                            aria-hidden="true"
-                            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#C5A072]"
-                          />
-                        ) : null}
+                          <span className="hidden truncate text-[9px] leading-tight text-stone-300/90 sm:block">
+                            {angle.label}
+                          </span>
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 block h-[2px] origin-left bg-[#C5A072] transition-transform duration-300 ${
+                            isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+                          }`}
+                        />
                       </button>
                     )
                   })}
@@ -1761,7 +1788,7 @@ export function InteractiveRoomsExplorer({
               <SpotlightCard
                 key={hotspot.id}
                 tone={isSelected ? 'dark' : 'light'}
-                className={`border transition-colors ${
+                className={`h-full border transition-colors ${
                   isSelected
                     ? 'border-[#141413] bg-[#141413] text-white'
                     : 'border-black/10 bg-[#FBF9F5] text-zinc-950 hover:border-[#B58E63]'
@@ -1772,10 +1799,10 @@ export function InteractiveRoomsExplorer({
                   data-cursor="YAKLAŞ"
                   onClick={() => selectHotspot(hotspot, true)}
                   aria-pressed={isSelected}
-                  className="flex h-full w-full flex-col justify-between gap-4 p-4 text-left cursor-pointer"
+                  className="flex h-full w-full flex-col items-stretch justify-between gap-4 p-4 text-left cursor-pointer"
                 >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="w-full space-y-2">
+                    <div className="flex w-full items-center justify-between gap-2">
                       <span
                         className={`font-display text-xl italic leading-none tabular-nums ${
                           isSelected ? 'text-[#C5A072]' : 'text-[#8C6740]'
@@ -1824,7 +1851,7 @@ export function InteractiveRoomsExplorer({
                   </div>
 
                   <div
-                    className={`space-y-1 border-t pt-3 ${
+                    className={`w-full space-y-1 border-t pt-3 ${
                       isSelected ? 'border-white/15' : 'border-black/10'
                     }`}
                   >
@@ -1835,7 +1862,7 @@ export function InteractiveRoomsExplorer({
                     >
                       {hotspot.dimensionsCm}
                     </p>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex w-full items-center justify-between gap-2">
                       <span
                         className={`font-display text-base font-medium tabular-nums ${
                           isSelected ? 'text-[#F4E4C8]' : 'text-zinc-950'

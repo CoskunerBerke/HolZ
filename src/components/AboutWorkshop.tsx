@@ -101,7 +101,7 @@ export function AboutWorkshop() {
               {MATERIAL_SWATCHES.map((m) => (
                 <div key={m.name}>
                   <div
-                    className="aspect-square w-full border border-black/10"
+                    className="relative h-0 w-full pb-[100%] border border-black/10"
                     style={{
                       backgroundImage: `url(${m.texture})`,
                       backgroundSize: '220%',
@@ -153,14 +153,14 @@ export function AboutWorkshop() {
                       className="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b border-r border-[#C5A072]/70"
                     />
 
-                    <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-t-[999px] border border-white/10 bg-[#1A1816]">
+                    <div className="relative isolate h-0 w-full pb-[105%] overflow-hidden rounded-t-[999px] border border-white/10 bg-[#1A1816] [-webkit-mask-image:-webkit-radial-gradient(white,black)]">
                       <motion.img
                         style={{ y: imgY }}
                         src="/rooms/room-02-alt2.webp"
                         alt="Holz Concept Ankara Siteler showroom masif ahşap yemek masası ve mimari kitaplık 2.5K gerçek çekimi"
                         loading="lazy"
                         decoding="async"
-                        className="h-[108%] w-full -translate-y-[4%] object-cover object-[50%_58%]"
+                        className="absolute -top-[4%] left-0 block h-[108%] w-full object-cover object-[50%_58%]"
                       />
                       <div
                         aria-hidden="true"

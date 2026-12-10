@@ -28,6 +28,12 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Neutralize iOS Safari / WebKit legacy RenderButton intrinsic sizing quirks */
+  button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
   /* Fixed navbar clearance for all section anchors */
   #manifesto,
   #odalar,
@@ -81,6 +87,29 @@
     font-family: var(--font-editorial);
     font-feature-settings: 'lnum' 1;
     font-variant-numeric: lining-nums;
+  }
+}
+
+/* Cross-device viewport height utilities: 100vh fallback for older Smart TVs, svh/dvh for iOS/Android Safari & Chrome */
+.min-h-svh-safe {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.h-dvh-safe {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.lightbox-img-bounds {
+  max-height: calc(100vh - 250px);
+  max-height: calc(100dvh - 250px);
+}
+
+@media (min-width: 640px) {
+  .lightbox-img-bounds {
+    max-height: calc(100vh - 230px);
+    max-height: calc(100dvh - 230px);
   }
 }
 

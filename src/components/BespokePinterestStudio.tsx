@@ -300,13 +300,13 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
             {/* Perspective3DCard — Gerçek Z-Derinlikli Özel İmalat Kartı */}
             <Perspective3DCard tone="dark" maxTilt={9} cursorLabel="İNCELE" className="p-5 sm:p-6">
               <Perspective3DLayer translateZ={20}>
-                <div className="relative aspect-[16/9] w-full overflow-hidden border border-white/10 bg-[#100F0E]">
+                <div className="relative h-0 w-full pb-[56.25%] overflow-hidden border border-white/10 bg-[#100F0E]">
                   <img
                     src="/rooms/room-01-alt2.webp"
                     alt="Holz Concept Ankara Siteler showroom — kavisli krem bukle köşe kanepe ve siyah metal ceviz kitaplık özel üretimi"
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover"
+                    className="absolute inset-0 block h-full w-full object-cover"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100F0E]/85 via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[#C5A072]">
@@ -375,11 +375,11 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
 
                   {previewImage ? (
                     <div className="mt-2.5 border border-black/15 bg-white">
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#100F0E]">
+                      <div className="relative h-0 w-full pb-[62.5%] overflow-hidden bg-[#100F0E]">
                         <img
                           src={previewImage.url}
                           alt={`Seçilen ilham görseli: ${previewImage.name}`}
-                          className="h-full w-full object-contain"
+                          className="absolute inset-0 block h-full w-full object-contain"
                         />
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 px-4 py-3 text-xs">
@@ -471,7 +471,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                       value={pinterestUrl}
                       onChange={(e) => setPinterestUrl(e.target.value)}
                       placeholder="https://tr.pinterest.com/pin/..."
-                      className="block w-full border border-stone-300 bg-white py-3 pl-10 pr-4 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none"
+                      className="block w-full border border-stone-300 bg-white py-3 pl-10 pr-4 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -496,7 +496,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                           role="radio"
                           aria-checked={active}
                           onClick={() => setRoomType(option)}
-                          className={`cursor-pointer border px-3 py-2.5 text-left text-xs font-medium transition-colors ${
+                          className={`block w-full cursor-pointer border px-3 py-2.5 text-left text-xs font-medium transition-colors ${
                             isLast ? 'col-span-2 sm:col-span-2' : ''
                           } ${
                             active
@@ -504,7 +504,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                               : 'border-stone-300 bg-white text-zinc-700 hover:border-[#141413] hover:text-zinc-950'
                           }`}
                         >
-                          <span className="flex items-center justify-between gap-2">
+                          <span className="flex w-full items-center justify-between gap-2">
                             <span className="truncate">{option}</span>
                             {active ? (
                               <span
@@ -534,7 +534,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                       value={dimensions}
                       onChange={(e) => setDimensions(e.target.value)}
                       placeholder="Örn: 320 × 210 cm köşe"
-                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none"
+                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none sm:text-sm"
                     />
                   </div>
                   <div>
@@ -550,7 +550,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Örn: Krem bukle, masif ceviz baza"
-                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none"
+                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>

@@ -66,13 +66,14 @@ export function Navbar() {
   const highlightedId = hoveredId ?? activeId
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
-        scrolled || mobileOpen
-          ? 'border-black/10 bg-[#F4F0EA]/92 backdrop-blur-md shadow-[0_8px_24px_rgba(20,20,19,0.06)]'
-          : 'border-white/10 bg-zinc-950/35 backdrop-blur-xs'
-      }`}
-    >
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 border-b pt-[env(safe-area-inset-top)] transition-all duration-300 ${
+          scrolled || mobileOpen
+            ? 'border-black/10 bg-[#F4F0EA]/92 backdrop-blur-md shadow-[0_8px_24px_rgba(20,20,19,0.06)]'
+            : 'border-white/10 bg-zinc-950/35 backdrop-blur-xs'
+        }`}
+      >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 2xl:max-w-[1560px]">
         <a
           href="#top"
@@ -161,17 +162,18 @@ export function Navbar() {
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
+      </header>
 
       {mobileOpen && (
         <>
           <div
             aria-hidden="true"
             onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 top-20 z-40 bg-black/45 lg:hidden"
+            className="fixed inset-0 z-40 bg-black/45 lg:hidden"
           />
           <div
             id="holz-mobile-menu"
-            className="relative z-50 border-t border-black/10 bg-[#F4F0EA] px-4 py-5 sm:px-6 lg:hidden shadow-2xl"
+            className="fixed left-0 right-0 top-[calc(5rem+env(safe-area-inset-top))] z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-black/10 bg-[#F4F0EA] px-4 py-5 shadow-2xl sm:px-6 lg:hidden"
           >
             <nav className="flex flex-col divide-y divide-black/10" aria-label="Mobil Menü">
               {HOLZ_NAV_LINKS.map((item) => (
@@ -210,6 +212,6 @@ export function Navbar() {
           </div>
         </>
       )}
-    </header>
+    </>
   )
 }

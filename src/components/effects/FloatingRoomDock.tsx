@@ -22,6 +22,7 @@ export function FloatingRoomDock({
   onSelect,
   className = '',
 }: FloatingRoomDockProps) {
+  const tablistRef = useRef<HTMLDivElement | null>(null)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const hasInteractedRef = useRef(false)
 
@@ -30,12 +31,15 @@ export function FloatingRoomDock({
 
   useEffect(() => {
     if (!hasInteractedRef.current) return
+    const container = tablistRef.current
     const activeBtn = tabRefs.current[safeIndex]
-    if (activeBtn) {
-      activeBtn.scrollIntoView({
+    if (container && activeBtn) {
+      // Pure horizontal scroll so iOS Safari never jerks vertical page scroll
+      const targetLeft =
+        activeBtn.offsetLeft - container.clientWidth / 2 + activeBtn.offsetWidth / 2
+      container.scrollTo({
+        left: Math.max(0, targetLeft),
         behavior: 'smooth',
-        block: 'nearest',
-        inline: 'center',
       })
     }
   }, [safeIndex])
@@ -84,12 +88,22 @@ export function FloatingRoomDock({
         <ChevronLeft className="h-4 w-4" />
       </button>
 
-      <div
-        role="tablist"
-        aria-label="Konsept odalar"
-        onKeyDown={handleKeyDown}
-        className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
+      <div className="relative min-w-0 flex-1 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-4 bg-gradient-to-r from-[#141413] to-transparent sm:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-4 bg-gradient-to-l from-[#141413] to-transparent sm:hidden"
+        />
+        <div
+          ref={tablistRef}
+          role="tablist"
+          aria-label="Konsept odalar"
+          onKeyDown={handleKeyDown}
+          className="flex min-w-0 items-center gap-1 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
         {items.map((item, idx) => {
           const isActive = idx === safeIndex
           return (
@@ -145,6 +159,7 @@ export function FloatingRoomDock({
             </button>
           )
         })}
+        </div>
       </div>
 
       <button
