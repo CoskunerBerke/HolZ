@@ -17,18 +17,18 @@ import {
 } from './components/effects'
 
 const MANIFESTO_TEXT =
-  'Sabit bir katalog satmıyoruz. Showroom’daki 7 konsept oda yalnızca işçilik örneklerimizdir. Pinterest’ten beğendiğiniz tasarımı getirin ya da hayalinizdeki odayı tarif edin — Ankara Siteler atölyemizde evinizin ölçüsüne göre sıfırdan üretelim.'
+  'Sabit bir katalog satmıyoruz. Showroom’daki konsept odalarımız yalnızca işçilik örneklerimizdir. Pinterest’ten beğendiğiniz tasarımı getirin ya da hayalinizdeki odayı tarif edin — Ankara Siteler atölyemizde evinizin ölçüsüne göre sıfırdan üretelim.'
 
 const MANIFESTO_HIGHLIGHTS = [
   'Sabit bir katalog',
-  '7 konsept oda',
+  'konsept odalarımız',
   'Pinterest’ten beğendiğiniz tasarımı',
   'sıfırdan üretelim.',
 ] as const
 
 const VELOCITY_RIBBON_ROWS = [
   'Mimarlık · Üretim · Proje · Tasarım · Özel Ölçü Mobilya',
-  '7 Konsept Demo Oda · Pinterest’ten Birebir Üretim · Ankara Siteler',
+  'Showroom Konsept Seçkisi · Pinterest’ten Birebir Üretim · Ankara Siteler',
 ] as const
 
 export function App() {

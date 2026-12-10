@@ -21,7 +21,7 @@ export function Footer() {
               <BrandLogo light showSubtitle size="lg" />
             </a>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-zinc-400">
-              Ankara Siteler’de sabit katalog sınırları olmadan; showroom’umuzdaki 7 konsept oda
+              Ankara Siteler’de sabit katalog sınırları olmadan; showroom’umuzdaki konsept oda
               işçiliğini ve sizin hayalinizdeki tasarımları evinizin ölçüsüne göre sıfırdan
               üretiyoruz.
             </p>

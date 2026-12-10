@@ -1009,19 +1009,19 @@ export function InteractiveRoomsExplorer({
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
               <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8C6740]">
-                01 — {String(totalRooms).padStart(2, '0')} · Gerçek Showroom Odaları
+                Showroom Seçkisi · Gerçek Konsept Odalar
               </span>
             </div>
 
             <BlurRevealText
               as="h2"
-              text="Yedi Konsept Oda, Sınırsız Özel Üretim."
+              text="Seçili Konsept Odalar, Sınırsız Özel Üretim."
               className="font-display text-3xl font-medium leading-[1.06] tracking-tight text-zinc-950 sm:text-5xl lg:text-[54px]"
             />
 
             <p className="max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-[15px]">
-              Sabit katalog satmıyoruz — bu 7 oda Ankara Siteler showroom’umuzdaki gerçek işçilik
-              demolarımızdır. Bir mobilyaya tıklayarak 2.5K yakın planda dikiş, ölçü ve kumaş
+              Sabit katalog satmıyoruz — showroom’umuzdan seçtiğimiz bu konsept odalar gerçek işçilik
+              örneklerimizdir. Bir mobilyaya tıklayarak 2.5K yakın planda dikiş, ölçü ve kumaş
               tonlarını inceleyin; evinize göre sıfırdan üretelim.
             </p>
           </div>
@@ -1029,12 +1029,11 @@ export function InteractiveRoomsExplorer({
           {/* Right status cue */}
           <div className="flex flex-col items-start gap-3 lg:items-end">
             <div className="flex items-center gap-3 text-xs text-zinc-600">
+              <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-zinc-500">
+                Konsept
+              </span>
               <span className="font-display text-2xl italic leading-none text-[#8C6740] tabular-nums">
                 {room.number}
-              </span>
-              <span className="text-zinc-400">/</span>
-              <span className="font-display text-lg leading-none text-zinc-500 tabular-nums">
-                {String(totalRooms).padStart(2, '0')}
               </span>
               <span className="h-3.5 w-[1px] bg-black/15" aria-hidden="true" />
               <span className="text-[11px] uppercase tracking-[0.16em] text-zinc-700">
@@ -1893,11 +1892,11 @@ export function InteractiveRoomsExplorer({
               <div className="flex items-center gap-3">
                 <span className="h-[1px] w-7 bg-[#B58E63]" aria-hidden="true" />
                 <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8C6740]">
-                  01 — {String(totalRooms).padStart(2, '0')} · Tüm Konsept Odalar Dizini
+                  Showroom Seçkisi · Konsept Oda Dizini
                 </span>
               </div>
               <h3 className="font-display text-2xl font-medium tracking-tight text-zinc-950 sm:text-3xl">
-                Yedi Showroom Odasına Tek Bakışta Geçiş Yapın
+                Öne Çıkan Konsept Odalara Tek Bakışta Geçiş Yapın
               </h3>
             </div>
             <p className="max-w-sm text-xs leading-relaxed text-zinc-600 sm:text-right">

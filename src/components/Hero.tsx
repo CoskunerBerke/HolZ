@@ -185,7 +185,7 @@ export function Hero({ onSelectRoom }: HeroProps) {
               transition={{ duration: 0.85, delay: 0.5, ease: EASE }}
               className="mt-6 max-w-xl text-[14.5px] leading-relaxed text-white/85 sm:mt-7 sm:text-[15.5px]"
             >
-              Sabit katalog satmıyoruz — showroom’umuzdaki 7 konsept oda yalnızca ustalık
+              Sabit katalog satmıyoruz — showroom’umuzdaki konsept odalar yalnızca ustalık
               örneklerimizdir. Pinterest’ten beğendiğiniz bir tasarımı getirin ya da hayalinizdeki
               odayı tarif edin; evinizin ölçüsüne göre sıfırdan üretelim.
             </motion.p>
@@ -203,7 +203,7 @@ export function Hero({ onSelectRoom }: HeroProps) {
                   variant="custom"
                   className="border border-[#F4F0EA] bg-[#F4F0EA] px-7 py-4 text-[#100F0E] hover:border-[#C5A072] hover:bg-[#C5A072]"
                 >
-                  <span>7 Konsept Odayı Keşfet</span>
+                  <span>Konsept Odaları Keşfet</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </MagneticButton>
               </div>
@@ -240,7 +240,7 @@ export function Hero({ onSelectRoom }: HeroProps) {
                     Konsept Demo · {activeRoom.styleTag}
                   </span>
                   <span className="font-display text-lg italic text-white/95 tabular-nums whitespace-nowrap">
-                    ODA {activeRoom.number} / 0{totalRooms}
+                    KONSEPT {activeRoom.number}
                   </span>
                 </div>
                 <div className="mt-2 font-display text-2xl leading-snug text-white transition-colors group-hover:text-[#F4E4C8]">

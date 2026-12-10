@@ -14,21 +14,21 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 const WORKSHOP_METRICS = [
   {
     no: '01',
-    value: 7,
-    decimals: 0,
-    prefix: '0',
-    suffix: '',
-    label: 'Konsept Demo Odası',
-    detail: 'Showroom işçilik örnekleri',
-  },
-  {
-    no: '02',
     value: 100,
     decimals: 0,
     prefix: '%',
     suffix: '',
     label: 'Özel Ölçü Üretim',
     detail: 'Sabit kalıp yerine mekâna özel',
+  },
+  {
+    no: '02',
+    value: 25,
+    decimals: 0,
+    prefix: '',
+    suffix: '–35 Gün',
+    label: 'Atölye Teslim Süresi',
+    detail: 'Siteler’den anahtar teslim kurulum',
   },
   {
     no: '03',
@@ -86,7 +86,7 @@ export function AboutWorkshop() {
 
             <p className="mt-7 max-w-xl text-base leading-relaxed text-zinc-600">
               Holz Concept, Ankara Siteler Karacakaya Caddesi’ndeki showroom’unda sabit bir katalog
-              satmakla yetinmez. Sergilediğimiz 7 konsept oda, ustalık kalitemizin canlı birer
+              satmakla yetinmez. Sergilediğimiz konsept odalar, ustalık kalitemizin canlı birer
               örneğidir; her yaşam alanının ölçüsüne, ışığına ve karakterine uygun parçaları kendi
               atölyemizde sıfırdan üretiriz.
             </p>

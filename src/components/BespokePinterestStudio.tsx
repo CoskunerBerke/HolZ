@@ -247,7 +247,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
           </p>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-stone-300 sm:text-[15px]">
-            Yukarıdaki 7 konsept oda yalnızca işçilik örneklerimizdir; sabit bir katalog
+            Yukarıdaki konsept odalar yalnızca işçilik örneklerimizdir; sabit bir katalog
             satmıyoruz. Hayalinizdeki koltuğu, yemek masasını, karyolayı ya da duvar ünitesini
             bir görselle getirin — Ankara Siteler atölyemizde mekânınıza birebir uyarlayalım.
           </p>

@@ -101,7 +101,7 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
             </div>
             <BlurRevealText
               as="h2"
-              text="7 konsept odadan editoryal kareler."
+              text="Showroom’umuzdan editoryal kareler."
               className="mt-5 font-display text-4xl font-medium leading-[1.06] tracking-[-0.01em] text-zinc-950 sm:text-5xl lg:text-6xl"
             />
           </div>
