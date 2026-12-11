@@ -259,8 +259,8 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
       </ArchitecturalLamp>
 
       {/* Alt Çalışma Alanı: Sol TracingBeam + Perspective3DCard | Sağ Parlak BorderBeam Pinterest Stüdyosu */}
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Sol Sütun (5): Aceternity TracingBeam Süreç + Perspective3DCard Atölye Vurgusu */}
           <div className="space-y-8 lg:col-span-5">
             <div>
@@ -276,8 +276,8 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
               <TracingBeam>
                 <div className="space-y-4">
                   {BESPOKE_STEPS.map((step) => (
-                    <SpotlightCard key={step.number} tone="light" className="p-6">
-                      <div className="flex items-baseline justify-between gap-3">
+                    <SpotlightCard key={step.number} tone="light" className="p-5 sm:p-6">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="font-display text-3xl italic leading-none text-[#B58E63] tabular-nums">
                           {step.number}
                         </span>
@@ -335,7 +335,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
               <BorderBeam duration={5.5} colorFrom="#C5A072" colorTo="#F7E8CE" borderWidth={2} />
 
               {/* Üst Obsidian Stüdyo Başlığı */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#100F0E] px-6 py-5 text-white sm:px-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#100F0E] px-5 py-5 text-white sm:px-8">
                 <div>
                   <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#C5A072]">
                     Pinterest / İlham Stüdyosu
@@ -349,10 +349,10 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                 </span>
               </div>
 
-              <div className="space-y-6 p-6 sm:p-8 lg:p-9">
+              <div className="space-y-6 p-5 sm:p-8 lg:p-9">
                 {/* 1. Client-Side İlham Fotoğrafı Yükleme & Önizleme */}
                 <div>
-                  <div className="flex items-baseline justify-between gap-2">
+                  <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
                     <label
                       htmlFor="bespoke-photo-input"
                       className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-800"

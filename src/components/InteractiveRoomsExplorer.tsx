@@ -136,13 +136,14 @@ function HotspotDetailCard({
         />
       ) : null}
 
-      <div className="relative z-10 p-4 sm:p-5">
+      <div className="relative z-10 p-5 sm:p-5">
         {/* Top editorial meta + piece switcher + close */}
-        <div className="flex items-center justify-between gap-2 border-b border-white/12 pb-2.5">
+        <div className="flex items-center justify-between gap-2 border-b border-white/12 pb-3">
           <div className="flex min-w-0 items-center gap-2">
             <span className="h-[1px] w-3.5 shrink-0 bg-[#C5A072]" aria-hidden="true" />
-            <span className="truncate text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#C5A072]">
-              ODA {room.number} · ÖRNEK İŞÇİLİK · ÖLÇÜNÜZE ÖZEL
+            <span className="truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C5A072] sm:text-[9.5px] sm:tracking-[0.18em]">
+              <span className="sm:hidden">ODA {room.number} · ÖZEL ÖLÇÜ</span>
+              <span className="hidden sm:inline">ODA {room.number} · ÖRNEK İŞÇİLİK · ÖLÇÜNÜZE ÖZEL</span>
             </span>
           </div>
 
@@ -205,7 +206,7 @@ function HotspotDetailCard({
             <div
               role="radiogroup"
               aria-label="Özel üretim kumaş ve malzeme tonu seçimi"
-              className="mt-2 grid grid-cols-2 gap-1.5 min-[380px]:grid-cols-4"
+              className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-2 sm:grid-cols-4 sm:gap-1.5"
             >
               {swatches.map((swatch, idx) => {
                 const isSelected = idx === safeSwatchIdx
@@ -219,7 +220,7 @@ function HotspotDetailCard({
                     aria-label={`${swatch.name} — ${swatch.material}`}
                     title={`${swatch.name} (${swatch.material})`}
                     onClick={() => onSelectSwatch(idx)}
-                    className={`group relative flex w-full min-w-0 flex-col items-stretch gap-1 border p-1.5 text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072] ${
+                    className={`group relative flex w-full min-w-0 flex-col items-stretch gap-1.5 border p-2 text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072] sm:gap-1 sm:p-1.5 ${
                       isSelected
                         ? 'border-[#C5A072] bg-white/10 shadow-[0_0_16px_rgba(197,160,114,0.22)]'
                         : 'border-white/12 bg-white/[0.03] hover:border-white/35 hover:bg-white/[0.06]'
@@ -239,7 +240,7 @@ function HotspotDetailCard({
                       ) : null}
                     </span>
                     <span
-                      className={`block w-full truncate text-[9.5px] leading-tight ${
+                      className={`block w-full truncate text-[10.5px] leading-tight sm:text-[9.5px] ${
                         isSelected
                           ? 'font-medium text-white'
                           : 'text-stone-400 group-hover:text-stone-200'
@@ -1000,11 +1001,11 @@ export function InteractiveRoomsExplorer({
     <section
       id="odalar"
       aria-label="Örnek Konsept Odalar"
-      className="relative overflow-x-clip border-b border-black/10 bg-[#F4F0EA] py-20 text-zinc-950 lg:py-28"
+      className="relative overflow-x-clip border-b border-black/10 bg-[#F4F0EA] py-16 text-zinc-950 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10">
         {/* Editorial Section Header (Anti-AI: crisp bronze hairline, zero rounded-full pills) */}
-        <div className="flex flex-col gap-6 border-b border-black/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 border-b border-black/10 pb-7 sm:gap-6 sm:pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
@@ -1056,44 +1057,44 @@ export function InteractiveRoomsExplorer({
           />
         </div>
 
-        {/* ContainerScrollStage: 3D Perspective Unfold + Museum Passe-Partout Gallery Frame */}
-        <ContainerScrollStage maxRotateX={15} className="mt-5">
-          <div className="relative overflow-hidden border border-black/25 bg-[#0D0C0B] p-2 shadow-[0_34px_92px_rgba(16,15,14,0.28)] sm:p-3 lg:p-3.5">
-            {/* Architectural Bronze Passe-Partout Outer Corner Marks */}
+        {/* ContainerScrollStage: Full-bleed edge-to-edge on mobile for spacious photography, Museum Passe-Partout on sm+ */}
+        <ContainerScrollStage maxRotateX={15} className="mt-5 -mx-5 sm:mx-0">
+          <div className="relative overflow-hidden border-y border-black/25 bg-[#0D0C0B] py-3 shadow-[0_24px_72px_rgba(16,15,14,0.22)] sm:border sm:p-3 sm:shadow-[0_34px_92px_rgba(16,15,14,0.28)] lg:p-3.5">
+            {/* Architectural Bronze Passe-Partout Outer Corner Marks (sm+ framed gallery) */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-1.5 top-1.5 z-30 h-3.5 w-3.5 border-l border-t border-[#C5A072]/75 sm:left-2 sm:top-2"
+              className="pointer-events-none absolute left-2 top-2 z-30 hidden h-3.5 w-3.5 border-l border-t border-[#C5A072]/75 sm:block"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-1.5 top-1.5 z-30 h-3.5 w-3.5 border-r border-t border-[#C5A072]/75 sm:right-2 sm:top-2"
+              className="pointer-events-none absolute right-2 top-2 z-30 hidden h-3.5 w-3.5 border-r border-t border-[#C5A072]/75 sm:block"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-1.5 left-1.5 z-30 h-3.5 w-3.5 border-b border-l border-[#C5A072]/75 sm:bottom-2 sm:left-2"
+              className="pointer-events-none absolute bottom-2 left-2 z-30 hidden h-3.5 w-3.5 border-b border-l border-[#C5A072]/75 sm:block"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-1.5 right-1.5 z-30 h-3.5 w-3.5 border-b border-r border-[#C5A072]/75 sm:bottom-2 sm:right-2"
+              className="pointer-events-none absolute bottom-2 right-2 z-30 hidden h-3.5 w-3.5 border-b border-r border-[#C5A072]/75 sm:block"
             />
 
-            {/* Mobile & Tablet Passe-Partout Header Strip (< lg: Keeps 100% of 16:10 photo & all 5 hotspots unobstructed on phones & iPads) */}
-            <div className="mb-2 flex items-center justify-between gap-3 border-b border-white/10 px-1 pb-2 text-white sm:mb-2.5 sm:pb-2.5 lg:hidden">
+            {/* Mobile & Tablet Passe-Partout Header Strip (< lg: Keeps 100% of 16:10 photo & all 5 hotspots unobstructed) */}
+            <div className="mb-3 flex items-center justify-between gap-3 px-5 text-white sm:mb-2.5 sm:border-b sm:border-white/10 sm:px-1 sm:pb-2.5 lg:hidden">
               {activeHotspot ? (
                 <button
                   type="button"
                   onClick={() => setActiveHotspotId(null)}
-                  className="inline-flex shrink-0 items-center gap-1.5 border border-white/25 bg-white/[0.06] px-2.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:border-[#C5A072] cursor-pointer sm:px-3.5 sm:py-2 sm:text-[11px]"
+                  className="inline-flex shrink-0 items-center gap-1.5 border border-white/25 bg-white/[0.06] px-3 py-1.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:border-[#C5A072] cursor-pointer sm:px-3.5 sm:py-2 sm:text-[11px]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
                   <span className="whitespace-nowrap">Odaya Geri Dön</span>
                 </button>
               ) : (
-                <div className="min-w-0 flex-1 border-l-2 border-[#C5A072] pl-2.5 sm:pl-3">
-                  <p className="truncate text-[9.5px] font-medium uppercase tracking-[0.16em] text-[#C5A072] sm:text-[10.5px]">
+                <div className="min-w-0 flex-1 border-l-2 border-[#C5A072] pl-3">
+                  <p className="truncate text-[10px] font-medium uppercase tracking-[0.18em] text-[#C5A072] sm:text-[10.5px]">
                     Oda {room.number} · {room.styleTag}
                   </p>
-                  <p className="mt-0.5 font-display text-[17px] font-medium leading-tight text-white sm:text-2xl">
+                  <p className="mt-0.5 font-display text-[19px] font-medium leading-snug text-white sm:text-2xl">
                     {room.title}
                   </p>
                 </div>
@@ -1103,7 +1104,7 @@ export function InteractiveRoomsExplorer({
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label={`Oda ${room.number} fotoğrafını Tam Ekran 2.5K olarak incele`}
-                className="inline-flex shrink-0 items-center gap-1.5 border border-[#C5A072]/65 bg-white/[0.05] px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F4E4C8] transition-colors hover:border-[#F4E4C8] hover:bg-[#C5A072] hover:text-[#100F0E] cursor-pointer sm:px-3.5 sm:py-2 sm:text-[10.5px]"
+                className="inline-flex shrink-0 items-center gap-1.5 border border-[#C5A072]/65 bg-white/[0.05] px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F4E4C8] transition-colors hover:border-[#F4E4C8] hover:bg-[#C5A072] hover:text-[#100F0E] cursor-pointer sm:px-3.5 sm:text-[10.5px]"
               >
                 <Maximize2 className="h-3.5 w-3.5 shrink-0" />
                 <span className="whitespace-nowrap sm:hidden">2.5K</span>
@@ -1111,10 +1112,10 @@ export function InteractiveRoomsExplorer({
               </button>
             </div>
 
-            {/* Inner 16:10 2.5K Retina Photo Stage (Universal padding-bottom ratio works identically on iOS Safari, Android, Firefox, iPad & Smart TV) */}
+            {/* Inner 16:10 2.5K Retina Photo Stage (Full-bleed on mobile, framed on sm+) */}
             <div
               ref={stageRef}
-              className="relative overflow-hidden border border-white/12 bg-[#100F0E]"
+              className="relative overflow-hidden border-y border-white/10 bg-[#100F0E] sm:border sm:border-white/12"
             >
               <div
                 data-cursor={activeHotspot ? 'GENİŞ AÇI' : 'İNCELE'}
@@ -1218,30 +1219,30 @@ export function InteractiveRoomsExplorer({
                                   }
                                   aria-label={`${hotspot.code} ${hotspot.name} — ${hotspot.examplePriceRange} detaylarını gör`}
                                   aria-pressed={isSelected}
-                                  className="group relative flex h-8 w-8 items-center justify-center sm:h-10 sm:w-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072]"
+                                  className="group relative flex h-9 w-9 items-center justify-center sm:h-10 sm:w-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072]"
                                 >
-                                  {/* Double-ring bronze radar pulse */}
+                                  {/* Double-ring bronze radar pulse (compact on mobile so 390px room photo stays airy & clean) */}
                                   <span
                                     aria-hidden="true"
-                                    className={`pointer-events-none absolute inset-0 border transition-all duration-500 ${
+                                    className={`pointer-events-none absolute inset-1.5 border transition-all duration-500 sm:inset-0 ${
                                       isSelected
                                         ? 'scale-125 border-[#F4E4C8] opacity-95'
-                                        : 'animate-ping border-[#C5A072]/75 opacity-60 [animation-duration:2.5s]'
+                                        : 'animate-ping border-[#C5A072]/70 opacity-50 [animation-duration:2.6s]'
                                     }`}
                                   />
                                   <span
                                     aria-hidden="true"
-                                    className={`pointer-events-none absolute -inset-2 border transition-all duration-500 ${
+                                    className={`pointer-events-none absolute -inset-2 hidden border transition-all duration-500 sm:block ${
                                       isSelected
                                         ? 'scale-110 border-[#C5A072]/70 opacity-90'
                                         : 'border-[#C5A072]/25 opacity-0 group-hover:scale-105 group-hover:border-[#C5A072]/70 group-hover:opacity-100'
                                     }`}
                                   />
 
-                                  {/* Precision architectural frame */}
+                                  {/* Precision architectural frame (sm+ only to keep mobile photo uncluttered) */}
                                   <span
                                     aria-hidden="true"
-                                    className={`pointer-events-none absolute -inset-1 border transition-transform duration-300 ${
+                                    className={`pointer-events-none absolute -inset-1 hidden border transition-transform duration-300 sm:block ${
                                       isSelected
                                         ? 'scale-110 border-[#C5A072] bg-[#C5A072]/20 shadow-[0_0_20px_rgba(197,160,114,0.45)]'
                                         : 'border-white/40 bg-black/25 group-hover:scale-110 group-hover:border-[#C5A072]'
@@ -1250,7 +1251,7 @@ export function InteractiveRoomsExplorer({
 
                                   {/* Core numbered bronze marker */}
                                   <span
-                                    className={`relative flex h-6 w-6 items-center justify-center border text-[10px] font-semibold tracking-wider tabular-nums shadow-[0_8px_22px_rgba(0,0,0,0.52)] transition-colors sm:h-8 sm:w-8 sm:text-[10.5px] ${
+                                    className={`relative flex h-6 w-6 items-center justify-center border text-[9.5px] font-semibold tracking-wider tabular-nums shadow-[0_6px_18px_rgba(0,0,0,0.6)] transition-colors sm:h-8 sm:w-8 sm:text-[10.5px] ${
                                       isSelected
                                         ? 'border-[#F7E8CE] bg-[#C5A072] text-[#100F0E]'
                                         : 'border-[#C5A072] bg-[#121110]/92 text-[#F4E4C8] group-hover:bg-[#C5A072] group-hover:text-[#100F0E]'
@@ -1623,10 +1624,10 @@ export function InteractiveRoomsExplorer({
             </div>
 
             {/* Integrated Gallery Passe-Partout Footer Bar: Authentic Showroom Plaque + Visual 3-Angle Film Strip */}
-            <div className="mt-2 flex flex-col gap-3 border-t border-white/10 px-1 pt-2.5 text-white sm:mt-2.5 sm:pt-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <div className="mt-3 flex flex-col gap-3 px-5 pt-0.5 text-white sm:mt-2.5 sm:border-t sm:border-white/10 sm:px-1 sm:pt-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
               {/* Left: Single-Line Architectural Authenticity Plaque + Active Angle Readout */}
               <div className="min-w-0 space-y-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#C5A072] sm:gap-x-2.5 sm:text-[10px] sm:tracking-[0.2em]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#C5A072] sm:gap-x-2.5 sm:text-[10px] sm:tracking-[0.2em]">
                   <span className="inline-flex min-w-0 items-center gap-1.5">
                     <Camera className="h-3 w-3 shrink-0 text-[#C5A072]" aria-hidden="true" />
                     <span className="truncate">ANKARA SİTELER · GERÇEK SHOWROOM ÇEKİMİ</span>
@@ -1637,7 +1638,7 @@ export function InteractiveRoomsExplorer({
                     {String(room.angles.length).padStart(2, '0')}
                   </span>
                 </div>
-                <p className="truncate text-xs text-stone-300">
+                <p className="hidden truncate text-xs text-stone-300 sm:block">
                   <span className="font-medium text-white">
                     {currentAngle?.label ?? 'Ana Açı'}
                   </span>
@@ -1660,7 +1661,7 @@ export function InteractiveRoomsExplorer({
                 <div
                   role="group"
                   aria-label="Oda gerçek fotoğraf açıları"
-                  className={`grid w-full shrink-0 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-2.5 ${
+                  className={`grid w-full shrink-0 gap-2.5 sm:flex sm:w-auto sm:items-center sm:gap-2.5 ${
                     room.angles.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
                   }`}
                 >
@@ -1675,7 +1676,7 @@ export function InteractiveRoomsExplorer({
                         onClick={() => selectAngle(idx)}
                         aria-pressed={isActive}
                         aria-label={`${angleTitle}: ${angle.label}`}
-                        className={`group relative block h-[58px] w-full min-w-0 appearance-none overflow-hidden border p-0 m-0 text-left transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072] min-[375px]:h-[68px] sm:h-[82px] sm:w-[132px] lg:h-[78px] lg:w-[126px] xl:h-[86px] xl:w-[138px] ${
+                        className={`group relative block h-[62px] w-full min-w-0 appearance-none overflow-hidden border p-0 m-0 text-left transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072] min-[375px]:h-[74px] sm:h-[82px] sm:w-[132px] lg:h-[78px] lg:w-[126px] xl:h-[86px] xl:w-[138px] ${
                           isActive
                             ? 'border-[#C5A072] bg-[#181614] shadow-[0_0_20px_rgba(197,160,114,0.22)]'
                             : 'border-white/15 bg-[#121110] opacity-75 hover:border-white/45 hover:opacity-100'
@@ -1778,8 +1779,14 @@ export function InteractiveRoomsExplorer({
           </MagneticButton>
         </div>
 
-        {/* Clean Hairline-Bordered Room Furniture Inventory Strip (One-tap Zoom on Mobile & Desktop) */}
-        <div className={`mt-5 grid grid-cols-1 gap-3 ${inventoryGridCols}`}>
+        {/* Clean Hairline-Bordered Room Furniture Inventory Strip (Horizontal luxury swipe on mobile, grid on sm+) */}
+        <div className="mt-5 flex items-center justify-between text-[10.5px] font-medium uppercase tracking-[0.16em] text-zinc-500 sm:hidden">
+          <span>Odadaki Örnek Parçalar</span>
+          <span className="text-[#8C6740]">Kaydır →</span>
+        </div>
+        <div
+          className={`mt-3 -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-5 sm:grid sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 ${inventoryGridCols}`}
+        >
           {room.hotspots.map((hotspot) => {
             const isSelected = activeHotspot?.id === hotspot.id
             const previewSwatches = hotspot.swatches ?? []
@@ -1787,7 +1794,7 @@ export function InteractiveRoomsExplorer({
               <SpotlightCard
                 key={hotspot.id}
                 tone={isSelected ? 'dark' : 'light'}
-                className={`h-full border transition-colors ${
+                className={`h-full w-[80vw] max-w-[296px] shrink-0 snap-start border transition-colors sm:w-auto sm:max-w-none sm:shrink ${
                   isSelected
                     ? 'border-[#141413] bg-[#141413] text-white'
                     : 'border-black/10 bg-[#FBF9F5] text-zinc-950 hover:border-[#B58E63]'
@@ -1798,7 +1805,7 @@ export function InteractiveRoomsExplorer({
                   data-cursor="YAKLAŞ"
                   onClick={() => selectHotspot(hotspot, true)}
                   aria-pressed={isSelected}
-                  className="flex h-full w-full flex-col items-stretch justify-between gap-4 p-4 text-left cursor-pointer"
+                  className="flex h-full w-full flex-col items-stretch justify-between gap-4 p-5 text-left cursor-pointer sm:p-4"
                 >
                   <div className="w-full space-y-2">
                     <div className="flex w-full items-center justify-between gap-2">
@@ -1885,8 +1892,8 @@ export function InteractiveRoomsExplorer({
           })}
         </div>
 
-        {/* All 7 Concept Rooms Awwwards Editorial Hover-Preview Directory */}
-        <div className="mt-16 border-t border-black/10 pt-12">
+        {/* All Concept Rooms Awwwards Editorial Hover-Preview Directory */}
+        <div className="mt-12 border-t border-black/10 pt-10 sm:mt-16 sm:pt-12">
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
               <div className="flex items-center gap-3">

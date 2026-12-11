@@ -82,9 +82,9 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
   return (
     <section
       id="galeri"
-      className="border-t border-black/10 bg-[#F4F0EA] py-24 text-zinc-950 sm:py-32"
+      className="border-t border-black/10 bg-[#F4F0EA] py-16 text-zinc-950 sm:py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -113,7 +113,7 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
         </motion.div>
 
         {/* 6-Frame Asymmetric Editorial Bento Magazine Grid */}
-        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-14 sm:gap-7 md:grid-cols-2 lg:grid-cols-12">
           {tiles.map((tile, i) => (
             <motion.div
               key={tile.id}
@@ -152,7 +152,7 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
                     translateZ={28}
                     className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2"
                   >
-                    <span className="inline-block border border-[#C5A072]/55 bg-[#100F0E]/88 px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#F4E4C8]">
+                    <span className="inline-block border border-[#C5A072]/55 bg-[#100F0E]/88 px-2 py-0.5 text-[9.5px] font-semibold tracking-[0.15em] uppercase text-[#F4E4C8] sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-[0.18em]">
                       Oda {tile.roomNumber} · {tile.angleLabel}
                     </span>
                     <span className="inline-block bg-[#100F0E]/80 px-2 py-1 font-display text-sm italic text-[#C5A072]">

@@ -74,14 +74,19 @@ export function Navbar() {
             : 'border-white/10 bg-zinc-950/35 backdrop-blur-xs'
         }`}
       >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 2xl:max-w-[1560px]">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 md:h-20 lg:px-8 2xl:max-w-[1560px]">
         <a
           href="#top"
           className="shrink-0 whitespace-nowrap"
           aria-label="Holz Concept Ana Sayfa"
           onClick={() => setMobileOpen(false)}
         >
-          <BrandLogo size="md" light={onDark} />
+          <span className="md:hidden">
+            <BrandLogo size="sm" light={onDark} />
+          </span>
+          <span className="hidden md:inline-flex">
+            <BrandLogo size="md" light={onDark} />
+          </span>
         </a>
 
         <nav
@@ -173,7 +178,7 @@ export function Navbar() {
           />
           <div
             id="holz-mobile-menu"
-            className="fixed left-0 right-0 top-[calc(5rem+env(safe-area-inset-top))] z-50 max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-black/10 bg-[#F4F0EA] px-4 py-5 shadow-2xl sm:px-6 lg:hidden"
+            className="fixed left-0 right-0 top-[calc(4rem+env(safe-area-inset-top))] z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-black/10 bg-[#F4F0EA] px-5 py-5 shadow-2xl sm:px-6 md:top-[calc(5rem+env(safe-area-inset-top))] lg:hidden"
           >
             <nav className="flex flex-col divide-y divide-black/10" aria-label="Mobil Menü">
               {HOLZ_NAV_LINKS.map((item) => (

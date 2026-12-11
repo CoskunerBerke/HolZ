@@ -40,9 +40,9 @@ export function ContactSection({
     <section
       id="iletisim"
       ref={ref}
-      className="border-t border-black/10 bg-[#FBF9F5] py-24 sm:py-28 lg:py-32 text-zinc-950"
+      className="border-t border-black/10 bg-[#FBF9F5] py-16 text-zinc-950 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div
           className={`grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 reveal-fade ${
             visible ? 'is-visible' : ''
@@ -128,7 +128,7 @@ export function ContactSection({
 
           {/* Right: Clean 3-Field Appointment & Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="border border-black/10 bg-[#F4F0EA] p-7 sm:p-10">
+            <div className="border border-black/10 bg-[#F4F0EA] p-5 sm:p-10">
               <div className="border-b border-black/10 pb-5">
                 <h3 className="font-display text-2xl font-medium tracking-tight text-zinc-950">
                   Özel Üretim &amp; Showroom Randevu Formu

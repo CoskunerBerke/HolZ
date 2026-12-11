@@ -150,20 +150,20 @@ export function HoverRoomTrailIndex({
                 }`}
               />
 
-              <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-7">
-                {/* Mobile crisp thumbnail */}
-                <div className="h-12 w-16 shrink-0 overflow-hidden border border-black/15 bg-[#141413] lg:hidden">
+              <div className="flex min-w-0 flex-1 items-center gap-3.5 sm:gap-5 lg:gap-7">
+                {/* Mobile crisp 16:10 thumbnail */}
+                <div className="relative h-14 w-20 shrink-0 overflow-hidden border border-black/15 bg-[#141413] sm:h-14 sm:w-22 lg:hidden">
                   <img
                     src={item.previewImage}
                     alt={item.title}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover"
+                    className="absolute inset-0 block h-full w-full object-cover"
                   />
                 </div>
 
                 <span
-                  className={`font-display text-2xl italic leading-none tabular-nums transition-colors sm:text-3xl ${
+                  className={`hidden font-display text-2xl italic leading-none tabular-nums transition-colors sm:text-3xl lg:inline ${
                     isActive
                       ? 'text-[#C5A072]'
                       : 'text-[#8C6740]/75 group-hover:text-[#8C6740]'
@@ -174,7 +174,7 @@ export function HoverRoomTrailIndex({
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <span className="truncate font-display text-xl font-medium leading-tight transition-transform duration-300 group-hover:translate-x-1.5 sm:text-2xl lg:text-[1.75rem]">
+                    <span className="line-clamp-2 font-display text-[19px] font-medium leading-snug transition-transform duration-300 group-hover:translate-x-1.5 sm:text-2xl lg:truncate lg:text-[1.75rem]">
                       {item.title}
                     </span>
                     <span
@@ -186,7 +186,7 @@ export function HoverRoomTrailIndex({
                     </span>
                   </div>
                   <p
-                    className={`mt-1 truncate text-xs ${
+                    className={`mt-1 truncate text-[11.5px] sm:text-xs ${
                       isActive ? 'text-stone-400' : 'text-zinc-500'
                     }`}
                   >
@@ -195,7 +195,7 @@ export function HoverRoomTrailIndex({
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-4 sm:gap-6">
+              <div className="flex shrink-0 items-center gap-3 sm:gap-6">
                 <span
                   className={`hidden text-[11px] font-semibold uppercase tracking-[0.16em] sm:inline whitespace-nowrap ${
                     isActive ? 'text-stone-300' : 'text-zinc-600'
@@ -204,10 +204,10 @@ export function HoverRoomTrailIndex({
                   {item.pieceCount} Örnek Parça
                 </span>
                 <span
-                  className={`inline-flex h-9 w-9 items-center justify-center border transition-all duration-300 ${
+                  className={`inline-flex h-8 w-8 items-center justify-center transition-all duration-300 sm:h-9 sm:w-9 sm:border ${
                     isActive
-                      ? 'border-[#C5A072] bg-[#C5A072] text-[#141413]'
-                      : 'border-black/15 text-zinc-700 group-hover:border-[#141413] group-hover:bg-[#141413] group-hover:text-white'
+                      ? 'bg-[#C5A072] text-[#141413] sm:border-[#C5A072]'
+                      : 'text-zinc-600 sm:border-black/15 sm:text-zinc-700 group-hover:border-[#141413] group-hover:bg-[#141413] group-hover:text-white'
                   }`}
                 >
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

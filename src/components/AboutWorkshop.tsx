@@ -26,8 +26,8 @@ const WORKSHOP_METRICS = [
     value: 25,
     decimals: 0,
     prefix: '',
-    suffix: '–35 Gün',
-    label: 'Atölye Teslim Süresi',
+    suffix: '–35',
+    label: 'İş Günü Teslim',
     detail: 'Siteler’den anahtar teslim kurulum',
   },
   {
@@ -59,9 +59,9 @@ export function AboutWorkshop() {
     <section
       id="hakkimizda"
       ref={ref}
-      className="border-t border-black/10 bg-[#F4F0EA] py-24 text-zinc-950 sm:py-32"
+      className="border-t border-black/10 bg-[#F4F0EA] py-16 text-zinc-950 sm:py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Left copy */}
           <motion.div
@@ -187,17 +187,17 @@ export function AboutWorkshop() {
         </div>
 
         {/* Architectural NumberTicker Metrics Strip */}
-        <div className="mt-20 grid grid-cols-2 border border-black/10 bg-[#FBF9F5] lg:grid-cols-4">
+        <div className="mt-14 grid grid-cols-2 border border-black/10 bg-[#FBF9F5] sm:mt-20 lg:grid-cols-4">
           {WORKSHOP_METRICS.map((metric, idx) => (
             <div
               key={metric.no}
-              className={`p-6 sm:p-8 ${
+              className={`p-5 sm:p-8 ${
                 idx % 2 === 0 ? 'border-r border-black/10' : ''
               } ${idx < 2 ? 'border-b border-black/10 lg:border-b-0' : ''} ${
                 idx === 1 ? 'lg:border-r lg:border-black/10' : ''
               }`}
             >
-              <div className="font-display text-4xl font-medium leading-none text-zinc-950 sm:text-5xl">
+              <div className="whitespace-nowrap font-display text-[1.9rem] font-medium leading-none text-zinc-950 min-[375px]:text-[2.2rem] sm:text-5xl">
                 <NumberTicker
                   value={metric.value}
                   decimals={metric.decimals}

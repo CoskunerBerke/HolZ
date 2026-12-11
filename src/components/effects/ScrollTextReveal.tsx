@@ -105,7 +105,7 @@ export function ScrollTextReveal({
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start 65%', 'end 88%'],
+    offset: ['start 75%', 'end 85%'],
   })
 
   const progressScaleX = useTransform(scrollYProgress, [0, 1], [0, 1])
@@ -113,12 +113,12 @@ export function ScrollTextReveal({
   return (
     <section
       ref={sectionRef}
-      className={`relative min-h-[150vh] overflow-x-clip border-y border-white/10 bg-[#100F0E] text-[#F4F0EA] ${className}`}
+      className={`relative overflow-x-clip border-y border-white/10 bg-[#100F0E] text-[#F4F0EA] sm:min-h-[150vh] ${className}`}
     >
       {/* Subtle ambient warm bronze atmospheric vignette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none sticky top-0 h-0 w-full overflow-visible"
+        className="pointer-events-none sticky top-0 hidden h-0 w-full overflow-visible sm:block"
       >
         <div
           className="mx-auto h-[60vh] max-w-4xl opacity-30"
@@ -129,13 +129,13 @@ export function ScrollTextReveal({
         />
       </div>
 
-      <div className="min-h-svh-safe sticky top-0 flex items-center py-20">
-        <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 sm:mb-10">
+      <div className="flex items-center py-20 sm:min-h-svh-safe sm:sticky sm:top-0 sm:py-24">
+        <div className="mx-auto w-full max-w-5xl px-6 sm:px-6 lg:px-8">
+          <div className="mb-7 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
             {eyebrow ? (
               <div className="flex items-center gap-3">
-                <span className="h-[1px] w-10 bg-[#C5A072]" aria-hidden="true" />
-                <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#C5A072]">
+                <span className="h-[1px] w-7 bg-[#C5A072] sm:w-10" aria-hidden="true" />
+                <span className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#C5A072] sm:text-[11px] sm:tracking-[0.26em]">
                   {eyebrow}
                 </span>
               </div>
@@ -143,7 +143,7 @@ export function ScrollTextReveal({
               <span />
             )}
 
-            <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-3 sm:flex">
               <span className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-stone-500">
                 Kaydırarak Keşfet
               </span>
@@ -156,7 +156,7 @@ export function ScrollTextReveal({
             </div>
           </div>
 
-          <p className="font-display text-[2rem] font-medium leading-[1.18] tracking-[-0.015em] sm:text-5xl lg:text-[3.5rem]">
+          <p className="font-display text-[1.6rem] font-medium leading-[1.32] tracking-[-0.01em] sm:text-5xl sm:leading-[1.18] sm:tracking-[-0.015em] lg:text-[3.5rem]">
             {tokens.map((token, idx) => {
               const total = Math.max(1, tokens.length)
               const start = (idx / total) * 0.88
@@ -175,7 +175,7 @@ export function ScrollTextReveal({
             })}
           </p>
 
-          <div className="mt-10 flex items-center justify-between border-t border-white/10 pt-5 text-[11px] uppercase tracking-[0.2em] text-stone-500 sm:mt-14">
+          <div className="mt-8 flex flex-col gap-1.5 border-t border-white/10 pt-5 text-[10.5px] uppercase tracking-[0.18em] text-stone-500 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:text-[11px] sm:tracking-[0.2em]">
             <span>Holz Concept · Ankara Siteler</span>
             <span className="text-[#C5A072]">Mimarlık · Üretim · Proje · Tasarım</span>
           </div>

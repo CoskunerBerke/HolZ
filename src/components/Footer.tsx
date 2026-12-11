@@ -13,8 +13,8 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#100F0E] pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-16 text-zinc-400 md:pb-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-white/10 bg-[#100F0E] pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-14 text-zinc-400 sm:pt-16 md:pb-12">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <a href="#top" aria-label="Holz Concept Yukarı Çık">

@@ -11,9 +11,9 @@ export function ReviewRiver() {
     <section
       id="yorumlar"
       ref={ref}
-      className="bg-[#100F0E] py-24 sm:py-28 text-white overflow-hidden"
+      className="bg-[#100F0E] py-16 text-white overflow-hidden sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div
           className={`flex flex-col gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end lg:justify-between reveal-fade ${
             visible ? 'is-visible' : ''
@@ -68,24 +68,24 @@ export function ReviewRiver() {
       </div>
 
       {/* Continuous Right-to-Left Flowing Review River */}
-      <div className="relative mt-12">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#100F0E] to-transparent sm:w-28" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#100F0E] to-transparent sm:w-28" />
+      <div className="relative mt-10 sm:mt-12">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-5 bg-gradient-to-r from-[#100F0E] to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-5 bg-gradient-to-l from-[#100F0E] to-transparent sm:w-28" />
 
-        <div className="animate-river-continuous gap-6 px-3">
+        <div className="animate-river-continuous gap-4 px-3 sm:gap-6">
           {riverItems.map((review, index) => (
             <article
               key={`${review.id}-${index}`}
-              className="flex w-[288px] shrink-0 flex-col justify-between border border-white/10 bg-[#1B1A18] p-6 min-[360px]:w-[320px] sm:w-[400px] sm:p-7"
+              className="flex w-[296px] shrink-0 flex-col justify-between border border-white/10 bg-[#1B1A18] p-5 min-[375px]:w-[324px] sm:w-[400px] sm:p-7"
             >
               <div>
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   <div className="flex items-center gap-0.5 text-[#C5A072]">
                     {Array.from({ length: review.rating }).map((_, starIdx) => (
                       <Star key={starIdx} className="h-3.5 w-3.5 fill-current" />
                     ))}
                   </div>
-                  <span className="text-[10.5px] font-medium tracking-[0.12em] uppercase text-zinc-400">
+                  <span className="whitespace-nowrap text-[10px] font-medium tracking-[0.12em] uppercase text-zinc-400 sm:text-[10.5px]">
                     {review.date}
                   </span>
                 </div>

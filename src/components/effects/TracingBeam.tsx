@@ -23,11 +23,11 @@ export function TracingBeam({ children, className = '' }: TracingBeamProps) {
   const dotTop = useTransform(smoothProgress, [0, 1], ['0%', '100%'])
 
   return (
-    <div ref={containerRef} className={`relative pl-8 sm:pl-10 ${className}`}>
+    <div ref={containerRef} className={`relative pl-6 sm:pl-10 ${className}`}>
       {/* Left vertical luminous brushed-bronze architectural rail */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-2 left-[10px] top-2 w-[2px] bg-stone-300/85"
+        className="pointer-events-none absolute bottom-2 left-[6px] top-2 w-[2px] bg-stone-300/85 sm:left-[10px]"
       >
         {/* Top architectural diamond datum */}
         <span className="absolute -left-[4px] -top-1 h-2.5 w-2.5 rotate-45 border border-[#8C6740] bg-[#FBF9F5]" />
