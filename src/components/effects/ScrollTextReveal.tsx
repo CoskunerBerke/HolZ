@@ -129,7 +129,7 @@ export function ScrollTextReveal({
         />
       </div>
 
-      <div className="flex items-center py-20 sm:min-h-svh-safe sm:sticky sm:top-0 sm:py-24">
+      <div className="flex items-center py-20 sm:sticky sm:top-0 sm:min-h-[100svh] sm:py-24">
         <div className="mx-auto w-full max-w-5xl px-6 sm:px-6 lg:px-8">
           <div className="mb-7 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
             {eyebrow ? (
