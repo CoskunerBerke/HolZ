@@ -65,25 +65,11 @@ export const CORPORATE_PILLARS: PillarItem[] = [
 // 100% REAL VERBATIM GOOGLE MAPS REVIEWS FROM HOLZ (Altınpark, Karacakaya Cd. No:174, Siteler / Ankara)
 export const GOOGLE_REVIEWS: ReviewItem[] = [
   {
-    id: 'gm-1',
-    author: 'Mustafa Oğuzhan Yıldırım',
-    rating: 5,
-    date: 'Google Haritalar · 2 yıl önce',
-    text: 'Öncelikle Mağaza Müdürü Begüm Hanım, İç Mimar Ceyda Hanım ve Üretim Şefi Osman Bey başta olmak üzere tüm çalışanlara teşekkür ediyoruz. Mağaza teşhirinde beğendiğimiz kitaplık, köşe takımı ve koltuk takımını, firmanın İnstigram görsellerinden beğendiğimiz tv ünitesini ve ayrıca bizim internet bulduğumuz ve kendileriyle görsellerini paylaştığımız balkon mobilyasının neredeyse birebir aynısı mükemmel bir şekilde tasarlayıp yaptılar. Fiyat performans olarakta sitelerin hemen hemen yarısını gezmiş biri olarak daha iyisi bulmak inanın çok zor. Kesinlikle ama kesinlikle tavsiye ediyorum.',
-  },
-  {
     id: 'gm-2',
     author: 'Busra Caliskan',
     rating: 5,
     date: 'Google Haritalar · 3 yıl önce',
     text: 'İbrahim beyin ilgisi desteği için öncelikle tüm süreç için teşekkür ediyoruz. Beğendiğimiz hayalimizdeki karyolanın tamamen aynısını yaptılar. İşçilik malzeme teslimat her şey o kadar kusursuzdu ki, iyiki bu firmayı tercih etmişiz. İyi çalışmalar ve başarılarınızın devamını dilerim.',
-  },
-  {
-    id: 'gm-3',
-    author: 'Serkan Balıkçı',
-    rating: 5,
-    date: 'Google Haritalar · 6 yıl önce',
-    text: 'çok kaliteli insanlardan kurulu bir ekipleri var. ürünleri de çok kaliteli ve güzel, bunun yanında fiyatları da ürettikleri modellere göre gayet makul ve mantıklı. ürünlerimi tam zamanında eksiksiz ve sapasağlam getirip teslim ettiler. aldıkları parayı sonuna kadar hak eden bir firma. ben çok memnun kaldım, herkese tavsiye ederim. çok teşekkürler.',
   },
   {
     id: 'gm-4',
@@ -147,13 +133,6 @@ export const GOOGLE_REVIEWS: ReviewItem[] = [
     rating: 5,
     date: 'Google Haritalar · 5 yıl önce',
     text: 'Kaliteli ürün hızlı sevkiyat.',
-  },
-  {
-    id: 'gm-13',
-    author: 'Murat ERDOĞAN',
-    rating: 5,
-    date: 'Google Haritalar · 9 yıl önce',
-    text: 'Düzgün esnaf makul fiyatlar',
   },
   {
     id: 'gm-14',

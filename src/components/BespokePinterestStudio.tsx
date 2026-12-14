@@ -200,7 +200,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
       )
     }
     if (trimmedNotes) waLines.push(`Detay Notu: ${trimmedNotes}`)
-    waLines.push('Evin ölçüsüne göre özel üretim ve fiyat bilgisi alabilir miyim?')
+    waLines.push('Evin ölçüsüne göre özel üretim ve proje planlaması hakkında bilgi alabilir miyim?')
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines.join('\n'))}`
   }, [roomType, trimmedDims, trimmedLink, previewImage, trimmedNotes])
 
@@ -599,7 +599,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                     >
                       {SITE_INFO.mobileDisplay}
                     </a>{' '}
-                    · Mimari ekibimiz paylaştığınız görsele göre ölçü ve fiyat aralığını aynı gün
+                    · Mimari ekibimiz paylaştığınız görsele göre ölçü ve özel üretim planını aynı gün
                     iletir.
                   </p>
                 </div>

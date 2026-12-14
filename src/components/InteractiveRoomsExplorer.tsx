@@ -87,7 +87,7 @@ function buildBespokeMessage(
   const swatchPart = selectedSwatch
     ? `, seçilen kumaş/malzeme tonu: ${selectedSwatch.name} (${selectedSwatch.material})`
     : ''
-  return `Oda ${room.number} (${room.title}) içindeki "${hotspot.name}" parçasını (örnek ölçü: ${hotspot.dimensionsCm}${swatchPart}, örnek fiyat bandı: ${hotspot.examplePriceRange}) kendi evimin ölçüsüne ve renk tercihime göre Ankara Siteler atölyenizde sıfırdan ürettirmek istiyorum.`
+  return `Oda ${room.number} (${room.title}) içindeki "${hotspot.name}" parçasını (örnek ölçü: ${hotspot.dimensionsCm}${swatchPart}) kendi evimin ölçüsüne ve renk tercihime göre Ankara Siteler atölyenizde sıfırdan ürettirmek istiyorum.`
 }
 
 interface DetailCardBodyProps {
@@ -287,10 +287,10 @@ function HotspotDetailCard({
           <div className="flex items-end justify-between gap-3 py-2">
             <div>
               <dt className="text-[10px] uppercase tracking-[0.16em] text-stone-400">
-                Örnek Fiyat Bandı
+                Üretim Modeli
               </dt>
-              <dd className="mt-0.5 font-display text-xl font-medium leading-none tracking-tight text-[#F4E4C8] sm:text-2xl tabular-nums">
-                {hotspot.examplePriceRange}
+              <dd className="mt-0.5 text-[12px] font-medium text-[#F4E4C8]">
+                Ölçünüze Özel Atölye Üretimi
               </dd>
             </div>
             <div className="text-right">
@@ -1217,7 +1217,7 @@ export function InteractiveRoomsExplorer({
                                   onBlur={() =>
                                     setHoveredHotspotId((cur) => (cur === hotspot.id ? null : cur))
                                   }
-                                  aria-label={`${hotspot.code} ${hotspot.name} — ${hotspot.examplePriceRange} detaylarını gör`}
+                                  aria-label={`${hotspot.code} ${hotspot.name} detaylarını gör`}
                                   aria-pressed={isSelected}
                                   className="group relative flex h-9 w-9 items-center justify-center sm:h-10 sm:w-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5A072]"
                                 >
@@ -1329,8 +1329,8 @@ export function InteractiveRoomsExplorer({
                           {hoveredHotspot.name}
                         </p>
                         <div className="mt-1.5 flex items-center justify-between gap-3">
-                          <span className="font-display text-sm font-medium text-[#F4E4C8] tabular-nums">
-                            {hoveredHotspot.examplePriceRange}
+                          <span className="text-[11px] font-medium text-[#F4E4C8] tabular-nums">
+                            {hoveredHotspot.dimensionsCm}
                           </span>
                           {hoveredHotspot.swatches?.length ? (
                             <span className="flex items-center gap-1">
@@ -1868,13 +1868,13 @@ export function InteractiveRoomsExplorer({
                     >
                       {hotspot.dimensionsCm}
                     </p>
-                    <div className="flex w-full items-center justify-between gap-2">
+                    <div className="flex w-full items-center justify-between gap-2 pt-0.5">
                       <span
-                        className={`font-display text-base font-medium tabular-nums ${
-                          isSelected ? 'text-[#F4E4C8]' : 'text-zinc-950'
+                        className={`text-[11px] font-medium tabular-nums ${
+                          isSelected ? 'text-[#F4E4C8]' : 'text-zinc-500'
                         }`}
                       >
-                        {hotspot.examplePriceRange}
+                        {hotspot.leadTime}
                       </span>
                       <span
                         className={`inline-flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] ${

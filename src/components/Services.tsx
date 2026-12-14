@@ -61,7 +61,7 @@ function ProductCard({ product, onOpen, index }: { product: Product; onOpen: () 
         </div>
         <div className="shrink-0 text-right">
           <div className="font-sans text-[12px] font-semibold tracking-[0.12em] uppercase text-zinc-950">
-            {product.price || 'Teklif Alın'}
+            Özel Ölçü Üretim
           </div>
           <ArrowUpRight className="ml-auto mt-2 h-4 w-4 text-zinc-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#8C6740]" />
         </div>
@@ -121,7 +121,7 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
   }
   const inquire = (p: Product) => {
     const chosen = swatchName ? ` — ${swatchName}` : ''
-    onInquiry?.(`${p.name}${chosen}${p.price ? ` (${p.price})` : ''}`)
+    onInquiry?.(`${p.name}${chosen}`)
     close()
     window.setTimeout(() => {
       document.getElementById('iletisim')?.scrollIntoView({ behavior: 'smooth' })
@@ -324,9 +324,9 @@ export function Services({ openProductId, onProductClosed, onInquiry }: Services
                   </h3>
                   <div className="mt-3 flex items-baseline gap-3">
                     <span className="font-sans text-sm font-semibold tracking-[0.12em] uppercase text-zinc-950">
-                      {selected.price || 'Fiyat için teklif alın'}
+                      Özel Ölçü Üretim
                     </span>
-                    <span className="text-xs text-zinc-500">özel ölçü üretim</span>
+                    <span className="text-xs text-zinc-500">Ankara Siteler atölye</span>
                   </div>
                   <p className="mt-4 text-[14.5px] leading-relaxed text-zinc-600">
                     {selected.description}
