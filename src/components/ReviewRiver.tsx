@@ -9,7 +9,6 @@ export function ReviewRiver() {
 
   return (
     <section
-      id="yorumlar"
       ref={ref}
       className="bg-[#100F0E] py-16 text-white overflow-hidden sm:py-28"
     >
@@ -41,7 +40,7 @@ export function ReviewRiver() {
               <div>
                 <div
                   className="flex items-center gap-0.5 text-[#C5A072]"
-                  aria-label="5 üzerinden 4.8 yıldız"
+                  aria-label={`5 üzerinden ${SITE_INFO.googleRating} yıldız`}
                 >
                   {[0, 1, 2, 3, 4].map((idx) => (
                     <Star key={idx} className="h-3.5 w-3.5 fill-current" />
@@ -76,6 +75,7 @@ export function ReviewRiver() {
           {riverItems.map((review, index) => (
             <article
               key={`${review.id}-${index}`}
+              aria-hidden={index >= GOOGLE_REVIEWS.length ? true : undefined}
               className="flex w-[296px] shrink-0 flex-col justify-between border border-white/10 bg-[#1B1A18] p-5 min-[375px]:w-[324px] sm:w-[400px] sm:p-7"
             >
               <div>

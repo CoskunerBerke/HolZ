@@ -24,7 +24,9 @@ import {
   Clock,
   Layers,
   Maximize2,
+  MessageCircle,
   Palette,
+  Plus,
   Ruler,
   X,
   ZoomIn,
@@ -38,6 +40,13 @@ import {
   type RoomSwatch,
 } from '../data/rooms'
 import {
+  buildWhatsAppUrl,
+  getRoomImageSrcSet,
+  getRoomImageVariant,
+  type SelectedQuoteItem,
+} from '../lib/roomImages'
+import type { InquiryAttachmentPayload } from '../App'
+import {
   BlurRevealText,
   BorderBeam,
   ContainerScrollStage,
@@ -50,9 +59,13 @@ import {
 } from './effects'
 
 export interface InteractiveRoomsExplorerProps {
-  onRequestBespoke: (prefillMessage: string) => void
+  onRequestBespoke: (prefillMessage: string, extra?: InquiryAttachmentPayload) => void
   externalRoomIndex?: number
+  externalAngleIndex?: number
+  externalAngleVersion?: number
   onRoomChange?: (index: number) => void
+  selectedQuoteItems?: SelectedQuoteItem[]
+  onAddQuoteItem?: (item: SelectedQuoteItem) => void
   /** Geriye uyumlu opsiyonel prop (externalRoomIndex önceliklidir) */
   activeRoomIndex?: number
   /** Geriye uyumlu opsiyonel prop */
@@ -99,6 +112,9 @@ interface DetailCardBodyProps {
   onSelectSwatch: (index: number) => void
   onSelectSibling: (delta: number) => void
   onRequestBespoke: () => void
+  onAddToQuoteList?: () => void
+  isInQuoteList?: boolean
+  quoteListCount?: number
   onClose: () => void
 }
 
@@ -111,12 +127,16 @@ function HotspotDetailCard({
   onSelectSwatch,
   onSelectSibling,
   onRequestBespoke,
+  onAddToQuoteList,
+  isInQuoteList = false,
+  quoteListCount = 0,
   onClose,
 }: DetailCardBodyProps) {
   const swatches = hotspot.swatches ?? []
   const safeSwatchIdx =
     swatches.length > 0 ? clamp(selectedSwatchIndex, 0, swatches.length - 1) : 0
   const activeSwatch: RoomSwatch | null = swatches[safeSwatchIdx] ?? null
+  const whatsappItemHref = buildWhatsAppUrl(buildBespokeMessage(room, hotspot, activeSwatch))
 
   return (
     <div
@@ -305,23 +325,61 @@ function HotspotDetailCard({
           </div>
         </dl>
 
-        {/* Actions */}
+        {/* Actions: Direct WhatsApp + Multi-Piece Quote List + Wide Angle */}
         <div className="mt-3.5 flex flex-col gap-2">
           <MagneticButton
-            type="button"
+            href={whatsappItemHref}
+            target="_blank"
+            rel="noopener noreferrer"
             variant="custom"
             shimmer
-            onClick={onRequestBespoke}
             className="w-full justify-center border border-[#C5A072] bg-[#C5A072] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-[#141413] transition-colors hover:bg-[#D8B88A]"
           >
-            <span>Bu Parçayı Ölçüme Göre Ürettir</span>
+            <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+            <span>WhatsApp ile Teklif Al</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" />
           </MagneticButton>
+
+          <div className="grid grid-cols-2 gap-2">
+            {onAddToQuoteList ? (
+              <button
+                type="button"
+                onClick={onAddToQuoteList}
+                className={`inline-flex w-full items-center justify-center gap-1.5 border px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                  isInQuoteList
+                    ? 'border-[#C5A072] bg-[#C5A072]/15 text-[#F4E4C8]'
+                    : 'border-white/20 bg-white/5 text-stone-100 hover:border-[#C5A072] hover:text-white'
+                }`}
+              >
+                {isInQuoteList ? (
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
+                ) : (
+                  <Plus className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
+                )}
+                <span className="truncate">
+                  {isInQuoteList
+                    ? `Listede (${quoteListCount})`
+                    : 'Listeye Ekle'}
+                </span>
+              </button>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={onRequestBespoke}
+              className={`${
+                onAddToQuoteList ? '' : 'col-span-2'
+              } inline-flex w-full items-center justify-center gap-1.5 border border-white/20 bg-white/5 px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-stone-100 transition-colors hover:border-[#C5A072] hover:bg-white/10 hover:text-white cursor-pointer`}
+            >
+              <span className="truncate">Forma Aktar</span>
+              <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A072]" />
+            </button>
+          </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex w-full items-center justify-center gap-2 border border-white/15 bg-white/5 px-4 py-2 text-[10.5px] font-medium uppercase tracking-[0.14em] text-stone-200 transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 border border-white/12 bg-transparent px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-stone-300 transition-colors hover:border-white/35 hover:text-white cursor-pointer"
           >
             <ZoomOut className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
             <span>Odaya Geri Dön (Geniş Açı)</span>
@@ -564,10 +622,10 @@ function RoomLightboxModal({
                   }`}
                 >
                   <img
-                    src={item.image}
+                    src={getRoomImageVariant(item.image, 320)}
                     alt={item.label}
                     decoding="async"
-                    loading="eager"
+                    loading="lazy"
                     className="pointer-events-none absolute inset-0 block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span
@@ -605,7 +663,11 @@ function RoomLightboxModal({
 export function InteractiveRoomsExplorer({
   onRequestBespoke,
   externalRoomIndex,
+  externalAngleIndex,
+  externalAngleVersion = 0,
   onRoomChange,
+  selectedQuoteItems = [],
+  onAddQuoteItem,
   activeRoomIndex: legacyRoomIndex,
   onActiveRoomChange: legacyOnRoomChange,
 }: InteractiveRoomsExplorerProps) {
@@ -643,7 +705,7 @@ export function InteractiveRoomsExplorer({
     totalRooms > 0 ? ((rawIndex % totalRooms) + totalRooms) % totalRooms : 0
   const room = DEMO_ROOMS[currentRoomIndex] ?? DEMO_ROOMS[0]
 
-  // Track room switch direction + reset angle, zoom, lightbox & swatch when room changes
+  // Track room switch direction + honor gallery-requested angle cleanly
   useEffect(() => {
     const prev = prevRoomIndexRef.current
     if (prev !== currentRoomIndex) {
@@ -654,21 +716,31 @@ export function InteractiveRoomsExplorer({
     }
     setActiveHotspotId(null)
     setHoveredHotspotId(null)
-    setActiveAngleIndex(0)
+    const targetAngle =
+      typeof externalAngleIndex === 'number' &&
+      externalAngleIndex >= 0 &&
+      externalAngleIndex < room.angles.length
+        ? externalAngleIndex
+        : 0
+    setActiveAngleIndex(targetAngle)
     setSelectedSwatchIndex(0)
     setLightboxOpen(false)
     rawParallaxX.set(0)
     rawParallaxY.set(0)
-  }, [currentRoomIndex, rawParallaxX, rawParallaxY, totalRooms])
+  }, [currentRoomIndex, externalAngleIndex, externalAngleVersion, rawParallaxX, rawParallaxY, room.angles.length, totalRooms])
 
-  // Reset swatch & parallax smoothly when switching or exiting hotspot
+  // Sync swatch to each piece's real photo default (defaultSwatchIndex) when switching hotspot
   useEffect(() => {
-    setSelectedSwatchIndex(0)
     if (!activeHotspotId) {
+      setSelectedSwatchIndex(0)
       rawParallaxX.set(0)
       rawParallaxY.set(0)
+      return
     }
-  }, [activeHotspotId, rawParallaxX, rawParallaxY])
+    const found = room.hotspots.find((h) => h.id === activeHotspotId)
+    const defIdx = found?.defaultSwatchIndex ?? 0
+    setSelectedSwatchIndex(clamp(defIdx, 0, Math.max(0, (found?.swatches?.length ?? 1) - 1)))
+  }, [activeHotspotId, rawParallaxX, rawParallaxY, room.hotspots])
 
   // Track lg breakpoint & fine pointer capability
   useEffect(() => {
@@ -706,21 +778,17 @@ export function InteractiveRoomsExplorer({
     return () => ro.disconnect()
   }, [])
 
-  // Preload adjacent rooms & current room angles so transitions have zero flash
+  // Gently preload ONLY current room's viewport-matched angles when user switches rooms (no 5.37 MB cold-start burst!)
   useEffect(() => {
-    if (typeof Image === 'undefined' || totalRooms === 0) return
-    const prevRoom = DEMO_ROOMS[(currentRoomIndex - 1 + totalRooms) % totalRooms]
-    const nextRoom = DEMO_ROOMS[(currentRoomIndex + 1) % totalRooms]
-    const urls = [
-      prevRoom?.mainImage,
-      nextRoom?.mainImage,
-      ...room.angles.map((a) => a.image),
-    ].filter((u): u is string => Boolean(u))
-
-    urls.forEach((src) => {
-      const img = new Image()
-      img.src = src
-    })
+    if (typeof window === 'undefined' || totalRooms === 0) return
+    const targetW: 960 | 1600 = window.innerWidth < 1024 ? 960 : 1600
+    const timer = window.setTimeout(() => {
+      room.angles.slice(1).forEach((a) => {
+        const img = new Image()
+        img.src = getRoomImageVariant(a.image, targetW)
+      })
+    }, 1800)
+    return () => window.clearTimeout(timer)
   }, [currentRoomIndex, room, totalRooms])
 
   const selectRoom = useCallback(
@@ -795,7 +863,9 @@ export function InteractiveRoomsExplorer({
     setActiveAngleIndex(0)
     setActiveHotspotId((prev) => (prev === hotspot.id ? null : hotspot.id))
     setHoveredHotspotId(null)
-    setSelectedSwatchIndex(0)
+    setSelectedSwatchIndex(
+      clamp(hotspot.defaultSwatchIndex ?? 0, 0, Math.max(0, (hotspot.swatches?.length ?? 1) - 1))
+    )
     if (scrollToStage && stageRef.current) {
       const rect = stageRef.current.getBoundingClientRect()
       if (rect.top < 72 || rect.bottom > window.innerHeight) {
@@ -812,9 +882,12 @@ export function InteractiveRoomsExplorer({
       if (room.hotspots.length === 0) return
       const base = activeHotspotIndex >= 0 ? activeHotspotIndex : 0
       const nextIdx = (base + delta + room.hotspots.length) % room.hotspots.length
+      const nextHotspot = room.hotspots[nextIdx]
       setActiveAngleIndex(0)
-      setSelectedSwatchIndex(0)
-      setActiveHotspotId(room.hotspots[nextIdx].id)
+      setSelectedSwatchIndex(
+        clamp(nextHotspot.defaultSwatchIndex ?? 0, 0, Math.max(0, (nextHotspot.swatches?.length ?? 1) - 1))
+      )
+      setActiveHotspotId(nextHotspot.id)
     },
     [activeHotspotIndex, room.hotspots]
   )
@@ -884,7 +957,7 @@ export function InteractiveRoomsExplorer({
         projY: 50,
       }
     }
-    const s = clamp(Math.max(2.15, activeHotspot.zoomScale || 2.15), 2.1, 2.4)
+    const s = clamp(activeHotspot.zoomScale || 2.1, 1.95, 2.4)
     const parallaxMargin = 1.65
     const safeMaxShift = Math.max(0, ((s - 1) / 2) * 100 - parallaxMargin)
     // On lg+ desktop, place zoomed furniture in opposite third from the floating BorderBeam card
@@ -958,13 +1031,45 @@ export function InteractiveRoomsExplorer({
 
   const cardSideClass = activeHotspot && activeHotspot.xPct < 50 ? 'right-5' : 'left-5'
 
+  const buildCurrentQuoteItem = useCallback((): SelectedQuoteItem | null => {
+    if (!activeHotspot) return null
+    const swatches = activeHotspot.swatches ?? []
+    const chosenSwatch =
+      swatches[clamp(selectedSwatchIndex, 0, Math.max(0, swatches.length - 1))] ?? null
+    return {
+      id: `${room.id}::${activeHotspot.id}`,
+      roomNumber: room.number,
+      roomTitle: room.title,
+      name: activeHotspot.name,
+      dimensionsCm: activeHotspot.dimensionsCm,
+      swatchName: chosenSwatch?.name,
+      swatchMaterial: chosenSwatch?.material,
+    }
+  }, [activeHotspot, room, selectedSwatchIndex])
+
+  const handleAddCurrentHotspotToQuoteList = useCallback(() => {
+    const item = buildCurrentQuoteItem()
+    if (!item || !onAddQuoteItem) return
+    onAddQuoteItem(item)
+  }, [buildCurrentQuoteItem, onAddQuoteItem])
+
   const handleRequestCurrentHotspot = useCallback(() => {
     if (!activeHotspot) return
     const swatches = activeHotspot.swatches ?? []
     const chosenSwatch =
       swatches[clamp(selectedSwatchIndex, 0, Math.max(0, swatches.length - 1))] ?? null
-    onRequestBespoke(buildBespokeMessage(room, activeHotspot, chosenSwatch))
-  }, [activeHotspot, onRequestBespoke, room, selectedSwatchIndex])
+    const item = buildCurrentQuoteItem() ?? undefined
+    onRequestBespoke(buildBespokeMessage(room, activeHotspot, chosenSwatch), {
+      item,
+      scrollToForm: true,
+    })
+  }, [activeHotspot, buildCurrentQuoteItem, onRequestBespoke, room, selectedSwatchIndex])
+
+  const currentHotspotInQuoteList = useMemo(() => {
+    if (!activeHotspot) return false
+    const key = `${room.id}::${activeHotspot.id}`
+    return selectedQuoteItems.some((it) => it.id === key)
+  }, [activeHotspot, room.id, selectedQuoteItems])
 
   const handleRequestFullRoom = useCallback(() => {
     onRequestBespoke(
@@ -1151,9 +1256,12 @@ export function InteractiveRoomsExplorer({
                     <AnimatePresence mode="sync" initial={false}>
                       <motion.img
                         key={`${room.id}-${activeImageSrc}`}
-                        src={activeImageSrc}
+                        src={activeHotspot ? activeImageSrc : getRoomImageVariant(activeImageSrc, 1600)}
+                        srcSet={activeHotspot ? undefined : getRoomImageSrcSet(activeImageSrc)}
+                        sizes="(max-width: 1024px) 100vw, 1320px"
                         alt={`Oda ${room.number} — ${room.title} (${currentAngle?.label ?? 'Ana Açı'})`}
                         decoding="async"
+                        loading="lazy"
                         initial={curtainInitial}
                         animate={curtainAnimate}
                         exit={curtainExit}
@@ -1614,6 +1722,9 @@ export function InteractiveRoomsExplorer({
                           onSelectSwatch={setSelectedSwatchIndex}
                           onSelectSibling={stepHotspot}
                           onRequestBespoke={handleRequestCurrentHotspot}
+                          onAddToQuoteList={onAddQuoteItem ? handleAddCurrentHotspotToQuoteList : undefined}
+                          isInQuoteList={currentHotspotInQuoteList}
+                          quoteListCount={selectedQuoteItems.length}
                           onClose={() => setActiveHotspotId(null)}
                         />
                       </div>
@@ -1683,10 +1794,10 @@ export function InteractiveRoomsExplorer({
                         }`}
                       >
                         <img
-                          src={angle.image}
+                          src={getRoomImageVariant(angle.image, 320)}
                           alt={`Oda ${room.number} ${angle.label}`}
                           decoding="async"
-                          loading="eager"
+                          loading="lazy"
                           className="pointer-events-none absolute inset-0 block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         <span
@@ -1750,6 +1861,9 @@ export function InteractiveRoomsExplorer({
                 onSelectSwatch={setSelectedSwatchIndex}
                 onSelectSibling={stepHotspot}
                 onRequestBespoke={handleRequestCurrentHotspot}
+                onAddToQuoteList={onAddQuoteItem ? handleAddCurrentHotspotToQuoteList : undefined}
+                isInQuoteList={currentHotspotInQuoteList}
+                quoteListCount={selectedQuoteItems.length}
                 onClose={() => setActiveHotspotId(null)}
               />
             </motion.div>

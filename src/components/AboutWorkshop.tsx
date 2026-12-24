@@ -57,7 +57,6 @@ export function AboutWorkshop() {
 
   return (
     <section
-      id="hakkimizda"
       ref={ref}
       className="border-t border-black/10 bg-[#F4F0EA] py-16 text-zinc-950 sm:py-24 lg:py-32"
     >

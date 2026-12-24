@@ -21,6 +21,8 @@ export interface RoomHotspot {
   note: string
   /** Özel üretimde seçilebilecek örnek kumaş / ahşap / taş tonları */
   swatches: RoomSwatch[]
+  /** Fotoğraftaki gerçek malzemeyle eşleşen varsayılan swatch indeksi (yoksa 0) */
+  defaultSwatchIndex?: number
 }
 
 export interface RoomAngle {
@@ -207,6 +209,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
         swatches: UPHOLSTERY_DARK_SWATCHES,
+        defaultSwatchIndex: 1,
       },
       {
         id: 'r2-sag-kanepe',
@@ -221,6 +224,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
         swatches: UPHOLSTERY_DARK_SWATCHES,
+        defaultSwatchIndex: 1,
       },
       {
         id: 'r2-orta-sehpa',
@@ -493,6 +497,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         leadTime: '20–25 iş günü',
         note: BESPOKE_NOTE,
         swatches: UPHOLSTERY_DARK_SWATCHES,
+        defaultSwatchIndex: 3,
       },
       {
         id: 'r5-sehpa',
@@ -507,6 +512,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         leadTime: '15–20 iş günü',
         note: BESPOKE_NOTE,
         swatches: WOOD_STONE_SWATCHES,
+        defaultSwatchIndex: 2,
       },
       {
         id: 'r5-avize',
@@ -521,6 +527,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
         leadTime: '10–15 iş günü',
         note: BESPOKE_NOTE,
         swatches: METAL_LIGHTING_SWATCHES,
+        defaultSwatchIndex: 1,
       },
     ],
   },

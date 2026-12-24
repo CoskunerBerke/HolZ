@@ -17,6 +17,12 @@ import {
 } from 'lucide-react'
 import { SITE_INFO } from '../data/siteData'
 import {
+  buildWhatsAppUrl,
+  compressImageFileToDataUrl,
+  isValidInspirationUrl,
+} from '../lib/roomImages'
+import type { InquiryAttachmentPayload } from '../App'
+import {
   ArchitecturalLamp,
   BlurRevealText,
   BorderBeam,
@@ -28,7 +34,7 @@ import {
 } from './effects'
 
 export interface BespokePinterestStudioProps {
-  onSendToContact: (prefillText: string) => void
+  onSendToContact: (prefillText: string, extra?: InquiryAttachmentPayload) => void
 }
 
 interface BespokeStep {
@@ -79,8 +85,6 @@ const ROOM_TYPES = [
 
 type RoomTypeOption = (typeof ROOM_TYPES)[number]
 
-const WHATSAPP_NUMBER = '905326780827'
-
 function formatFileSize(bytes: number): string {
   if (bytes < 1024 * 1024) {
     return `${Math.max(1, Math.round(bytes / 1024))} KB`
@@ -101,8 +105,10 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
     url: string
     name: string
     sizeLabel: string
+    dataUrl: string
   } | null>(null)
   const [uploadError, setUploadError] = useState<string | null>(null)
+  const [linkError, setLinkError] = useState<string | null>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [sentToForm, setSentToForm] = useState(false)
 
@@ -118,7 +124,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
     }
   }, [])
 
-  const applySelectedFile = (file: File | null) => {
+  const applySelectedFile = async (file: File | null) => {
     if (!file) return
     if (!file.type.startsWith('image/')) {
       setUploadError('Lütfen yalnızca görsel dosyası (.jpg, .png, .webp, .heic) seçin.')
@@ -135,10 +141,17 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
     const nextUrl = URL.createObjectURL(file)
     previewUrlRef.current = nextUrl
     setUploadError(null)
+    let compressedDataUrl = ''
+    try {
+      compressedDataUrl = await compressImageFileToDataUrl(file, 1200, 0.82)
+    } catch {
+      compressedDataUrl = ''
+    }
     setPreviewImage({
       url: nextUrl,
       name: file.name,
       sizeLabel: formatFileSize(file.size),
+      dataUrl: compressedDataUrl,
     })
   }
 
@@ -201,11 +214,21 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
     }
     if (trimmedNotes) waLines.push(`Detay Notu: ${trimmedNotes}`)
     waLines.push('Evin ölçüsüne göre özel üretim ve proje planlaması hakkında bilgi alabilir miyim?')
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines.join('\n'))}`
+    return buildWhatsAppUrl(waLines.join('\n'))
   }, [roomType, trimmedDims, trimmedLink, previewImage, trimmedNotes])
 
   const handleTransferToContact = () => {
-    onSendToContact(composedInquiryText)
+    if (trimmedLink && !isValidInspirationUrl(trimmedLink)) {
+      setLinkError('Lütfen https:// ile başlayan geçerli bir Pinterest veya Instagram bağlantısı girin.')
+      return
+    }
+    setLinkError(null)
+    onSendToContact(composedInquiryText, {
+      referenceImageDataUrl: previewImage?.dataUrl || undefined,
+      referenceImageName: previewImage?.name || undefined,
+      pinterestUrl: trimmedLink || undefined,
+      scrollToForm: true,
+    })
     setSentToForm(true)
     if (confirmTimerRef.current !== null) {
       window.clearTimeout(confirmTimerRef.current)
@@ -213,16 +236,10 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
     confirmTimerRef.current = window.setTimeout(() => {
       setSentToForm(false)
     }, 3500)
-
-    const target = document.getElementById('iletisim')
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
   }
 
   return (
     <section
-      id="ozel-uretim"
       className="scroll-mt-20 border-t border-white/10 bg-[#FBF9F5] text-[#1C1B19]"
     >
       {/* Üst Sahne: Aceternity ArchitecturalLamp — Koyu Obsidian Üstünde Genişleyen Sıcak Bronz Işık Konisi */}
@@ -469,11 +486,19 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                       id="bespoke-pinterest-link"
                       type="url"
                       value={pinterestUrl}
-                      onChange={(e) => setPinterestUrl(e.target.value)}
+                      onChange={(e) => {
+                        setPinterestUrl(e.target.value)
+                        if (linkError) setLinkError(null)
+                      }}
                       placeholder="https://tr.pinterest.com/pin/..."
-                      className="block w-full border border-stone-300 bg-white py-3 pl-10 pr-4 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none sm:text-sm"
+                      className="block w-full border border-stone-300 bg-white py-3 pl-10 pr-4 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none"
                     />
                   </div>
+                  {linkError ? (
+                    <p className="mt-1.5 text-xs text-red-700" role="alert">
+                      {linkError}
+                    </p>
+                  ) : null}
                 </div>
 
                 {/* 3. Oda / Parça Grubu Seçici */}
@@ -534,7 +559,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                       value={dimensions}
                       onChange={(e) => setDimensions(e.target.value)}
                       placeholder="Örn: 320 × 210 cm köşe"
-                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none sm:text-sm"
+                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -550,7 +575,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Örn: Krem bukle, masif ceviz baza"
-                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none sm:text-sm"
+                      className="mt-2 block w-full border border-stone-300 bg-white px-4 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none"
                     />
                   </div>
                 </div>

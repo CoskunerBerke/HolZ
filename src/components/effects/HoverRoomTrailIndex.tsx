@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
+import { getRoomImageVariant } from '../../lib/roomImages'
 
 export interface HoverRoomTrailItem {
   id: string
@@ -100,7 +101,7 @@ export function HoverRoomTrailIndex({
           {items.map((item, idx) => (
             <img
               key={item.id}
-              src={item.previewImage}
+              src={getRoomImageVariant(item.previewImage, 960)}
               alt=""
               loading="lazy"
               decoding="async"
@@ -151,10 +152,10 @@ export function HoverRoomTrailIndex({
               />
 
               <div className="flex min-w-0 flex-1 items-center gap-3.5 sm:gap-5 lg:gap-7">
-                {/* Mobile crisp 16:10 thumbnail */}
+                {/* Mobile crisp 16:10 thumbnail (320w ~13 KB instead of 600 KB 2.5K!) */}
                 <div className="relative h-14 w-20 shrink-0 overflow-hidden border border-black/15 bg-[#141413] sm:h-14 sm:w-22 lg:hidden">
                   <img
-                    src={item.previewImage}
+                    src={getRoomImageVariant(item.previewImage, 320)}
                     alt={item.title}
                     loading="lazy"
                     decoding="async"

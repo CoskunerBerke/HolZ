@@ -1,12 +1,13 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { DEMO_ROOMS } from '../data/rooms'
+import { getRoomImageSrcSet, getRoomImageVariant } from '../lib/roomImages'
 import { BlurRevealText, Perspective3DCard, Perspective3DLayer } from './effects'
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 export interface WorkshopGalleryProps {
-  onSelectRoom?: (roomIndex: number) => void
+  onSelectRoom?: (roomIndex: number, angleIndex?: number) => void
 }
 
 const EDITORIAL_GALLERY_SLOTS = [
@@ -68,6 +69,7 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
       id: `${room.id}-${angle?.id ?? 'main'}`,
       number: slot.number,
       roomIndex: slot.roomIndex,
+      angleIndex: slot.angleIndex,
       roomNumber: room.number,
       title: room.title,
       subtitle: angle?.caption ?? `${angle?.label ?? room.shortTitle} · ${room.styleTag}`,
@@ -81,7 +83,6 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
 
   return (
     <section
-      id="galeri"
       className="border-t border-black/10 bg-[#F4F0EA] py-16 text-zinc-950 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
@@ -128,12 +129,14 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
                 maxTilt={8}
                 glare
                 cursorLabel="İNCELE"
-                onClick={() => onSelectRoom?.(tile.roomIndex)}
+                onClick={() => onSelectRoom?.(tile.roomIndex, tile.angleIndex)}
                 className="group h-full bg-white p-2.5 sm:p-3"
               >
                 <div className={`relative w-full overflow-hidden bg-[#100F0E] ${tile.heightClass}`}>
                   <img
-                    src={tile.image}
+                    src={getRoomImageVariant(tile.image, 960)}
+                    srcSet={getRoomImageSrcSet(tile.image)}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 45vw"
                     alt={`${tile.title} — ${tile.angleLabel}`}
                     loading="lazy"
                     decoding="async"

@@ -9,6 +9,9 @@ export const SITE_INFO = {
   phoneHref: 'tel:+903123500058',
   mobileDisplay: '0532 678 08 27',
   mobileHref: 'tel:+905326780827',
+  whatsappNumber: '905326780827',
+  whatsappHref:
+    'https://wa.me/905326780827?text=Merhaba%20Holz%20Concept%2C%20%C3%B6zel%20%C3%B6l%C3%A7%C3%BC%20mobilya%20%C3%BCretimi%20ve%20showroom%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.',
   instagramHandle: '@holzmobilya',
   instagramUrl: 'https://www.instagram.com/holzmobilya/',
   instagramReelsUrl: 'https://www.instagram.com/holzmobilya/reels/',

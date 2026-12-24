@@ -50,13 +50,13 @@
     backface-visibility: hidden;
   }
 
-  /* Smart TV D-Pad & keyboard accessibility focus ring */
+  /* Smart TV D-Pad & keyboard accessibility focus ring (WCAG AA contrast >= 5.5:1 on warm stone) */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    outline: 2px solid #c5a072;
+    outline: 2px solid #7a5632;
     outline-offset: 3px;
   }
 
@@ -90,26 +90,42 @@
   }
 }
 
-/* Cross-device viewport height utilities: 100vh fallback for older Smart TVs, svh/dvh for iOS/Android Safari & Chrome */
+/* Cross-device viewport height utilities: @supports prevents LightningCSS from stripping 100vh Smart TV fallbacks */
 .min-h-svh-safe {
   min-height: 100vh;
-  min-height: 100svh;
+}
+@supports (min-height: 100svh) {
+  .min-h-svh-safe {
+    min-height: 100svh;
+  }
 }
 
 .h-dvh-safe {
   height: 100vh;
-  height: 100dvh;
+}
+@supports (height: 100dvh) {
+  .h-dvh-safe {
+    height: 100dvh;
+  }
 }
 
 .lightbox-img-bounds {
   max-height: calc(100vh - 250px);
-  max-height: calc(100dvh - 250px);
+}
+@supports (max-height: 100dvh) {
+  .lightbox-img-bounds {
+    max-height: calc(100dvh - 250px);
+  }
 }
 
 @media (min-width: 640px) {
   .lightbox-img-bounds {
     max-height: calc(100vh - 230px);
-    max-height: calc(100dvh - 230px);
+  }
+  @supports (max-height: 100dvh) {
+    .lightbox-img-bounds {
+      max-height: calc(100dvh - 230px);
+    }
   }
 }
 

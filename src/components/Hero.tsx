@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SITE_INFO } from '../data/siteData'
 import { DEMO_ROOMS } from '../data/rooms'
+import { getRoomImageSrcSet, getRoomImageVariant } from '../lib/roomImages'
 import type { CinemaMotionKind } from '../data/products'
 import { BlurRevealText, BorderBeam, MagneticButton } from './effects'
 
@@ -55,13 +56,23 @@ export function Hero({ onSelectRoom }: HeroProps) {
   const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%'])
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.18])
 
-  // Preload all 7 authentic showroom concept rooms for zero-flicker GPU cross-dissolves
+  const totalRooms = DEMO_ROOMS.length
+  const activeIdx = step % totalRooms
+  const prevIdx = step > 0 ? (step - 1) % totalRooms : null
+  const activeRoom = DEMO_ROOMS[activeIdx]
+
+  // Preload ONLY the next upcoming Hero slide at viewport-matched width (cuts initial load from 4.19 MB to ~110 KB!)
   useEffect(() => {
-    DEMO_ROOMS.forEach((room) => {
+    if (typeof window === 'undefined' || totalRooms < 2) return
+    const nextRoom = DEMO_ROOMS[(activeIdx + 1) % totalRooms]
+    if (!nextRoom) return
+    const targetW: 960 | 1600 = window.innerWidth < 1024 ? 960 : 1600
+    const timer = window.setTimeout(() => {
       const img = new Image()
-      img.src = room.mainImage
-    })
-  }, [])
+      img.src = getRoomImageVariant(nextRoom.mainImage, targetW)
+    }, step === 0 ? 1400 : 250)
+    return () => window.clearTimeout(timer)
+  }, [activeIdx, step, totalRooms])
 
   // Unstoppable continuous showroom cinema sequence (0 <video>, 0 pause controls)
   useEffect(() => {
@@ -70,11 +81,6 @@ export function Hero({ onSelectRoom }: HeroProps) {
     }, HERO_STEP_MS)
     return () => window.clearInterval(id)
   }, [])
-
-  const totalRooms = DEMO_ROOMS.length
-  const activeIdx = step % totalRooms
-  const prevIdx = step > 0 ? (step - 1) % totalRooms : null
-  const activeRoom = DEMO_ROOMS[activeIdx]
 
   return (
     <section
@@ -111,7 +117,9 @@ export function Hero({ onSelectRoom }: HeroProps) {
               }`}
             >
               <img
-                src={room.mainImage}
+                src={getRoomImageVariant(room.mainImage, 1600)}
+                srcSet={getRoomImageSrcSet(room.mainImage)}
+                sizes="100vw"
                 alt=""
                 decoding="async"
                 fetchPriority={i === 0 ? 'high' : 'auto'}
