@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { CORPORATE_PILLARS, MATERIAL_SWATCHES, SITE_INFO } from '../data/siteData'
+import { HolzEmblem } from './BrandLogo'
 import {
   BlurRevealText,
   NumberTicker,
@@ -70,11 +71,14 @@ export function AboutWorkshop() {
             transition={{ duration: 0.8, ease: EASE }}
             className="lg:col-span-6"
           >
-            <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
-              <p className="text-[11.5px] font-medium tracking-[0.26em] uppercase text-[#8C6740]">
-                Atölye &amp; Ustalık
-              </p>
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
+                <p className="text-[11.5px] font-medium tracking-[0.26em] uppercase text-[#8C6740]">
+                  Atölye &amp; Ustalık
+                </p>
+              </div>
+              <HolzEmblem className="h-20 w-20 sm:h-24 sm:w-24" spinRing />
             </div>
 
             <BlurRevealText

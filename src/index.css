@@ -299,3 +299,25 @@
   will-change: transform;
   animation: cinema-bar-progress 4.6s linear forwards;
 }
+
+/* Smooth GPU-composited 360° circular ring rotation for the authentic HOLZ emblem */
+@keyframes holz-ring-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.holz-ring-spin {
+  transform-origin: center center;
+  will-change: transform;
+  animation: holz-ring-spin 34s linear infinite;
+}
+
+.holz-ring-spin-slow {
+  transform-origin: center center;
+  will-change: transform;
+  animation: holz-ring-spin 42s linear infinite;
+}
