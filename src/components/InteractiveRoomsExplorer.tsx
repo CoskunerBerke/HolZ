@@ -26,12 +26,14 @@ import {
   Maximize2,
   MessageCircle,
   Palette,
+  Phone,
   Plus,
   Ruler,
   X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
+import { SITE_INFO } from '../data/siteData'
 import {
   DEMO_ROOMS,
   type DemoRoom,
@@ -323,22 +325,40 @@ function HotspotDetailCard({
               </dd>
             </div>
           </div>
+
+          <div className="py-2">
+            <dt className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-stone-400">
+              <Phone className="h-3 w-3 shrink-0 text-[#C5A072]" aria-hidden="true" />
+              <span>Fiyat Bilgisi</span>
+            </dt>
+            <dd className="mt-0.5 text-[11.5px] text-stone-200">
+              Ölçü ve kumaşa göre yalnızca bayimizden paylaşılır.
+            </dd>
+          </div>
         </dl>
 
-        {/* Actions: Direct WhatsApp + Multi-Piece Quote List + Wide Angle */}
+        {/* Actions: Direct Dealer Call + WhatsApp + Multi-Piece Quote List + Wide Angle */}
         <div className="mt-3.5 flex flex-col gap-2">
           <MagneticButton
+            href={SITE_INFO.phoneHref}
+            variant="custom"
+            shimmer
+            className="w-full justify-center border border-[#C5A072] bg-[#C5A072] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#141413] transition-colors hover:bg-[#D8B88A]"
+          >
+            <Phone className="h-3.5 w-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Bayiyi Ara · {SITE_INFO.phoneCompact}</span>
+          </MagneticButton>
+
+          <a
             href={whatsappItemHref}
             target="_blank"
             rel="noopener noreferrer"
-            variant="custom"
-            shimmer
-            className="w-full justify-center border border-[#C5A072] bg-[#C5A072] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-[#141413] transition-colors hover:bg-[#D8B88A]"
+            className="inline-flex w-full items-center justify-center gap-2 border border-white/25 bg-white/[0.06] px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-[#C5A072] hover:bg-white/10"
           >
-            <MessageCircle className="h-3.5 w-3.5 shrink-0" />
-            <span>WhatsApp ile Teklif Al</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-          </MagneticButton>
+            <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
+            <span>WhatsApp ile Bilgi Al</span>
+            <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A072]" />
+          </a>
 
           <div className="grid grid-cols-2 gap-2">
             {onAddToQuoteList ? (
@@ -1881,16 +1901,27 @@ export function InteractiveRoomsExplorer({
             <p className="text-sm leading-relaxed text-zinc-700">{room.atmosphere}</p>
           </div>
 
-          <MagneticButton
-            type="button"
-            variant="secondary"
-            shimmer
-            onClick={handleRequestFullRoom}
-            className="self-start lg:self-auto"
-          >
-            <span>Bu Odayı Evime Göre Planla</span>
-            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-          </MagneticButton>
+          <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+            <MagneticButton
+              href={SITE_INFO.phoneHref}
+              variant="primary"
+              shimmer
+              className="whitespace-nowrap"
+            >
+              <Phone className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
+              <span>Bayiyi Ara · {SITE_INFO.phoneCompact}</span>
+            </MagneticButton>
+
+            <MagneticButton
+              type="button"
+              variant="secondary"
+              shimmer
+              onClick={handleRequestFullRoom}
+            >
+              <span>Bu Odayı Evime Göre Planla</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+            </MagneticButton>
+          </div>
         </div>
 
         {/* Clean Hairline-Bordered Room Furniture Inventory Strip (Horizontal luxury swipe on mobile, grid on sm+) */}

@@ -16,8 +16,6 @@ export interface Product {
   category: ProductCategory
   collection: string
   name: string
-  /** Boş bırakılırsa teklif istemeye yönlendirilir */
-  price: string
   tagline: string
   description: string
   dimensions: string
@@ -184,7 +182,6 @@ export const PRODUCTS: Product[] = [
     category: 'oturma',
     collection: 'Oturma Grubu',
     name: 'Siena Üçlü Koltuk',
-    price: '',
     tagline: 'Masif ceviz baza, kapitone oturum.',
     description:
       'Tek parça masif ceviz alt kasa üzerinde üç ayrı kapitone minder, geniş kolçaklar ve hakiki espresso deri bel yastığıyla Holz Concept’in imza koltuğu.',
@@ -217,7 +214,6 @@ export const PRODUCTS: Product[] = [
     category: 'oturma',
     collection: 'Modüler Köşe',
     name: 'Modena Kavisli Köşe',
-    price: '',
     tagline: 'Organik kavisli form, masif ceviz kaide.',
     description:
       'Yumuşak yay formu, dokulu fildişi bukle döşemesi, gömme Amerikan ceviz bazası ve konyak deri kırlentleriyle geniş salonların mimari odak noktası.',
@@ -250,7 +246,6 @@ export const PRODUCTS: Product[] = [
     category: 'oturma',
     collection: 'Chester Koleksiyonu',
     name: 'Savona Deri Chester',
-    price: '',
     tagline: 'El işçiliği kapitone, konyak hakiki deri.',
     description:
       'Tamamen el işçiliği derin baklava kapitone sırt ve kolçakları, doğal patinalı İtalyan konyak derisi ve fırçalanmış bronz alt bazasıyla zamansız Chester yorumu.',
@@ -282,7 +277,6 @@ export const PRODUCTS: Product[] = [
     category: 'oturma',
     collection: 'Oturma Grubu',
     name: 'Vega Antrasit Koltuk',
-    price: '',
     tagline: 'Antrasit nubuk, derin oturum.',
     description:
       'Antrasit mat nubuk kumaş, el dikişi biye detayları, masif Amerikan ceviz baza ve konyak deri bel yastığıyla derin oturumlu modern üçlü koltuk.',
@@ -314,7 +308,6 @@ export const PRODUCTS: Product[] = [
     category: 'yemek-tv',
     collection: 'Yemek Odası',
     name: 'Aurelia Oval Yemek Masası',
-    price: '',
     tagline: 'Oluklu taş kaide, bukle & deri sandalyeler.',
     description:
       'Pahlı füme Amerikan ceviz oval tabla, ikili oluklu antrasit taş sütun kaide ve sırt sarımlı heykelsi sandalyelerle bütüncül yemek alanı.',
@@ -345,7 +338,6 @@ export const PRODUCTS: Product[] = [
     category: 'yemek-tv',
     collection: 'TV Ünitesi',
     name: 'Forma TV & Duvar Sistemi',
-    price: '',
     tagline: 'Dikey ceviz çıta, LED vitrin ve alt baza.',
     description:
       'Duvar ölçünüze göre milimetrik projelendirilen dikey ahşap çıtalı arka panel, füme camlı dahili LED aydınlatmalı vitrin dolapları ve yalın alt konsol.',
@@ -376,7 +368,6 @@ export const PRODUCTS: Product[] = [
     category: 'yatak-giyinme',
     collection: 'Yatak Odası',
     name: 'Palazzo Yatak Odası',
-    price: '',
     tagline: 'Pirinç şeritli yüksek kadife başlık, mermer komodin.',
     description:
       'Duvar boyunca uzanan geometrik pirinç şeritli füme-antrasit kadife yatak başlığı, baza karyola, mermer tablalı askılı ceviz komodinler ve lineer pirinç sarkıtlarla bütünsel yatak odası.',
@@ -407,7 +398,6 @@ export const PRODUCTS: Product[] = [
     category: 'yatak-giyinme',
     collection: 'Giyinme Odası',
     name: 'Atelier Giyinme & Kitaplık',
-    price: '',
     tagline: 'Bronz cam kapaklar, 2700K LED ve aksesuar adası.',
     description:
       'Yağlı Amerikan ceviz gövde, üstte dikey oluklu ahşap paneller, bronz alüminyum çerçeveli füme cam kapaklar, dahili sıcak LED aydınlatma ve cam tablalı orta çekmece adası.',
@@ -438,7 +428,6 @@ export const PRODUCTS: Product[] = [
     category: 'sehpa-aydinlatma',
     collection: 'Orta Sehpa',
     name: 'Brera Mermer & Pirinç Sehpa',
-    price: '',
     tagline: 'Nero Marquina siyah mermer, fırçalı pirinç kaide.',
     description:
       'Beyaz damarlı doğal Nero Marquina siyah mermer üst tabla, fırçalı şampanya pirinç silindirik kaide ve yanında tamamlayıcı mat füme metal yan sehpasıyla heykelsi ikili set.',
@@ -469,7 +458,6 @@ export const PRODUCTS: Product[] = [
     category: 'sehpa-aydinlatma',
     collection: 'Orta Sehpa',
     name: 'Nero Üçlü Ceviz Sehpa',
-    price: '',
     tagline: 'İç içe geçen organik ceviz tablalar.',
     description:
       'Yumuşak pahlı kenar profili, doğal hareli masif ceviz kaplama üç farklı yükseklikte organik tabla ve mat füme sütun ayaklarıyla modern salon kurgularının tamamlayıcısı.',
@@ -500,7 +488,6 @@ export const PRODUCTS: Product[] = [
     category: 'sehpa-aydinlatma',
     collection: 'Aydınlatma',
     name: 'Prisma Pirinç Avize',
-    price: '',
     tagline: 'Elmas kesim kafes, sıcak opal ışık.',
     description:
       'Fırçalı pirinç çubuklardan elde birleştirilen elmas kesim geometrik kafesler ve içindeki sıcak cam kürelerle yemek masası ve galeri boşluklarına mimari ışık katar.',
@@ -531,7 +518,6 @@ export const PRODUCTS: Product[] = [
     category: 'sehpa-aydinlatma',
     collection: 'Yan Sehpa',
     name: 'Vetro & Pietra Yan Sehpa',
-    price: '',
     tagline: 'Füme cam, konyak deri dergilik ve traverten.',
     description:
       'İnce siyah metal çerçeve üzerinde füme temperli cam tabla, saraç dikişli konyak deri dergilik ve yanında doğal blok traverten sütun sehpalarla rafine köşe kurgusu.',
