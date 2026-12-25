@@ -37,12 +37,13 @@
   /* Fixed navbar clearance for all section anchors */
   #manifesto,
   #odalar,
+  #katalog,
   #ozel-uretim,
-  #hakkimizda,
+  #atolye,
   #yorumlar,
   #galeri,
   #iletisim {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 5.5rem;
   }
 
   video {

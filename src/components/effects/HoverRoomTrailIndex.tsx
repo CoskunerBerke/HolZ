@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { getRoomImageVariant } from '../../lib/roomImages'
@@ -28,15 +28,12 @@ export function HoverRoomTrailIndex({
 }: HoverRoomTrailIndexProps) {
   const [canFloatPreview, setCanFloatPreview] = useState(false)
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null)
-  const lastXRef = useRef<number>(0)
 
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
-  const rawRotate = useMotionValue(0)
 
   const previewX = useSpring(rawX, { stiffness: 260, damping: 28, mass: 0.5 })
   const previewY = useSpring(rawY, { stiffness: 260, damping: 28, mass: 0.5 })
-  const previewRotate = useSpring(rawRotate, { stiffness: 220, damping: 20 })
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -49,8 +46,6 @@ export function HoverRoomTrailIndex({
 
   const handleContainerMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!canFloatPreview) return
-    const vx = e.clientX - lastXRef.current
-    lastXRef.current = e.clientX
 
     // Position floating 280x175 preview cleanly near cursor without overflowing viewport right edge
     const previewW = 280
@@ -64,12 +59,10 @@ export function HoverRoomTrailIndex({
 
     rawX.set(targetX)
     rawY.set(targetY)
-    rawRotate.set(Math.max(-7, Math.min(7, vx * 0.45)))
   }
 
   const handleContainerLeave = () => {
     setHoveredIdx(null)
-    rawRotate.set(0)
   }
 
   if (items.length === 0) return null
@@ -89,7 +82,6 @@ export function HoverRoomTrailIndex({
           style={{
             x: previewX,
             y: previewY,
-            rotate: previewRotate,
           }}
           animate={{
             opacity: activeHoverItem ? 1 : 0,
@@ -128,7 +120,6 @@ export function HoverRoomTrailIndex({
             <button
               key={item.id}
               type="button"
-              data-cursor="KEŞFET"
               onMouseEnter={() => setHoveredIdx(idx)}
               onFocus={() => setHoveredIdx(idx)}
               onBlur={() => setHoveredIdx((prev) => (prev === idx ? null : prev))}

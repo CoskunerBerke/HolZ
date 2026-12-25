@@ -59,6 +59,14 @@ const EDITORIAL_GALLERY_SLOTS = [
     heightClass: 'h-0 pb-[62.5%] lg:h-[380px] lg:pb-0',
     focalClass: 'object-[52%_58%]',
   },
+  {
+    roomIndex: 6,
+    angleIndex: 2,
+    number: '07',
+    spanClass: 'md:col-span-2 lg:col-span-12',
+    heightClass: 'h-0 pb-[62.5%] lg:h-[420px] lg:pb-0',
+    focalClass: 'object-[52%_64%]',
+  },
 ] as const
 
 export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
@@ -128,7 +136,6 @@ export function WorkshopGallery({ onSelectRoom }: WorkshopGalleryProps) {
                 tone="light"
                 maxTilt={8}
                 glare
-                cursorLabel="İNCELE"
                 onClick={() => onSelectRoom?.(tile.roomIndex, tile.angleIndex)}
                 className="group h-full bg-white p-2.5 sm:p-3"
               >

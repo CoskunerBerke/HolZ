@@ -4,16 +4,9 @@ import {
   useMemo,
   useRef,
   useState,
-  type MouseEvent as ReactMouseEvent,
 } from 'react'
 import { createPortal } from 'react-dom'
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft,
   ArrowRight,
@@ -22,13 +15,16 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Eye,
   Layers,
   Maximize2,
   MessageCircle,
   Palette,
   Phone,
   Plus,
+  RotateCcw,
   Ruler,
+  SwatchBook,
   X,
   ZoomIn,
   ZoomOut,
@@ -42,12 +38,19 @@ import {
   type RoomSwatch,
 } from '../data/rooms'
 import {
+  KASTAMONU_DECORS,
+  getRecommendedKastamonuDecors,
+  type KastamonuDecor,
+} from '../data/kastamonuKartela'
+import {
   buildWhatsAppUrl,
   getRoomImageSrcSet,
   getRoomImageVariant,
   type SelectedQuoteItem,
 } from '../lib/roomImages'
+import { getFinishVisualLayers } from '../lib/visualFinishPreview'
 import type { InquiryAttachmentPayload } from '../App'
+import { KastamonuPaletteModal } from './KastamonuPaletteModal'
 import {
   BlurRevealText,
   BorderBeam,
@@ -97,12 +100,16 @@ function getAngleCaption(angle: RoomAngle | undefined): string | undefined {
 function buildBespokeMessage(
   room: DemoRoom,
   hotspot: RoomHotspot,
-  selectedSwatch: RoomSwatch | null
+  selectedSwatch: RoomSwatch | null,
+  selectedKastamonu: KastamonuDecor | null = null
 ): string {
   const swatchPart = selectedSwatch
     ? `, seçilen kumaş/malzeme tonu: ${selectedSwatch.name} (${selectedSwatch.material})`
     : ''
-  return `Oda ${room.number} (${room.title}) içindeki "${hotspot.name}" parçasını (örnek ölçü: ${hotspot.dimensionsCm}${swatchPart}) kendi evimin ölçüsüne ve renk tercihime göre Ankara Siteler atölyenizde sıfırdan ürettirmek istiyorum.`
+  const kartelaPart = selectedKastamonu
+    ? `, Kastamonu Vision Kartela seçimi: ${selectedKastamonu.code} ${selectedKastamonu.name} (${selectedKastamonu.surface})`
+    : ''
+  return `Oda ${room.number} (${room.title}) içindeki "${hotspot.name}" parçasını (örnek ölçü: ${hotspot.dimensionsCm}${swatchPart}${kartelaPart}) kendi evimin ölçüsüne ve renk tercihime göre Ankara Siteler atölyenizde sıfırdan ürettirmek istiyorum.`
 }
 
 interface DetailCardBodyProps {
@@ -112,6 +119,9 @@ interface DetailCardBodyProps {
   totalHotspots: number
   selectedSwatchIndex: number
   onSelectSwatch: (index: number) => void
+  selectedKastamonu: KastamonuDecor | null
+  onSelectKastamonu: (decor: KastamonuDecor | null) => void
+  onOpenKastamonuModal: () => void
   onSelectSibling: (delta: number) => void
   onRequestBespoke: () => void
   onAddToQuoteList?: () => void
@@ -127,6 +137,9 @@ function HotspotDetailCard({
   totalHotspots,
   selectedSwatchIndex,
   onSelectSwatch,
+  selectedKastamonu,
+  onSelectKastamonu,
+  onOpenKastamonuModal,
   onSelectSibling,
   onRequestBespoke,
   onAddToQuoteList,
@@ -138,22 +151,28 @@ function HotspotDetailCard({
   const safeSwatchIdx =
     swatches.length > 0 ? clamp(selectedSwatchIndex, 0, swatches.length - 1) : 0
   const activeSwatch: RoomSwatch | null = swatches[safeSwatchIdx] ?? null
-  const whatsappItemHref = buildWhatsAppUrl(buildBespokeMessage(room, hotspot, activeSwatch))
+  const recommendedDecors = useMemo(
+    () => getRecommendedKastamonuDecors(hotspot.category).slice(0, 6),
+    [hotspot.category]
+  )
+  const whatsappItemHref = buildWhatsAppUrl(
+    buildBespokeMessage(room, hotspot, activeSwatch, selectedKastamonu)
+  )
+  const accentHex = selectedKastamonu?.hex ?? activeSwatch?.hex
 
   return (
     <div
-      data-cursor=""
       className="relative overflow-hidden border border-white/18 bg-[#121110]/94 text-white shadow-[0_28px_72px_rgba(0,0,0,0.62)] backdrop-blur-xl"
     >
       <BorderBeam duration={5.5} colorFrom="#C5A072" colorTo="#F7E8CE" borderWidth={2} />
 
       {/* Subtle live swatch accent hairline at top edge */}
-      {activeSwatch ? (
+      {accentHex ? (
         <div
           aria-hidden="true"
           className="h-[2px] w-full transition-colors duration-300"
           style={{
-            background: `linear-gradient(90deg, #C5A072 0%, ${activeSwatch.hex} 52%, rgba(197,160,114,0.35) 100%)`,
+            background: `linear-gradient(90deg, #C5A072 0%, ${accentHex} 52%, rgba(197,160,114,0.35) 100%)`,
           }}
         />
       ) : null}
@@ -284,6 +303,118 @@ function HotspotDetailCard({
             ) : null}
           </div>
         ) : null}
+
+        {/* Official Kastamonu Entegre Vision 2026 & Fantasy Colors Real Texture Swatches */}
+        <div className="mt-3 border-t border-white/12 pt-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.15em] text-stone-400">
+              <SwatchBook className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
+              <span>Kastamonu Vision Kartelası</span>
+            </span>
+            {selectedKastamonu ? (
+              <span className="truncate text-[10.5px] font-medium text-[#F4E4C8]">
+                {selectedKastamonu.code} · {selectedKastamonu.name}
+              </span>
+            ) : (
+              <span className="text-[10px] text-stone-400 tabular-nums">
+                {KASTAMONU_DECORS.length} Renk
+              </span>
+            )}
+          </div>
+
+          {selectedKastamonu ? (
+            <div className="mt-2 flex items-center justify-between gap-2.5 border border-[#C5A072]/70 bg-[#C5A072]/14 px-2.5 py-2">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <img
+                  src={selectedKastamonu.image}
+                  alt={`${selectedKastamonu.code} ${selectedKastamonu.name}`}
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 shrink-0 border border-[#F4E4C8]/45 object-cover shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
+                />
+                <div className="min-w-0">
+                  <p className="truncate text-[11.5px] font-medium text-white">
+                    <span className="font-mono text-[#F4E4C8]">{selectedKastamonu.code}</span>{' '}
+                    {selectedKastamonu.name}
+                  </p>
+                  <p className="truncate text-[9.5px] text-stone-300">
+                    {selectedKastamonu.surface} · {selectedKastamonu.series}
+                  </p>
+                  <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#C5A072]">
+                    Görsel önizleme aktif
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onSelectKastamonu(null)}
+                aria-label="Kastamonu kartela seçimini temizle"
+                className="shrink-0 cursor-pointer p-1 text-stone-400 hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ) : null}
+
+          <div
+            role="group"
+            aria-label="Önerilen Kastamonu Entegre Vision 2026 dekorları"
+            className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-6"
+          >
+            {recommendedDecors.map((decor) => {
+              const isPicked = selectedKastamonu?.code === decor.code
+              return (
+                <button
+                  key={decor.code}
+                  type="button"
+                  onClick={() => onSelectKastamonu(isPicked ? null : decor)}
+                  aria-pressed={isPicked}
+                  title={`${decor.code} ${decor.name} (${decor.surface})`}
+                  className={`group relative flex cursor-pointer flex-col overflow-hidden border text-left transition-all ${
+                    isPicked
+                      ? 'border-[#C5A072] bg-white/10 shadow-[0_0_14px_rgba(197,160,114,0.28)]'
+                      : 'border-white/15 bg-white/[0.03] hover:border-[#C5A072]/75'
+                  }`}
+                >
+                  <span
+                    className="relative block h-8 w-full overflow-hidden"
+                    style={{ backgroundColor: decor.hex }}
+                  >
+                    <img
+                      src={decor.image}
+                      alt={`${decor.code} ${decor.name}`}
+                      width={160}
+                      height={160}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    {isPicked ? (
+                      <span className="absolute right-0.5 top-0.5 inline-flex h-3.5 w-3.5 items-center justify-center bg-[#C5A072] text-[#100F0E]">
+                        <Check className="h-2.5 w-2.5 stroke-[2.8]" aria-hidden="true" />
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="block truncate px-1 py-0.5 text-center font-mono text-[8.5px] font-medium text-stone-300 group-hover:text-white">
+                    {decor.code}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenKastamonuModal}
+            className="mt-2 inline-flex w-full cursor-pointer items-center justify-between gap-2 border border-[#C5A072]/55 bg-white/[0.04] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-[#F4E4C8] transition-colors hover:border-[#C5A072] hover:bg-[#C5A072] hover:text-[#100F0E]"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <SwatchBook className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Kastamonu Vision Kartelası ({KASTAMONU_DECORS.length} Renk)</span>
+            </span>
+            <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+          </button>
+        </div>
 
         {/* Architectural specification ledger */}
         <dl className="mt-3 divide-y divide-white/10 border-y border-white/10 text-xs">
@@ -466,7 +597,6 @@ function RoomLightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={`Oda ${room.number} ${room.title} — 2.5K Tam Ekran Galeri`}
-      data-cursor=""
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -697,23 +827,17 @@ export function InteractiveRoomsExplorer({
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>(null)
   const [hoveredHotspotId, setHoveredHotspotId] = useState<string | null>(null)
   const [selectedSwatchIndex, setSelectedSwatchIndex] = useState(0)
+  const [selectedKastamonuDecor, setSelectedKastamonuDecor] = useState<KastamonuDecor | null>(null)
+  const [visualPreviewEnabled, setVisualPreviewEnabled] = useState(true)
+  const [kastamonuModalOpen, setKastamonuModalOpen] = useState(false)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [stageWidth, setStageWidth] = useState(1320)
-  const [canParallax, setCanParallax] = useState(false)
   const [isDesktopLg, setIsDesktopLg] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
   )
 
   const stageRef = useRef<HTMLDivElement | null>(null)
   const prevRoomIndexRef = useRef(0)
-
-  // Live 3D mouse parallax MotionValues (zero React re-renders, ±1.4% max while zoomed)
-  const rawParallaxX = useMotionValue(0)
-  const rawParallaxY = useMotionValue(0)
-  const springParallaxX = useSpring(rawParallaxX, { stiffness: 135, damping: 24, mass: 0.65 })
-  const springParallaxY = useSpring(rawParallaxY, { stiffness: 135, damping: 24, mass: 0.65 })
-  const parallaxX = useTransform(springParallaxX, (v) => `${v.toFixed(3)}%`)
-  const parallaxY = useTransform(springParallaxY, (v) => `${v.toFixed(3)}%`)
 
   const controlledRoomIndex =
     typeof externalRoomIndex === 'number' ? externalRoomIndex : legacyRoomIndex
@@ -744,39 +868,36 @@ export function InteractiveRoomsExplorer({
         : 0
     setActiveAngleIndex(targetAngle)
     setSelectedSwatchIndex(0)
+    setSelectedKastamonuDecor(null)
+    setVisualPreviewEnabled(true)
+    setKastamonuModalOpen(false)
     setLightboxOpen(false)
-    rawParallaxX.set(0)
-    rawParallaxY.set(0)
-  }, [currentRoomIndex, externalAngleIndex, externalAngleVersion, rawParallaxX, rawParallaxY, room.angles.length, totalRooms])
+  }, [currentRoomIndex, externalAngleIndex, externalAngleVersion, room.angles.length, totalRooms])
 
   // Sync swatch to each piece's real photo default (defaultSwatchIndex) when switching hotspot
   useEffect(() => {
+    setSelectedKastamonuDecor(null)
+    setVisualPreviewEnabled(true)
     if (!activeHotspotId) {
       setSelectedSwatchIndex(0)
-      rawParallaxX.set(0)
-      rawParallaxY.set(0)
       return
     }
     const found = room.hotspots.find((h) => h.id === activeHotspotId)
     const defIdx = found?.defaultSwatchIndex ?? 0
     setSelectedSwatchIndex(clamp(defIdx, 0, Math.max(0, (found?.swatches?.length ?? 1) - 1)))
-  }, [activeHotspotId, rawParallaxX, rawParallaxY, room.hotspots])
+  }, [activeHotspotId, room.hotspots])
 
-  // Track lg breakpoint & fine pointer capability
+  // Track lg breakpoint cleanly
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
     const mqLg = window.matchMedia('(min-width: 1024px)')
-    const mqFine = window.matchMedia('(pointer: fine)')
     const sync = () => {
       setIsDesktopLg(mqLg.matches)
-      setCanParallax(mqFine.matches)
     }
     sync()
     mqLg.addEventListener('change', sync)
-    mqFine.addEventListener('change', sync)
     return () => {
       mqLg.removeEventListener('change', sync)
-      mqFine.removeEventListener('change', sync)
     }
   }, [])
 
@@ -912,9 +1033,9 @@ export function InteractiveRoomsExplorer({
     [activeHotspotIndex, room.hotspots]
   )
 
-  // Keyboard navigation when zoomed (paused when Lightbox owns keyboard shortcuts)
+  // Keyboard navigation when zoomed (paused when Lightbox or Kartela modal owns keyboard shortcuts)
   useEffect(() => {
-    if (!activeHotspot || lightboxOpen) return
+    if (!activeHotspot || lightboxOpen || kastamonuModalOpen) return
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
@@ -931,7 +1052,7 @@ export function InteractiveRoomsExplorer({
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [activeHotspot, lightboxOpen, stepHotspot])
+  }, [activeHotspot, kastamonuModalOpen, lightboxOpen, stepHotspot])
 
   const dockItems: FloatingRoomDockItem[] = useMemo(
     () =>
@@ -1016,56 +1137,96 @@ export function InteractiveRoomsExplorer({
     return { x1, y1, x2, y2, pathD }
   }, [activeHotspot, isDesktopLg, stageWidth, zoomGeometry.projX, zoomGeometry.projY])
 
-  // Wide-angle hover SVG callout stem (pin -> floating glass preview card)
+  // Wide-angle hover SVG callout stem (starts cleanly outside pin frame so numeral is never obscured)
   const hoverLeaderSvg = useMemo(() => {
     if (!hoveredHotspot || !isDesktopLg || activeHotspot) return null
-    const x1 = hoveredHotspot.xPct * 10
-    const y1 = hoveredHotspot.yPct * 6.25
     const goRight = hoveredHotspot.xPct < 62
     const goUp = hoveredHotspot.yPct > 28
-    const elbowX = x1 + (goRight ? 34 : -34)
-    const elbowY = y1 + (goUp ? -38 : 38)
-    const endX = elbowX + (goRight ? 28 : -28)
+    const x1 = hoveredHotspot.xPct * 10 + (goRight ? 18 : -18)
+    const y1 = hoveredHotspot.yPct * 6.25 + (goUp ? -18 : 18)
+    const elbowX = x1 + (goRight ? 26 : -26)
+    const elbowY = y1 + (goUp ? -28 : 28)
+    const endX = elbowX + (goRight ? 26 : -26)
     const pathD = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${elbowX.toFixed(1)} ${elbowY.toFixed(1)} L ${endX.toFixed(1)} ${elbowY.toFixed(1)}`
     return { x1, y1, endX, endY: elbowY, goRight, goUp, pathD }
   }, [activeHotspot, hoveredHotspot, isDesktopLg])
 
-  const handleStageMouseMove = useCallback(
-    (e: ReactMouseEvent<HTMLDivElement>) => {
-      if (!activeHotspot || !canParallax) return
-      const rect = e.currentTarget.getBoundingClientRect()
-      if (rect.width <= 0 || rect.height <= 0) return
-      const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2
-      const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2
-      // Subtle inverted camera drift (±1.4% max) for genuine physical camera presence
-      rawParallaxX.set(clamp(-normX * 1.4, -1.4, 1.4))
-      rawParallaxY.set(clamp(-normY * 1.4, -1.4, 1.4))
-    },
-    [activeHotspot, canParallax, rawParallaxX, rawParallaxY]
+  const cardSideClass = activeHotspot && activeHotspot.xPct < 50 ? 'right-5' : 'left-5'
+  const finishPreviewSideClass = activeHotspot && activeHotspot.xPct < 50 ? 'left-4 sm:left-5' : 'right-4 sm:right-5'
+
+  const activeStageRecommendedDecors = useMemo(
+    () => (activeHotspot ? getRecommendedKastamonuDecors(activeHotspot.category).slice(0, 6) : []),
+    [activeHotspot]
   )
 
-  const handleStageMouseLeave = useCallback(() => {
-    rawParallaxX.set(0)
-    rawParallaxY.set(0)
-  }, [rawParallaxX, rawParallaxY])
+  const activeVisualFinish = useMemo(() => {
+    if (!activeHotspot) return null
+    if (selectedKastamonuDecor) {
+      return {
+        label: `${selectedKastamonuDecor.code} · ${selectedKastamonuDecor.name}`,
+        sublabel: `${selectedKastamonuDecor.surface} · ${selectedKastamonuDecor.series}`,
+        hex: selectedKastamonuDecor.hex,
+        image: selectedKastamonuDecor.image,
+        layers: getFinishVisualLayers(selectedKastamonuDecor.hex),
+      }
+    }
+    const swatches = activeHotspot.swatches ?? []
+    const defaultIdx = clamp(
+      activeHotspot.defaultSwatchIndex ?? 0,
+      0,
+      Math.max(0, swatches.length - 1)
+    )
+    const chosen = swatches[clamp(selectedSwatchIndex, 0, Math.max(0, swatches.length - 1))]
+    if (chosen && selectedSwatchIndex !== defaultIdx) {
+      return {
+        label: chosen.name,
+        sublabel: chosen.material,
+        hex: chosen.hex,
+        image: undefined,
+        layers: getFinishVisualLayers(chosen.hex),
+      }
+    }
+    return null
+  }, [activeHotspot, selectedKastamonuDecor, selectedSwatchIndex])
 
-  const cardSideClass = activeHotspot && activeHotspot.xPct < 50 ? 'right-5' : 'left-5'
+  const handleSelectKastamonu = useCallback((decor: KastamonuDecor | null) => {
+    setSelectedKastamonuDecor(decor)
+    if (decor) setVisualPreviewEnabled(true)
+  }, [])
+
+  const handleSelectPieceSwatch = useCallback((idx: number) => {
+    setSelectedSwatchIndex(idx)
+    setVisualPreviewEnabled(true)
+  }, [])
 
   const buildCurrentQuoteItem = useCallback((): SelectedQuoteItem | null => {
     if (!activeHotspot) return null
     const swatches = activeHotspot.swatches ?? []
     const chosenSwatch =
       swatches[clamp(selectedSwatchIndex, 0, Math.max(0, swatches.length - 1))] ?? null
+    const kartelaLabel = selectedKastamonuDecor
+      ? `Kastamonu ${selectedKastamonuDecor.code} ${selectedKastamonuDecor.name}`
+      : null
+    const combinedSwatchName = kartelaLabel
+      ? chosenSwatch
+        ? `${chosenSwatch.name} + ${kartelaLabel}`
+        : kartelaLabel
+      : chosenSwatch?.name
+    const combinedMaterial = selectedKastamonuDecor
+      ? chosenSwatch
+        ? `${chosenSwatch.material} · ${selectedKastamonuDecor.surface}`
+        : `${selectedKastamonuDecor.surface} (${selectedKastamonuDecor.series})`
+      : chosenSwatch?.material
     return {
       id: `${room.id}::${activeHotspot.id}`,
       roomNumber: room.number,
       roomTitle: room.title,
       name: activeHotspot.name,
       dimensionsCm: activeHotspot.dimensionsCm,
-      swatchName: chosenSwatch?.name,
-      swatchMaterial: chosenSwatch?.material,
+      swatchName: combinedSwatchName,
+      swatchMaterial: combinedMaterial,
     }
-  }, [activeHotspot, room, selectedSwatchIndex])
+  }, [activeHotspot, room, selectedKastamonuDecor, selectedSwatchIndex])
 
   const handleAddCurrentHotspotToQuoteList = useCallback(() => {
     const item = buildCurrentQuoteItem()
@@ -1079,11 +1240,21 @@ export function InteractiveRoomsExplorer({
     const chosenSwatch =
       swatches[clamp(selectedSwatchIndex, 0, Math.max(0, swatches.length - 1))] ?? null
     const item = buildCurrentQuoteItem() ?? undefined
-    onRequestBespoke(buildBespokeMessage(room, activeHotspot, chosenSwatch), {
-      item,
-      scrollToForm: true,
-    })
-  }, [activeHotspot, buildCurrentQuoteItem, onRequestBespoke, room, selectedSwatchIndex])
+    onRequestBespoke(
+      buildBespokeMessage(room, activeHotspot, chosenSwatch, selectedKastamonuDecor),
+      {
+        item,
+        scrollToForm: true,
+      }
+    )
+  }, [
+    activeHotspot,
+    buildCurrentQuoteItem,
+    onRequestBespoke,
+    room,
+    selectedKastamonuDecor,
+    selectedSwatchIndex,
+  ])
 
   const currentHotspotInQuoteList = useMemo(() => {
     if (!activeHotspot) return false
@@ -1093,7 +1264,7 @@ export function InteractiveRoomsExplorer({
 
   const handleRequestFullRoom = useCallback(() => {
     onRequestBespoke(
-      `Oda ${room.number} (${room.title}) konseptindeki işçilik çizgisini beğendim. Kendi evimin ölçülerine ve malzeme/renk tercihime göre benzer bir özel üretim planı oluşturmak istiyorum.`
+      `Oda ${room.number} (${room.title}) showroom çizgisini beğendim. Kendi evimin ölçülerine ve malzeme/renk tercihime göre benzer bir özel üretim planı oluşturmak istiyorum.`
     )
   }, [onRequestBespoke, room])
 
@@ -1125,7 +1296,7 @@ export function InteractiveRoomsExplorer({
   return (
     <section
       id="odalar"
-      aria-label="Örnek Konsept Odalar"
+      aria-label="Showroom Odaları"
       className="relative overflow-x-clip border-b border-black/10 bg-[#F4F0EA] py-16 text-zinc-950 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10">
@@ -1135,20 +1306,20 @@ export function InteractiveRoomsExplorer({
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
               <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8C6740]">
-                Showroom Seçkisi · Gerçek Konsept Odalar
+                Showroom Seçkisi · Gerçek Odalar
               </span>
             </div>
 
             <BlurRevealText
               as="h2"
-              text="Seçili Konsept Odalar, Sınırsız Özel Üretim."
+              text="Showroom Odaları, Sınırsız Özel Üretim."
               className="font-display text-3xl font-medium leading-[1.06] tracking-tight text-zinc-950 sm:text-5xl lg:text-[54px]"
             />
 
             <p className="max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-[15px]">
-              Sabit katalog satmıyoruz — showroom’umuzdan seçtiğimiz bu konsept odalar gerçek işçilik
-              örneklerimizdir. Bir mobilyaya tıklayarak 2.5K yakın planda dikiş, ölçü ve kumaş
-              tonlarını inceleyin; evinize göre sıfırdan üretelim.
+              Showroom’umuzdaki seçili odalar, işçilik çizgimizin gerçek örnekleridir. Bir
+              mobilyaya tıklayarak 2.5K yakın planda dikiş, ölçü ve Kastamonu Vision kartela
+              tonlarını inceleyin; beğendiğiniz her parçayı evinize göre sıfırdan üretelim.
             </p>
           </div>
 
@@ -1156,7 +1327,7 @@ export function InteractiveRoomsExplorer({
           <div className="flex flex-col items-start gap-3 lg:items-end">
             <div className="flex items-center gap-3 text-xs text-zinc-600">
               <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-zinc-500">
-                Konsept
+                Oda
               </span>
               <span className="font-display text-2xl italic leading-none text-[#8C6740] tabular-nums">
                 {room.number}
@@ -1243,9 +1414,6 @@ export function InteractiveRoomsExplorer({
               className="relative overflow-hidden border-y border-white/10 bg-[#100F0E] sm:border sm:border-white/12"
             >
               <div
-                data-cursor={activeHotspot ? 'GENİŞ AÇI' : 'İNCELE'}
-                onMouseMove={handleStageMouseMove}
-                onMouseLeave={handleStageMouseLeave}
                 className={`relative h-0 w-full pb-[62.5%] overflow-hidden select-none ${
                   activeHotspot ? 'cursor-zoom-out' : 'cursor-default'
                 }`}
@@ -1253,15 +1421,8 @@ export function InteractiveRoomsExplorer({
                   if (activeHotspot) setActiveHotspotId(null)
                 }}
               >
-                {/* Outer Live Mouse Parallax Layer (±1.4% while zoomed, zero React re-renders) */}
-                <motion.div
-                  style={
-                    canParallax && activeHotspot
-                      ? { x: parallaxX, y: parallaxY }
-                      : undefined
-                  }
-                  className="absolute inset-0 will-change-transform"
-                >
+                {/* Steady Camera Stage (zero pointer wobble) */}
+                <div className="absolute inset-0">
                   {/* Inner Camera Zoom & Pan Spring Rig */}
                   <motion.div
                     className="absolute inset-0 origin-center will-change-transform"
@@ -1293,6 +1454,30 @@ export function InteractiveRoomsExplorer({
                         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                       />
                     </AnimatePresence>
+
+                    {/* Live Feathered Color & Tone Preview Overlay focused around the selected furniture piece */}
+                    {activeHotspot && activeVisualFinish && visualPreviewEnabled ? (
+                      <>
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 z-[5] transition-all duration-300"
+                          style={{
+                            background: `radial-gradient(ellipse 36% 32% at ${activeHotspot.xPct}% ${activeHotspot.yPct}%, ${activeVisualFinish.layers.colorHex} 0%, ${activeVisualFinish.layers.colorHex} 42%, transparent 82%)`,
+                            mixBlendMode: 'color',
+                            opacity: activeVisualFinish.layers.colorOpacity,
+                          }}
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 z-[6] transition-all duration-300"
+                          style={{
+                            background: `radial-gradient(ellipse 34% 30% at ${activeHotspot.xPct}% ${activeHotspot.yPct}%, ${activeVisualFinish.layers.toneHex} 0%, ${activeVisualFinish.layers.toneHex} 38%, transparent 78%)`,
+                            mixBlendMode: activeVisualFinish.layers.toneBlendMode,
+                            opacity: activeVisualFinish.layers.toneOpacity,
+                          }}
+                        />
+                      </>
+                    ) : null}
 
                     {/* Refined Architectural Edge Vignette (soft ceiling burn + crisp corners; center furniture stays 100% luminous) */}
                     <div
@@ -1332,7 +1517,6 @@ export function InteractiveRoomsExplorer({
                               >
                                 <button
                                   type="button"
-                                  data-cursor={isSelected ? 'GENİŞ AÇI' : 'YAKLAŞ'}
                                   onClick={(e) => {
                                     e.stopPropagation()
                                     selectHotspot(hotspot)
@@ -1394,7 +1578,99 @@ export function InteractiveRoomsExplorer({
                         })
                       : null}
                   </motion.div>
-                </motion.div>
+                </div>
+
+                {/* Live Visual Material & Color Finish Preview Plate (Opposite side of floating detail card) */}
+                <AnimatePresence>
+                  {activeHotspot && activeVisualFinish ? (
+                    <motion.div
+                      key="live-finish-plate"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      onClick={(e) => e.stopPropagation()}
+                      className={`absolute bottom-3 z-40 max-w-[300px] border border-[#C5A072]/70 bg-[#100F0E]/92 p-2.5 text-white shadow-[0_18px_48px_rgba(0,0,0,0.65)] backdrop-blur-md sm:bottom-5 sm:max-w-[330px] sm:p-3 ${finishPreviewSideClass}`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span
+                          className="relative block h-12 w-12 shrink-0 overflow-hidden border border-[#F4E4C8]/45 sm:h-14 sm:w-14"
+                          style={{ backgroundColor: activeVisualFinish.hex }}
+                        >
+                          {activeVisualFinish.image ? (
+                            <img
+                              src={activeVisualFinish.image}
+                              alt={activeVisualFinish.label}
+                              width={80}
+                              height={80}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : null}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#C5A072]">
+                            {visualPreviewEnabled ? 'Canlı Renk Önizlemesi' : 'Orijinal Showroom Rengi'}
+                          </p>
+                          <p className="mt-0.5 truncate text-xs font-medium text-white">
+                            {activeVisualFinish.label}
+                          </p>
+                          <p className="truncate text-[10px] text-stone-300">
+                            {activeVisualFinish.sublabel}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/10 pt-2">
+                        <div className="flex items-center gap-1.5">
+                          {activeStageRecommendedDecors.slice(0, 5).map((dec) => {
+                            const active = selectedKastamonuDecor?.code === dec.code
+                            return (
+                              <button
+                                key={`quick-${dec.code}`}
+                                type="button"
+                                onClick={() => handleSelectKastamonu(dec)}
+                                title={`${dec.code} ${dec.name}`}
+                                aria-label={`Renk önizle: ${dec.code} ${dec.name}`}
+                                className={`h-6 w-6 cursor-pointer overflow-hidden border transition-transform hover:scale-105 ${
+                                  active
+                                    ? 'border-[#F4E4C8] ring-1 ring-[#C5A072]'
+                                    : 'border-white/25'
+                                }`}
+                                style={{ backgroundColor: dec.hex }}
+                              >
+                                <img
+                                  src={dec.image}
+                                  alt={dec.name}
+                                  width={32}
+                                  height={32}
+                                  className="h-full w-full object-cover"
+                                />
+                              </button>
+                            )
+                          })}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setVisualPreviewEnabled((prev) => !prev)}
+                          className="inline-flex shrink-0 cursor-pointer items-center gap-1 border border-white/20 bg-white/[0.06] px-2 py-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#F4E4C8] transition-colors hover:border-[#C5A072] hover:text-white"
+                        >
+                          {visualPreviewEnabled ? (
+                            <>
+                              <RotateCcw className="h-3 w-3 shrink-0" aria-hidden="true" />
+                              <span>Orijinal</span>
+                            </>
+                          ) : (
+                            <>
+                              <Eye className="h-3 w-3 shrink-0" aria-hidden="true" />
+                              <span>Önizle</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
 
                 {/* Wide-Angle Animated SVG Hover Leader Line + Frosted Glass Preview Card (Desktop lg+) */}
                 <AnimatePresence>
@@ -1603,7 +1879,7 @@ export function InteractiveRoomsExplorer({
                 {/* Top HUD Overlay: Room Title (left) + 2.5K Retina Lightbox & Zoom Indicator (right) — Desktop & Smart TV */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 z-30 hidden items-start justify-between gap-2 p-5 lg:flex">
                   {/* Top-left caption / Back to Wide Angle */}
-                  <div className="pointer-events-auto min-w-0 max-w-[64%] sm:max-w-md" data-cursor="">
+                  <div className="pointer-events-auto min-w-0 max-w-[64%] sm:max-w-md">
                     {activeHotspot ? (
                       <button
                         type="button"
@@ -1633,7 +1909,6 @@ export function InteractiveRoomsExplorer({
 
                   {/* Top-right: Zoom badge (when zoomed) + Tam Ekran 2.5K Lightbox Trigger */}
                   <div
-                    data-cursor=""
                     className="pointer-events-auto flex shrink-0 items-center gap-1.5"
                     onClick={(e) => e.stopPropagation()}
                   >
@@ -1648,7 +1923,6 @@ export function InteractiveRoomsExplorer({
 
                     <button
                       type="button"
-                      data-cursor="İNCELE"
                       onClick={() => setLightboxOpen(true)}
                       aria-label={`Oda ${room.number} fotoğrafını Tam Ekran 2.5K olarak incele`}
                       className="inline-flex items-center gap-2 border border-[#C5A072]/65 bg-[#0D0C0B]/88 px-2.5 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F4E4C8] backdrop-blur-md transition-colors hover:border-[#F4E4C8] hover:bg-[#C5A072] hover:text-[#100F0E] cursor-pointer sm:px-3.5 sm:text-[10.5px]"
@@ -1665,7 +1939,6 @@ export function InteractiveRoomsExplorer({
                   <>
                     <button
                       type="button"
-                      data-cursor="KEŞFET"
                       onClick={(e) => {
                         e.stopPropagation()
                         selectRoom(currentRoomIndex - 1)
@@ -1677,7 +1950,6 @@ export function InteractiveRoomsExplorer({
                     </button>
                     <button
                       type="button"
-                      data-cursor="KEŞFET"
                       onClick={(e) => {
                         e.stopPropagation()
                         selectRoom(currentRoomIndex + 1)
@@ -1693,7 +1965,6 @@ export function InteractiveRoomsExplorer({
                 {/* Alternate Angle Notice Strip (prompt to return to Main Angle for hotspots) */}
                 {!activeHotspot && !isMainAngle ? (
                   <div
-                    data-cursor=""
                     className="absolute bottom-2 left-2 right-2 z-20 flex flex-wrap items-center justify-between gap-2 border border-white/15 bg-[#100F0E]/90 px-2.5 py-1.5 text-[11px] text-stone-200 backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-auto sm:px-4 sm:py-2.5 sm:text-xs"
                     onClick={(e) => e.stopPropagation()}
                   >
@@ -1739,7 +2010,10 @@ export function InteractiveRoomsExplorer({
                           hotspotIndex={activeHotspotIndex}
                           totalHotspots={room.hotspots.length}
                           selectedSwatchIndex={selectedSwatchIndex}
-                          onSelectSwatch={setSelectedSwatchIndex}
+                          onSelectSwatch={handleSelectPieceSwatch}
+                          selectedKastamonu={selectedKastamonuDecor}
+                          onSelectKastamonu={handleSelectKastamonu}
+                          onOpenKastamonuModal={() => setKastamonuModalOpen(true)}
                           onSelectSibling={stepHotspot}
                           onRequestBespoke={handleRequestCurrentHotspot}
                           onAddToQuoteList={onAddQuoteItem ? handleAddCurrentHotspotToQuoteList : undefined}
@@ -1803,7 +2077,6 @@ export function InteractiveRoomsExplorer({
                       <button
                         key={angle.id}
                         type="button"
-                        data-cursor="KEŞFET"
                         onClick={() => selectAngle(idx)}
                         aria-pressed={isActive}
                         aria-label={`${angleTitle}: ${angle.label}`}
@@ -1878,7 +2151,10 @@ export function InteractiveRoomsExplorer({
                 hotspotIndex={activeHotspotIndex}
                 totalHotspots={room.hotspots.length}
                 selectedSwatchIndex={selectedSwatchIndex}
-                onSelectSwatch={setSelectedSwatchIndex}
+                onSelectSwatch={handleSelectPieceSwatch}
+                selectedKastamonu={selectedKastamonuDecor}
+                onSelectKastamonu={handleSelectKastamonu}
+                onOpenKastamonuModal={() => setKastamonuModalOpen(true)}
                 onSelectSibling={stepHotspot}
                 onRequestBespoke={handleRequestCurrentHotspot}
                 onAddToQuoteList={onAddQuoteItem ? handleAddCurrentHotspotToQuoteList : undefined}
@@ -1947,7 +2223,6 @@ export function InteractiveRoomsExplorer({
               >
                 <button
                   type="button"
-                  data-cursor="YAKLAŞ"
                   onClick={() => selectHotspot(hotspot, true)}
                   aria-pressed={isSelected}
                   className="flex h-full w-full flex-col items-stretch justify-between gap-4 p-5 text-left cursor-pointer sm:p-4"
@@ -2037,18 +2312,18 @@ export function InteractiveRoomsExplorer({
           })}
         </div>
 
-        {/* All Concept Rooms Awwwards Editorial Hover-Preview Directory */}
+        {/* All Showroom Rooms Editorial Hover-Preview Directory */}
         <div className="mt-12 border-t border-black/10 pt-10 sm:mt-16 sm:pt-12">
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
               <div className="flex items-center gap-3">
                 <span className="h-[1px] w-7 bg-[#B58E63]" aria-hidden="true" />
                 <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8C6740]">
-                  Showroom Seçkisi · Konsept Oda Dizini
+                  Showroom Seçkisi · Oda Dizini
                 </span>
               </div>
               <h3 className="font-display text-2xl font-medium tracking-tight text-zinc-950 sm:text-3xl">
-                Öne Çıkan Konsept Odalara Tek Bakışta Geçiş Yapın
+                Öne Çıkan Showroom Odalarına Tek Bakışta Geçiş Yapın
               </h3>
             </div>
             <p className="max-w-sm text-xs leading-relaxed text-zinc-600 sm:text-right">
@@ -2074,6 +2349,20 @@ export function InteractiveRoomsExplorer({
             onSelectAngle={selectAngle}
             onStepAngle={stepAngle}
             onClose={() => setLightboxOpen(false)}
+          />
+        ) : null}
+      </AnimatePresence>
+
+      {/* Kastamonu Entegre Official 80-Decor Vision 2026 & Fantasy Colors Modal */}
+      <AnimatePresence>
+        {kastamonuModalOpen ? (
+          <KastamonuPaletteModal
+            open={kastamonuModalOpen}
+            selectedCode={selectedKastamonuDecor?.code ?? null}
+            pieceTitle={activeHotspot ? `Oda ${room.number} · ${activeHotspot.name}` : room.title}
+            onSelect={(decor) => handleSelectKastamonu(decor)}
+            onClearSelection={() => handleSelectKastamonu(null)}
+            onClose={() => setKastamonuModalOpen(false)}
           />
         ) : null}
       </AnimatePresence>

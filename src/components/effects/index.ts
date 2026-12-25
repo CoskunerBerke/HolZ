@@ -9,7 +9,6 @@ export {
   type FloatingRoomDockItem,
   type FloatingRoomDockProps,
 } from './FloatingRoomDock'
-export { MagneticCursor, type MagneticCursorProps } from './MagneticCursor'
 export {
   ContainerScrollStage,
   type ContainerScrollStageProps,

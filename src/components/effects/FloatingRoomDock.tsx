@@ -82,7 +82,7 @@ export function FloatingRoomDock({
       <button
         type="button"
         onClick={() => selectIndex(safeIndex - 1)}
-        aria-label="Önceki konsept oda"
+        aria-label="Önceki showroom odası"
         className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/12 bg-white/5 text-stone-300 transition-colors hover:border-[#C5A072] hover:bg-white/10 hover:text-white cursor-pointer"
       >
         <ChevronLeft className="h-4 w-4" />
@@ -100,7 +100,7 @@ export function FloatingRoomDock({
         <div
           ref={tablistRef}
           role="tablist"
-          aria-label="Konsept odalar"
+          aria-label="Showroom odaları"
           onKeyDown={handleKeyDown}
           className="flex min-w-0 items-center gap-1 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
@@ -116,9 +116,8 @@ export function FloatingRoomDock({
               role="tab"
               aria-selected={isActive}
               tabIndex={isActive ? 0 : -1}
-              data-cursor="KEŞFET"
               onClick={() => selectIndex(idx)}
-              className={`relative flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-2.5 text-left transition-colors cursor-pointer sm:flex-1 sm:justify-center sm:px-3 ${
+              className={`relative flex shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-2.5 text-left transition-colors cursor-pointer lg:flex-auto lg:justify-center lg:gap-1.5 lg:px-2 xl:gap-2 xl:px-3 ${
                 isActive ? 'text-white' : 'text-stone-400 hover:text-stone-100'
               }`}
             >
@@ -140,14 +139,14 @@ export function FloatingRoomDock({
               ) : null}
 
               <span
-                className={`relative z-10 font-display text-base italic leading-none tabular-nums ${
+                className={`relative z-10 font-display text-base italic leading-none tabular-nums lg:text-[15px] xl:text-base ${
                   isActive ? 'text-[#C5A072]' : 'text-stone-500'
                 }`}
               >
                 {item.number}
               </span>
               <span className="relative z-10 flex flex-col">
-                <span className="text-[11.5px] font-semibold uppercase tracking-[0.11em] leading-none">
+                <span className="text-[11.5px] font-semibold uppercase tracking-[0.11em] leading-none lg:text-[10.5px] lg:tracking-[0.06em] xl:text-[11.5px] xl:tracking-[0.11em]">
                   {item.label}
                 </span>
                 {item.subtitle ? (
@@ -165,7 +164,7 @@ export function FloatingRoomDock({
       <button
         type="button"
         onClick={() => selectIndex(safeIndex + 1)}
-        aria-label="Sonraki konsept oda"
+        aria-label="Sonraki showroom odası"
         className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/12 bg-white/5 text-stone-300 transition-colors hover:border-[#C5A072] hover:bg-white/10 hover:text-white cursor-pointer"
       >
         <ChevronRight className="h-4 w-4" />

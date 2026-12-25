@@ -70,6 +70,10 @@ export function isValidInspirationUrl(raw: string): boolean {
 }
 
 export function formatQuoteItemLine(item: SelectedQuoteItem): string {
+  if (item.roomNumber === 'KATALOG') {
+    const swatch = item.swatchName ? ` · Kartela/Doku: ${item.swatchName}` : ''
+    return `Katalog ${item.roomTitle} — ${item.name} (${item.dimensionsCm}${swatch})`
+  }
   const swatch = item.swatchName
     ? ` · Tercih: ${item.swatchName}${item.swatchMaterial ? ` (${item.swatchMaterial})` : ''}`
     : ' · Fotoğraftaki malzeme'

@@ -3,9 +3,10 @@ import { BrandLogo } from './BrandLogo'
 import { SITE_INFO } from '../data/siteData'
 
 const FOOTER_LINKS = [
-  { label: 'Konsept Odalar', href: '#odalar' },
+  { label: 'Showroom Odaları', href: '#odalar' },
+  { label: 'Katalog Koleksiyonu', href: '#katalog' },
   { label: 'Özel Üretim', href: '#ozel-uretim' },
-  { label: 'Atölye & Ustalık', href: '#hakkimizda' },
+  { label: 'Atölye & Ustalık', href: '#atolye' },
   { label: 'Google Yorumları', href: '#yorumlar' },
   { label: 'Galeri', href: '#galeri' },
   { label: 'İletişim & Harita', href: '#iletisim' },
@@ -17,13 +18,12 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <a href="#top" aria-label="Holz Concept Yukarı Çık">
+            <a href="#top" aria-label="HOLZ Yukarı Çık">
               <BrandLogo light showSubtitle size="lg" />
             </a>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-zinc-400">
-              Ankara Siteler’de sabit katalog sınırları olmadan; showroom’umuzdaki konsept oda
-              işçiliğini ve sizin hayalinizdeki tasarımları evinizin ölçüsüne göre sıfırdan
-              üretiyoruz.
+              Ankara Siteler’de showroom odalarımızı, katalog seçkimizi ve hayalinizdeki özel
+              tasarımları evinizin ölçüsüne göre sıfırdan üretiyoruz.
             </p>
             <div className="mt-6 flex items-center gap-3 text-[11px] font-medium tracking-[0.2em] uppercase text-[#C5A072]">
               <span className="h-[1px] w-7 bg-[#B58E63]" aria-hidden="true" />
@@ -99,15 +99,15 @@ export function Footer() {
         <div className="overflow-hidden border-b border-white/10 py-6 sm:py-8">
           <p
             aria-hidden="true"
-            className="select-none whitespace-nowrap text-center font-display text-[clamp(1.75rem,7vw,6.4rem)] font-medium leading-[0.9] tracking-[0.12em] uppercase text-white/[0.07]"
+            className="select-none whitespace-nowrap text-center font-display text-[clamp(2.25rem,8vw,6.8rem)] font-medium leading-[0.9] tracking-[0.22em] uppercase text-white/[0.07]"
           >
-            HOLZ CONCEPT
+            HOLZ
           </p>
         </div>
 
         <div className="mt-7 flex flex-col items-start justify-between gap-3 text-xs text-zinc-500 sm:flex-row sm:items-center">
-          <div>© {new Date().getFullYear()} Holz Concept. Tüm hakları saklıdır.</div>
-          <div>Mimarlık · Üretim · Proje · Tasarım — Ankara Siteler</div>
+          <div>© {new Date().getFullYear()} HOLZ. Tüm hakları saklıdır.</div>
+          <div>İç Mimari · Proje · Mobilya · Üretim — Ankara Siteler</div>
         </div>
       </div>
     </footer>

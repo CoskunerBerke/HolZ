@@ -84,15 +84,15 @@ export function AboutWorkshop() {
             />
 
             <p className="mt-7 max-w-xl text-base leading-relaxed text-zinc-600">
-              Holz Concept, Ankara Siteler Karacakaya Caddesi’ndeki showroom’unda sabit bir katalog
-              satmakla yetinmez. Sergilediğimiz konsept odalar, ustalık kalitemizin canlı birer
-              örneğidir; her yaşam alanının ölçüsüne, ışığına ve karakterine uygun parçaları kendi
-              atölyemizde sıfırdan üretiriz.
+              HOLZ, Ankara Siteler Karacakaya Caddesi’ndeki showroom’unda seçili koleksiyonlarını ve
+              özel showroom odalarını ustalık kalitesinin canlı birer örneği olarak sergiler; her
+              yaşam alanının ölçüsüne, ışığına ve karakterine uygun parçaları kendi atölyesinde
+              sıfırdan üretir.
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600">
-              Masif ceviz bazalı koltuklardan heykelsi yemek masalarına, Pinterest’ten getirdiğiniz
-              özel tasarım fikirlerinden duvar boyu TV sistemlerine kadar tüm üretim imalattan
-              doğrudan kontrol edilen malzeme standartlarıyla yürütülür.
+              Masif ceviz bazalı koltuklardan heykelsi yemek masalarına, paylaştığınız özel tasarım
+              referanslarından duvar boyu TV sistemlerine kadar tüm üretim imalattan doğrudan kontrol
+              edilen malzeme standartlarıyla yürütülür.
             </p>
 
             {/* Real Material Swatches */}
@@ -129,7 +129,6 @@ export function AboutWorkshop() {
                 tone="light"
                 maxTilt={8}
                 glare
-                cursorLabel="İNCELE"
                 className="border-black/15 bg-[#FBF9F5] p-4 sm:p-6"
               >
                 <Perspective3DLayer translateZ={24}>
@@ -156,7 +155,7 @@ export function AboutWorkshop() {
                       <motion.img
                         style={{ y: imgY }}
                         src="/rooms/room-02-alt2.webp"
-                        alt="Holz Concept Ankara Siteler showroom masif ahşap yemek masası ve mimari kitaplık 2.5K gerçek çekimi"
+                        alt="HOLZ Ankara Siteler showroom masif ahşap yemek masası ve mimari kitaplık 2.5K gerçek çekimi"
                         loading="lazy"
                         decoding="async"
                         className="absolute -top-[4%] left-0 block h-[108%] w-full object-cover object-[50%_58%]"

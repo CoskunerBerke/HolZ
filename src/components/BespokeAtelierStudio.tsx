@@ -33,7 +33,7 @@ import {
   TracingBeam,
 } from './effects'
 
-export interface BespokePinterestStudioProps {
+export interface BespokeAtelierStudioProps {
   onSendToContact: (prefillText: string, extra?: InquiryAttachmentPayload) => void
 }
 
@@ -47,9 +47,9 @@ interface BespokeStep {
 const BESPOKE_STEPS: ReadonlyArray<BespokeStep> = [
   {
     number: '01',
-    title: 'İlham & Pinterest Görseli',
+    title: 'İlham Görseli & Referans',
     description:
-      'Pinterest’te, mimari bir dergide veya Instagram’da beğendiğiniz tasarımı fotoğraf ya da bağlantı olarak bizimle paylaşın.',
+      'Mimari bir dergide, Instagram’da veya kendi arşivinize kaydettiğiniz tasarımı fotoğraf ya da referans bağlantısı olarak bizimle paylaşın.',
     detail: 'Görsel · Bağlantı · Eskiz',
   },
   {
@@ -92,13 +92,13 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStudioProps) {
+export function BespokeAtelierStudio({ onSendToContact }: BespokeAtelierStudioProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const previewUrlRef = useRef<string | null>(null)
   const confirmTimerRef = useRef<number | null>(null)
 
   const [roomType, setRoomType] = useState<RoomTypeOption>('Salon & Oturma')
-  const [pinterestUrl, setPinterestUrl] = useState('')
+  const [referenceUrl, setReferenceUrl] = useState('')
   const [dimensions, setDimensions] = useState('')
   const [notes, setNotes] = useState('')
   const [previewImage, setPreviewImage] = useState<{
@@ -177,19 +177,19 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
     setUploadError(null)
   }
 
-  const trimmedLink = pinterestUrl.trim()
+  const trimmedLink = referenceUrl.trim()
   const trimmedDims = dimensions.trim()
   const trimmedNotes = notes.trim()
 
   const composedInquiryText = useMemo(() => {
     const parts: string[] = [
-      `Merhaba Holz Concept, "${roomType}" için özel ölçü üretim teklifi almak istiyorum.`,
+      `Merhaba HOLZ, "${roomType}" için özel ölçü üretim teklifi almak istiyorum.`,
     ]
     if (trimmedDims) {
       parts.push(`Tahmini ölçü: ${trimmedDims}.`)
     }
     if (trimmedLink) {
-      parts.push(`İlham / Pinterest bağlantısı: ${trimmedLink}`)
+      parts.push(`Referans bağlantısı: ${trimmedLink}`)
     }
     if (previewImage) {
       parts.push(`Referans görsel hazır (${previewImage.name}).`)
@@ -202,11 +202,11 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
 
   const whatsappHref = useMemo(() => {
     const waLines: string[] = [
-      'Merhaba Holz Concept,',
+      'Merhaba HOLZ,',
       `Özel üretim talebi — Oda: ${roomType}`,
     ]
     if (trimmedDims) waLines.push(`Tahmini Ölçü: ${trimmedDims}`)
-    if (trimmedLink) waLines.push(`İlham / Pinterest Linki: ${trimmedLink}`)
+    if (trimmedLink) waLines.push(`Referans Bağlantısı: ${trimmedLink}`)
     if (previewImage) {
       waLines.push(
         `Referans Fotoğraf: "${previewImage.name}" (sohbetten hemen paylaşıyorum)`
@@ -219,14 +219,14 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
 
   const handleTransferToContact = () => {
     if (trimmedLink && !isValidInspirationUrl(trimmedLink)) {
-      setLinkError('Lütfen https:// ile başlayan geçerli bir Pinterest veya Instagram bağlantısı girin.')
+      setLinkError('Lütfen https:// ile başlayan geçerli bir tasarım bağlantısı girin.')
       return
     }
     setLinkError(null)
     onSendToContact(composedInquiryText, {
       referenceImageDataUrl: previewImage?.dataUrl || undefined,
       referenceImageName: previewImage?.name || undefined,
-      pinterestUrl: trimmedLink || undefined,
+      referenceUrl: trimmedLink || undefined,
       scrollToForm: true,
     })
     setSentToForm(true)
@@ -239,34 +239,33 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
   }
 
   return (
-    <section
-      className="scroll-mt-20 border-t border-white/10 bg-[#FBF9F5] text-[#1C1B19]"
-    >
-      {/* Üst Sahne: Aceternity ArchitecturalLamp — Koyu Obsidian Üstünde Genişleyen Sıcak Bronz Işık Konisi */}
+    <section className="scroll-mt-20 border-t border-white/10 bg-[#FBF9F5] text-[#1C1B19]">
+      {/* Üst Sahne: ArchitecturalLamp — Koyu Obsidian Üstünde Genişleyen Sıcak Bronz Işık Konisi */}
       <ArchitecturalLamp className="border-b border-white/10">
         <div className="mx-auto max-w-4xl text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[1px] w-8 bg-[#C5A072]" aria-hidden="true" />
             <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#C5A072]">
-              Özel Üretim · Pinterest’ten Atölyeye
+              Özel Üretim · Hayalden Atölyeye
             </span>
             <span className="h-[1px] w-8 bg-[#C5A072]" aria-hidden="true" />
           </div>
 
           <BlurRevealText
             as="h2"
-            text="Sadece Gördüklerinizle Sınırlı Değilsiniz."
+            text="Gördükleriniz Bir Başlangıçtır."
             className="mt-5 font-display text-4xl font-medium leading-[1.08] tracking-[-0.015em] text-[#F4F0EA] sm:text-5xl lg:text-[4rem]"
           />
 
           <p className="mt-3 font-display text-2xl italic leading-snug text-[#C5A072] sm:text-3xl lg:text-[2.1rem]">
-            Pinterest’ten beğenin, evinizin ölçüsüne göre sıfırdan üretelim.
+            İlham aldığınız tasarımı getirin, evinizin ölçüsüne göre sıfırdan üretelim.
           </p>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-stone-300 sm:text-[15px]">
-            Yukarıdaki konsept odalar yalnızca işçilik örneklerimizdir; sabit bir katalog
-            satmıyoruz. Hayalinizdeki koltuğu, yemek masasını, karyolayı ya da duvar ünitesini
-            bir görselle getirin — Ankara Siteler atölyemizde mekânınıza birebir uyarlayalım.
+            Showroom’umuzdaki seçili odalar ve katalog arşivimiz ustalık çizgimizin birer
+            yansımasıdır. Hayalinizdeki koltuğu, yemek masasını, karyolayı ya da duvar ünitesini
+            bir görsel veya bağlantıyla paylaşın — Ankara Siteler atölyemizde mekânınıza birebir
+            uyarlayalım.
           </p>
 
           <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.2em] text-stone-500">
@@ -275,10 +274,10 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
         </div>
       </ArchitecturalLamp>
 
-      {/* Alt Çalışma Alanı: Sol TracingBeam + Perspective3DCard | Sağ Parlak BorderBeam Pinterest Stüdyosu */}
+      {/* Alt Çalışma Alanı: Sol TracingBeam + Perspective3DCard | Sağ Parlak BorderBeam İlham Stüdyosu */}
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Sol Sütun (5): Aceternity TracingBeam Süreç + Perspective3DCard Atölye Vurgusu */}
+          {/* Sol Sütun (5): TracingBeam Süreç + Perspective3DCard Atölye Vurgusu */}
           <div className="space-y-8 lg:col-span-5">
             <div>
               <div className="mb-7 flex items-baseline justify-between gap-4">
@@ -315,12 +314,12 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
             </div>
 
             {/* Perspective3DCard — Gerçek Z-Derinlikli Özel İmalat Kartı */}
-            <Perspective3DCard tone="dark" maxTilt={9} cursorLabel="İNCELE" className="p-5 sm:p-6">
+            <Perspective3DCard tone="dark" maxTilt={9} className="p-5 sm:p-6">
               <Perspective3DLayer translateZ={20}>
                 <div className="relative h-0 w-full pb-[56.25%] overflow-hidden border border-white/10 bg-[#100F0E]">
                   <img
                     src="/rooms/room-01-alt2.webp"
-                    alt="Holz Concept Ankara Siteler showroom — kavisli krem bukle köşe kanepe ve siyah metal ceviz kitaplık özel üretimi"
+                    alt="HOLZ Ankara Siteler showroom — Giorno kavisli krem bukle köşe kanepe ve siyah metal ceviz kitaplık özel üretimi"
                     loading="lazy"
                     decoding="async"
                     className="absolute inset-0 block h-full w-full object-cover"
@@ -338,15 +337,15 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                   <span className="italic text-[#C5A072]">mekânınıza birebir form.</span>
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-stone-400">
-                  Beğendiğiniz bir Pinterest görselindeki koltuğun oturum derinliğini, ahşap
-                  kaidesini ve kumaş dokusunu odanızın milimetrik ölçüsüne göre yeniden
+                  Beğendiğiniz bir tasarım görselindeki koltuğun oturum derinliğini, ahşap
+                  bazasını ve kumaş dokusunu odanızın milimetrik ölçüsüne göre yeniden
                   projelendiriyoruz.
                 </p>
               </Perspective3DLayer>
             </Perspective3DCard>
           </div>
 
-          {/* Sağ Sütun (7): Parlak BorderBeam Çerçeveli İnteraktif Pinterest & Görsel Teklif Stüdyosu */}
+          {/* Sağ Sütun (7): Parlak BorderBeam Çerçeveli İnteraktif İlham & Görsel Teklif Stüdyosu */}
           <div className="lg:col-span-7 lg:sticky lg:top-24">
             <div className="relative border border-black/15 bg-[#F4F0EA] shadow-[0_24px_64px_rgba(16,15,14,0.1)]">
               <BorderBeam duration={5.5} colorFrom="#C5A072" colorTo="#F7E8CE" borderWidth={2} />
@@ -355,7 +354,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#100F0E] px-5 py-5 text-white sm:px-8">
                 <div>
                   <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#C5A072]">
-                    Pinterest / İlham Stüdyosu
+                    Özel Tasarım &amp; İlham Stüdyosu
                   </p>
                   <h3 className="mt-1 font-display text-2xl font-medium leading-tight text-white sm:text-[1.75rem]">
                     Görselinizi Paylaşın, Özel Teklif Hazırlayalım
@@ -374,7 +373,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                       htmlFor="bespoke-photo-input"
                       className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-800"
                     >
-                      01 · İlham Fotoğrafı (Opsiyonel)
+                      01 · İlham Görseli (Opsiyonel)
                     </label>
                     <span className="text-[11px] text-zinc-500">
                       Cihazınızda anlık önizlenir
@@ -431,7 +430,6 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                     <div
                       role="button"
                       tabIndex={0}
-                      data-cursor="YÜKLE"
                       onClick={() => fileInputRef.current?.click()}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -456,8 +454,7 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                         Beğendiğiniz mobilya veya oda fotoğrafını sürükleyin ya da seçin
                       </p>
                       <p className="mt-1 text-xs text-zinc-500">
-                        Pinterest ekran görüntüsü, dergi fotoğrafı veya mimari çizim (.jpg, .png,
-                        .webp)
+                        İlham görseli, dergi fotoğrafı veya mimari çizim (.jpg, .png, .webp)
                       </p>
                     </div>
                   )}
@@ -469,13 +466,13 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                   ) : null}
                 </div>
 
-                {/* 2. Pinterest / Instagram Linki */}
+                {/* 2. İlham Görseli / Referans Bağlantısı */}
                 <div>
                   <label
-                    htmlFor="bespoke-pinterest-link"
+                    htmlFor="bespoke-reference-link"
                     className="block text-xs font-semibold uppercase tracking-[0.14em] text-zinc-800"
                   >
-                    02 · Pinterest veya Instagram Bağlantısı (Opsiyonel)
+                    02 · İlham Görseli / Referans Bağlantısı (Opsiyonel)
                   </label>
                   <div className="relative mt-2">
                     <Link2
@@ -483,14 +480,14 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                       className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C6740]"
                     />
                     <input
-                      id="bespoke-pinterest-link"
+                      id="bespoke-reference-link"
                       type="url"
-                      value={pinterestUrl}
+                      value={referenceUrl}
                       onChange={(e) => {
-                        setPinterestUrl(e.target.value)
+                        setReferenceUrl(e.target.value)
                         if (linkError) setLinkError(null)
                       }}
-                      placeholder="https://tr.pinterest.com/pin/..."
+                      placeholder="https://... (ilham aldığınız tasarım bağlantısı)"
                       className="block w-full border border-stone-300 bg-white py-3 pl-10 pr-4 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-[#141413] focus:outline-none"
                     />
                   </div>
@@ -624,8 +621,8 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
                     >
                       {SITE_INFO.mobileDisplay}
                     </a>{' '}
-                    · Mimari ekibimiz paylaştığınız görsele göre ölçü ve özel üretim planını aynı gün
-                    iletir.
+                    · Mimari ekibimiz paylaştığınız görsele göre ölçü ve özel üretim planını aynı
+                    gün iletir.
                   </p>
                 </div>
               </div>
@@ -637,4 +634,4 @@ export function BespokePinterestStudio({ onSendToContact }: BespokePinterestStud
   )
 }
 
-export default BespokePinterestStudio
+export default BespokeAtelierStudio

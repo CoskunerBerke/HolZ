@@ -1,5 +1,5 @@
 /**
- * HolZ Concept — Gerçek Randevu, Özel Ölçü Teklif & Referans Fotoğraf Bildirim API'si
+ * HOLZ — Gerçek Randevu, Özel Ölçü Teklif & Referans Fotoğraf Bildirim API'si
  *
  * Özellikler:
  *  - Türkiye telefon numarası doğrulama (+90 normalizasyonu, geçersiz metin/kısa numara engeli)
@@ -135,7 +135,7 @@ async function deliverTelegram(lead, imageObj) {
   if (!token || !chatId) return false
 
   const lines = [
-    `<b>Yeni HolZ Concept Talebi · ${escapeHtml(lead.inquiryId)}</b>`,
+    `<b>Yeni HOLZ Talebi · ${escapeHtml(lead.inquiryId)}</b>`,
     `<b>Müşteri:</b> ${escapeHtml(lead.name)}`,
     `<b>Telefon:</b> ${escapeHtml(lead.phoneFormatted)} (${escapeHtml(lead.phoneE164)})`,
   ]
@@ -145,8 +145,8 @@ async function deliverTelegram(lead, imageObj) {
       lines.push(`• ${escapeHtml(item)}`)
     }
   }
-  if (lead.pinterestUrl) {
-    lines.push(`<b>İlham Linki:</b> ${escapeHtml(lead.pinterestUrl)}`)
+  if (lead.referenceUrl) {
+    lines.push(`<b>Referans Bağlantısı:</b> ${escapeHtml(lead.referenceUrl)}`)
   }
   if (lead.message) {
     lines.push(`<b>Not:</b> ${escapeHtml(lead.message)}`)
@@ -192,7 +192,7 @@ async function deliverResend(lead, imageObj) {
   const toEmail = String(process.env.LEAD_TO_EMAIL || '').trim()
   if (!apiKey || !toEmail) return false
   const fromEmail =
-    String(process.env.LEAD_FROM_EMAIL || '').trim() || 'HolZ Concept <onboarding@resend.dev>'
+    String(process.env.LEAD_FROM_EMAIL || '').trim() || 'HOLZ <onboarding@resend.dev>'
 
   const itemsHtml =
     lead.items.length > 0
@@ -202,14 +202,14 @@ async function deliverResend(lead, imageObj) {
   const payload = {
     from: fromEmail,
     to: toEmail.split(',').map((s) => s.trim()).filter(Boolean),
-    subject: `Yeni HolZ Concept Talebi [${lead.inquiryId}] — ${lead.name}`,
+    subject: `Yeni HOLZ Talebi [${lead.inquiryId}] — ${lead.name}`,
     html: `
       <h2>Yeni Showroom &amp; Özel Üretim Talebi (${escapeHtml(lead.inquiryId)})</h2>
       <p><strong>Ad Soyad:</strong> ${escapeHtml(lead.name)}</p>
       <p><strong>Telefon:</strong> ${escapeHtml(lead.phoneFormatted)} (${escapeHtml(lead.phoneE164)})</p>
       <p><strong>Seçilen Parçalar:</strong></p>
       ${itemsHtml}
-      ${lead.pinterestUrl ? `<p><strong>İlham Linki:</strong> ${escapeHtml(lead.pinterestUrl)}</p>` : ''}
+      ${lead.referenceUrl ? `<p><strong>Referans Bağlantısı:</strong> ${escapeHtml(lead.referenceUrl)}</p>` : ''}
       <p><strong>Mesaj / Ölçü Notu:</strong><br/>${escapeHtml(lead.message || '—').replace(/\n/g, '<br/>')}</p>
     `,
     ...(imageObj
@@ -315,7 +315,7 @@ export default async function handler(req, res) {
   }
 
   const message = String(body.message || '').trim().slice(0, 2500)
-  const pinterestUrl = sanitizeSafeHttpsUrl(body.pinterestUrl)
+  const referenceUrl = sanitizeSafeHttpsUrl(body.referenceUrl || body.pinterestUrl)
   const items = Array.isArray(body.items)
     ? body.items
         .map((x) => String(x || '').trim().slice(0, 220))
@@ -342,7 +342,7 @@ export default async function handler(req, res) {
     phoneE164: normalizedPhone.e164,
     phoneFormatted: normalizedPhone.formatted,
     items,
-    pinterestUrl,
+    referenceUrl,
     message,
   }
 

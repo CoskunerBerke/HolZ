@@ -184,7 +184,7 @@ export const PRODUCTS: Product[] = [
     name: 'Siena Üçlü Koltuk',
     tagline: 'Masif ceviz baza, kapitone oturum.',
     description:
-      'Tek parça masif ceviz alt kasa üzerinde üç ayrı kapitone minder, geniş kolçaklar ve hakiki espresso deri bel yastığıyla Holz Concept’in imza koltuğu.',
+      'Tek parça masif ceviz alt kasa üzerinde üç ayrı kapitone minder, geniş kolçaklar ve hakiki espresso deri bel yastığıyla HOLZ’un imza koltuğu.',
     dimensions: '250 × 100 × 75 cm · Mekâna özel ölçü üretilir',
     materials: 'Masif ceviz baza · Dokuma krem bukle · Hakiki espresso deri bel yastığı · Bronz ayak',
     specs: [
@@ -214,7 +214,7 @@ export const PRODUCTS: Product[] = [
     category: 'oturma',
     collection: 'Modüler Köşe',
     name: 'Modena Kavisli Köşe',
-    tagline: 'Organik kavisli form, masif ceviz kaide.',
+    tagline: 'Organik kavisli form, masif ceviz baza.',
     description:
       'Yumuşak yay formu, dokulu fildişi bukle döşemesi, gömme Amerikan ceviz bazası ve konyak deri kırlentleriyle geniş salonların mimari odak noktası.',
     dimensions: '380 × 165 × 76 cm · Modüler ölçüye uyarlanır',

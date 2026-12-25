@@ -6,10 +6,11 @@ import { SITE_INFO } from '../data/siteData'
 
 const HOLZ_NAV_LINKS = [
   { no: '01', label: 'Odalar', href: '#odalar', id: 'odalar' },
-  { no: '02', label: 'Özel Üretim', href: '#ozel-uretim', id: 'ozel-uretim' },
-  { no: '03', label: 'Atölye', href: '#hakkimizda', id: 'hakkimizda' },
-  { no: '04', label: 'Yorumlar', href: '#yorumlar', id: 'yorumlar' },
-  { no: '05', label: 'İletişim', href: '#iletisim', id: 'iletisim' },
+  { no: '02', label: 'Katalog', href: '#katalog', id: 'katalog' },
+  { no: '03', label: 'Özel Üretim', href: '#ozel-uretim', id: 'ozel-uretim' },
+  { no: '04', label: 'Atölye', href: '#atolye', id: 'atolye' },
+  { no: '05', label: 'Yorumlar', href: '#yorumlar', id: 'yorumlar' },
+  { no: '06', label: 'İletişim', href: '#iletisim', id: 'iletisim' },
 ] as const
 
 export function Navbar() {
@@ -40,7 +41,7 @@ export function Navbar() {
           }
         }
       },
-      { rootMargin: '-32% 0px -52% 0px', threshold: 0.05 }
+      { rootMargin: '-32% 0px -52% 0px', threshold: 0 }
     )
     sectionEls.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
@@ -74,11 +75,11 @@ export function Navbar() {
             : 'border-white/10 bg-zinc-950/35 backdrop-blur-xs'
         }`}
       >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 md:h-20 lg:px-8 2xl:max-w-[1560px]">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 md:h-[84px] lg:px-8 2xl:max-w-[1560px]">
         <a
           href="#top"
           className="shrink-0 whitespace-nowrap"
-          aria-label="Holz Concept Ana Sayfa"
+          aria-label="HOLZ Ana Sayfa"
           onClick={() => setMobileOpen(false)}
         >
           <span className="md:hidden">
@@ -92,7 +93,7 @@ export function Navbar() {
         <nav
           aria-label="Ana Menü"
           onMouseLeave={() => setHoveredId(null)}
-          className="hidden lg:flex items-center gap-7 xl:gap-9"
+          className="hidden lg:flex items-center gap-4 xl:gap-7 2xl:gap-9"
         >
           {HOLZ_NAV_LINKS.map((item) => {
             const isHighlighted = highlightedId === item.id
@@ -104,7 +105,7 @@ export function Navbar() {
                 onFocus={() => setHoveredId(item.id)}
                 onBlur={() => setHoveredId(null)}
                 onClick={() => setActiveId(item.id)}
-                className={`relative shrink-0 whitespace-nowrap py-2 text-[12px] font-medium tracking-[0.14em] uppercase transition-colors ${
+                className={`relative shrink-0 whitespace-nowrap py-2 text-[11px] font-medium tracking-[0.11em] uppercase transition-colors xl:text-[12px] xl:tracking-[0.14em] ${
                   isHighlighted
                     ? onDark
                       ? 'text-white'
@@ -130,10 +131,10 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        <div className="hidden md:flex items-center gap-2 xl:gap-3 shrink-0">
           <a
             href={SITE_INFO.phoneHref}
-            className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3 py-2.5 text-[13px] font-medium tabular-nums transition-colors hover:text-[#C5A072] ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2 py-2.5 text-[12.5px] font-medium tabular-nums transition-colors hover:text-[#C5A072] xl:gap-2 xl:px-3 xl:text-[13px] ${
               onDark ? 'text-white/95' : 'text-zinc-800'
             }`}
           >
@@ -142,7 +143,7 @@ export function Navbar() {
           </a>
           <a
             href="#iletisim"
-            className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap px-5 py-2.5 text-[12px] font-semibold tracking-[0.12em] uppercase transition-colors ${
+            className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap px-4 py-2.5 text-[11.5px] font-semibold tracking-[0.11em] uppercase transition-colors xl:px-5 xl:text-[12px] xl:tracking-[0.12em] ${
               onDark
                 ? 'bg-[#F4F0EA] text-[#141413] hover:bg-[#C5A072]'
                 : 'bg-[#141413] text-white hover:bg-[#8C6740]'
@@ -178,7 +179,7 @@ export function Navbar() {
           />
           <div
             id="holz-mobile-menu"
-            className="fixed left-0 right-0 top-[calc(4rem+env(safe-area-inset-top))] z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-black/10 bg-[#F4F0EA] px-5 py-5 shadow-2xl sm:px-6 md:top-[calc(5rem+env(safe-area-inset-top))] lg:hidden"
+            className="fixed left-0 right-0 top-[calc(4.5rem+env(safe-area-inset-top))] z-50 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-black/10 bg-[#F4F0EA] px-5 py-5 shadow-2xl sm:px-6 md:top-[calc(5.25rem+env(safe-area-inset-top))] lg:hidden"
           >
             <nav className="flex flex-col divide-y divide-black/10" aria-label="Mobil Menü">
               {HOLZ_NAV_LINKS.map((item) => (

@@ -79,7 +79,6 @@ export function BeforeAfterCurtain({
       aria-valuemin={5}
       aria-valuemax={95}
       aria-valuenow={Math.round(percent)}
-      data-cursor="SÜRÜKLE"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}

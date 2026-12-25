@@ -1,14 +1,20 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import {
   AlertCircle,
   ArrowUpRight,
+  Building2,
   CheckCircle2,
   Clock,
+  Compass,
   Image as ImageIcon,
   Loader2,
+  Map as MapIcon,
   MapPin,
+  Maximize2,
   MessageCircle,
   Phone,
+  Satellite,
   X,
 } from 'lucide-react'
 import { SITE_INFO } from '../data/siteData'
@@ -27,8 +33,8 @@ interface ContactSectionProps {
   onRemoveItem?: (id: string) => void
   attachedPhoto?: { name: string; dataUrl: string } | null
   onClearAttachedPhoto?: () => void
-  attachedPinterestUrl?: string
-  onClearPinterestUrl?: () => void
+  attachedReferenceUrl?: string
+  onClearReferenceUrl?: () => void
 }
 
 interface SubmitResultState {
@@ -45,8 +51,8 @@ export function ContactSection({
   onRemoveItem,
   attachedPhoto = null,
   onClearAttachedPhoto,
-  attachedPinterestUrl = '',
-  onClearPinterestUrl,
+  attachedReferenceUrl = '',
+  onClearReferenceUrl,
 }: ContactSectionProps) {
   const { ref, visible } = useScrollReveal<HTMLElement>()
   const [name, setName] = useState('')
@@ -56,6 +62,25 @@ export function ContactSection({
   const [formError, setFormError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [submitResult, setSubmitResult] = useState<SubmitResultState | null>(null)
+  const [mapMode, setMapMode] = useState<'satellite' | 'roadmap'>('satellite')
+  const [buildingLightboxOpen, setBuildingLightboxOpen] = useState(false)
+
+  useEffect(() => {
+    if (!buildingLightboxOpen || typeof document === 'undefined') return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setBuildingLightboxOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [buildingLightboxOpen])
 
   // Kullanıcının elle yazdığı metni ASLA ezme — yalnızca boşsa doldur veya yeni notu ekle
   useEffect(() => {
@@ -73,8 +98,8 @@ export function ContactSection({
   const buildCurrentWhatsAppUrl = (inquiryId?: string, formattedPhone?: string) => {
     const lines: string[] = [
       inquiryId
-        ? `Merhaba Holz Concept, özel üretim / randevu talebim (${inquiryId}):`
-        : 'Merhaba Holz Concept, özel üretim / showroom randevusu hakkında bilgi almak istiyorum.',
+        ? `Merhaba HOLZ, özel üretim / randevu talebim (${inquiryId}):`
+        : 'Merhaba HOLZ, özel üretim / showroom randevusu hakkında bilgi almak istiyorum.',
     ]
     if (name.trim()) lines.push(`Ad Soyad: ${name.trim()}`)
     if (formattedPhone || phone.trim()) lines.push(`Telefon: ${formattedPhone || phone.trim()}`)
@@ -85,8 +110,8 @@ export function ContactSection({
         lines.push(`${idx + 1}) ${formatQuoteItemLine(it)}`)
       })
     }
-    if (attachedPinterestUrl.trim()) {
-      lines.push(`İlham Linki: ${attachedPinterestUrl.trim()}`)
+    if (attachedReferenceUrl.trim()) {
+      lines.push(`İlham / Referans Bağlantısı: ${attachedReferenceUrl.trim()}`)
     }
     if (attachedPhoto) {
       lines.push(`Referans Fotoğraf: "${attachedPhoto.name}"`)
@@ -100,7 +125,7 @@ export function ContactSection({
   const directWhatsAppUrl = useMemo(
     () => buildCurrentWhatsAppUrl(),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [name, phone, message, selectedItems, attachedPhoto, attachedPinterestUrl]
+    [name, phone, message, selectedItems, attachedPhoto, attachedReferenceUrl]
   )
 
   const handleSubmit = async (e: FormEvent) => {
@@ -129,7 +154,7 @@ export function ContactSection({
           phone: phoneCheck.formatted,
           message: message.trim(),
           items: selectedItems.map(formatQuoteItemLine),
-          pinterestUrl: attachedPinterestUrl.trim(),
+          referenceUrl: attachedReferenceUrl.trim(),
           referenceImageDataUrl: attachedPhoto?.dataUrl || '',
           website: honeypot,
         }),
@@ -268,6 +293,15 @@ export function ContactSection({
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span>WhatsApp’tan Yaz</span>
               </a>
+              <a
+                href={SITE_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase text-zinc-700 underline underline-offset-4 hover:text-[#7A5632] transition-colors"
+              >
+                <span>Instagram · {SITE_INFO.instagramHandle}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
 
@@ -309,7 +343,9 @@ export function ContactSection({
                       >
                         <div className="min-w-0">
                           <p className="font-medium text-zinc-950">
-                            Oda {item.roomNumber} · {item.name}
+                            {item.roomNumber === 'KATALOG'
+                              ? `Katalog ${item.roomTitle} · ${item.name}`
+                              : `Oda ${item.roomNumber} · ${item.name}`}
                           </p>
                           <p className="mt-0.5 text-[11px] text-zinc-500">
                             {item.dimensionsCm}
@@ -332,8 +368,8 @@ export function ContactSection({
                 </div>
               )}
 
-              {/* Ekli Referans Fotoğraf / Pinterest Link Önizlemesi */}
-              {(attachedPhoto || attachedPinterestUrl) && !submitResult && (
+              {/* Ekli Referans Fotoğraf / İlham Bağlantısı Önizlemesi */}
+              {(attachedPhoto || attachedReferenceUrl) && !submitResult && (
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-stone-300 bg-white px-4 py-3 text-xs">
                   <div className="flex min-w-0 items-center gap-3">
                     {attachedPhoto ? (
@@ -355,8 +391,8 @@ export function ContactSection({
                       </>
                     ) : (
                       <p className="truncate text-zinc-700">
-                        <span className="font-semibold text-zinc-900">İlham Linki:</span>{' '}
-                        {attachedPinterestUrl}
+                        <span className="font-semibold text-zinc-900">Referans Bağlantısı:</span>{' '}
+                        {attachedReferenceUrl}
                       </p>
                     )}
                   </div>
@@ -370,13 +406,13 @@ export function ContactSection({
                         Görseli Kaldır
                       </button>
                     )}
-                    {attachedPinterestUrl && onClearPinterestUrl && (
+                    {attachedReferenceUrl && onClearReferenceUrl && (
                       <button
                         type="button"
-                        onClick={onClearPinterestUrl}
+                        onClick={onClearReferenceUrl}
                         className="text-[11px] font-medium text-zinc-500 underline hover:text-zinc-950 cursor-pointer"
                       >
-                        Linki Kaldır
+                        Bağlantıyı Kaldır
                       </button>
                     )}
                   </div>
@@ -397,7 +433,7 @@ export function ContactSection({
                         </h4>
                         <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
                           Teşekkürler <span className="font-medium text-zinc-900">{name}</span>.
-                          Holz Concept ekibimiz{' '}
+                          HOLZ ekibimiz{' '}
                           <span className="font-medium text-zinc-900 tabular-nums">{phone}</span>{' '}
                           numarası üzerinden dönüş yapacaktır.
                           {submitResult.photoDelivered
@@ -574,29 +610,203 @@ export function ContactSection({
           </div>
         </div>
 
-        {/* Embedded Google Map */}
-        <div className="mt-14 border border-stone-200 bg-stone-50">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-[#FAF9F6] px-5 py-3.5 text-xs">
-            <span className="font-medium text-zinc-800">{SITE_INFO.addressFull}</span>
-            <a
-              href={SITE_INFO.mapsDirectionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold tracking-[0.12em] uppercase text-[#7A5632] hover:text-zinc-950 whitespace-nowrap"
-            >
-              <span>Haritada Aç</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+        {/* Ankara Siteler Showroom Building Exterior Photo (Exact 3:2 Unobstructed) + Interactive Satellite/Map View */}
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Real HOLZ Showroom Building Architectural Card */}
+          <div className="flex flex-col justify-between border border-black/15 bg-[#100F0E] text-white lg:col-span-6">
+            <div>
+              <button
+                type="button"
+                onClick={() => setBuildingLightboxOpen(true)}
+                aria-label="HOLZ Ankara Siteler Showroom binası fotoğrafını tam ekran incele"
+                className="group relative block w-full cursor-pointer overflow-hidden bg-[#181614] p-0 text-left"
+              >
+                <div className="relative h-0 w-full pb-[66.6667%] overflow-hidden bg-[#181614]">
+                  <img
+                    src="/showroom-building-960w.webp"
+                    srcSet="/showroom-building-960w.webp 960w, /showroom-building.webp 1248w"
+                    sizes="(max-width: 1024px) 100vw, 640px"
+                    width={1248}
+                    height={832}
+                    alt="HOLZ Ankara Siteler Showroom Binası — Altınpark, Karacakaya Cd. No:174"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 block h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  />
+                  <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center border border-white/30 bg-[#100F0E]/75 text-white backdrop-blur-xs transition-colors group-hover:border-[#C5A072] group-hover:bg-[#C5A072] group-hover:text-[#100F0E]">
+                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </button>
+
+              <div className="p-6">
+                <div className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#C5A072]">
+                  <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Altınpark · Karacakaya Caddesi No:174</span>
+                </div>
+                <h3 className="mt-2 font-display text-2xl font-medium leading-snug text-white sm:text-3xl">
+                  HOLZ Ankara Siteler Showroom Binası
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-stone-300">
+                  Showroom binamız Karacakaya Caddesi ana cephesindedir; tüm koleksiyonlarımızı ve
+                  Kastamonu Entegre kartelalarını yerinde incelemek için sizi bekliyoruz.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 border-t border-white/10 p-6 pt-4">
+              <a
+                href={SITE_INFO.mapsStreetViewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap border border-[#C5A072] bg-[#C5A072] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#141413] transition-colors hover:bg-[#D8B88A]"
+              >
+                <Compass className="h-3.5 w-3.5 shrink-0" />
+                <span>Sokak Görünümü / Binayı Gör</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+              </a>
+              <a
+                href={SITE_INFO.mapsDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap border border-white/25 bg-white/5 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-[#C5A072]"
+              >
+                <span>Yol Tarifi</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
+              </a>
+            </div>
           </div>
-          <iframe
-            title="Holz Concept Ankara Siteler Konum Haritası"
-            src={SITE_INFO.mapsEmbedUrl}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="block h-[340px] w-full border-0 sm:h-[420px]"
-          />
+
+          {/* Interactive Google Map with Satellite Building Close-Up & Street Map Toggle */}
+          <div className="flex flex-col border border-stone-200 bg-stone-50 lg:col-span-6">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-stone-200 bg-[#FAF9F6] px-4 py-3 text-xs sm:px-5">
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Harita görünümü seçimi">
+                <button
+                  type="button"
+                  onClick={() => setMapMode('satellite')}
+                  aria-pressed={mapMode === 'satellite'}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors sm:px-3 sm:text-[10.5px] sm:tracking-[0.12em] ${
+                    mapMode === 'satellite'
+                      ? 'border-[#141413] bg-[#141413] text-white'
+                      : 'border-stone-300 bg-white text-zinc-700 hover:border-zinc-950'
+                  }`}
+                >
+                  <Satellite className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
+                  <span>Uydu / Bina Görünümü</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMapMode('roadmap')}
+                  aria-pressed={mapMode === 'roadmap'}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors sm:px-3 sm:text-[10.5px] sm:tracking-[0.12em] ${
+                    mapMode === 'roadmap'
+                      ? 'border-[#141413] bg-[#141413] text-white'
+                      : 'border-stone-300 bg-white text-zinc-700 hover:border-zinc-950'
+                  }`}
+                >
+                  <MapIcon className="h-3.5 w-3.5 shrink-0 text-[#8C6740]" />
+                  <span>Harita Görünümü</span>
+                </button>
+              </div>
+
+              <a
+                href={SITE_INFO.mapsStreetViewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold tracking-[0.12em] uppercase text-[#7A5632] hover:text-zinc-950 whitespace-nowrap"
+              >
+                <span>Sokak Görünümü</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+            <iframe
+              key={mapMode}
+              title="HOLZ Ankara Siteler Showroom Binası ve Konum Haritası"
+              src={
+                mapMode === 'satellite'
+                  ? SITE_INFO.mapsSatelliteEmbedUrl
+                  : SITE_INFO.mapsEmbedUrl
+              }
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="block min-h-[360px] w-full flex-1 border-0 sm:min-h-[450px]"
+            />
+          </div>
         </div>
       </div>
+
+      {/* Fullscreen Showroom Building Photo Lightbox */}
+      {buildingLightboxOpen && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="HOLZ Ankara Siteler Showroom Binası — Tam Ekran"
+              onClick={() => setBuildingLightboxOpen(false)}
+              className="h-dvh-safe fixed inset-0 z-[120] flex flex-col justify-between overflow-hidden bg-[#090807]/96 text-white backdrop-blur-xl"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#0D0C0B]/92 px-5 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-7 sm:py-4"
+              >
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C5A072]">
+                    HOLZ SHOWROOM BİNASI
+                  </p>
+                  <h3 className="mt-0.5 truncate font-display text-lg font-medium text-white sm:text-2xl">
+                    {SITE_INFO.addressFull}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setBuildingLightboxOpen(false)}
+                  aria-label="Showroom binası fotoğrafını kapat"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-2 border border-white/20 bg-white/5 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white transition-colors hover:border-[#C5A072] hover:bg-[#C5A072] hover:text-[#100F0E]"
+                >
+                  <X className="h-4 w-4 shrink-0" />
+                  <span className="hidden sm:inline">Kapat</span>
+                </button>
+              </div>
+              <div className="flex min-h-0 flex-1 items-center justify-center p-4 sm:p-8">
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="border border-white/15 bg-[#0D0C0B] p-2 shadow-[0_32px_100px_rgba(0,0,0,0.8)]"
+                >
+                  <img
+                    src="/showroom-building.webp"
+                    alt="HOLZ Ankara Siteler Showroom Binası — Altınpark, Karacakaya Cd. No:174"
+                    className="lightbox-img-bounds block w-auto max-w-[calc(100vw-2rem)] object-contain select-none sm:max-w-[min(88vw,1440px)]"
+                  />
+                </div>
+              </div>
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0D0C0B]/95 px-5 pt-3 pb-[max(0.85rem,env(safe-area-inset-bottom))] sm:px-7 sm:py-4"
+              >
+                <span className="text-xs text-stone-300">{SITE_INFO.workingHoursWeekday}</span>
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={SITE_INFO.phoneHref}
+                    className="inline-flex items-center gap-2 whitespace-nowrap border border-[#C5A072] bg-[#C5A072] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#141413] hover:bg-[#D8B88A]"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0" />
+                    <span>Bayiyi Ara · {SITE_INFO.phoneCompact}</span>
+                  </a>
+                  <a
+                    href={SITE_INFO.mapsDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white hover:border-[#C5A072]"
+                  >
+                    <span>Yol Tarifi</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
+                  </a>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </section>
   )
 }

@@ -88,8 +88,8 @@ export const DEMO_ROOMS: DemoRoom[] = [
   {
     id: 'room-01',
     number: '01',
-    shortTitle: 'Bukle Lounge',
-    title: 'Organik Krem Bukle & Bronz Lounge',
+    shortTitle: 'Giorno',
+    title: 'Giorno',
     subtitle: 'Yumuşak kavisli modüler oturma grubu, füme cam sehpalar ve siyah metal mimari bölücü',
     styleTag: 'Organik Modern',
     atmosphere:
@@ -105,13 +105,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r1-kose-kanepe',
         code: '01',
-        name: 'Kavisli Modüler Bukle Kanepe',
+        name: 'Giorno Köşe Koltuk',
         category: 'Oturma Grubu',
         xPct: 59,
         yPct: 59,
         zoomScale: 2.1,
         dimensionsCm: '340 × 115 × 78 cm',
-        materials: 'Ekru dokulu bukle kumaş, yuvarlatılmış masif ceviz kaide, doğal keten kırlentler',
+        materials: 'Ekru dokulu bukle kumaş, yuvarlatılmış masif ceviz baza, doğal keten kırlentler',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
         swatches: UPHOLSTERY_CREAM_SWATCHES,
@@ -119,7 +119,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r1-ada-puf',
         code: '02',
-        name: 'Çift Yönlü Modüler Dinlenme Adası',
+        name: 'Giorno Dinlenme Adası',
         category: 'Oturma Grubu',
         xPct: 72,
         yPct: 83,
@@ -133,7 +133,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r1-sehpa-seti',
         code: '03',
-        name: 'Füme Cam & Deri Kaide Orta Sehpa Seti',
+        name: 'Giorno Orta Sehpa',
         category: 'Orta Sehpa',
         xPct: 20,
         yPct: 76,
@@ -152,7 +152,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r1-kitaplik',
         code: '04',
-        name: 'Siyah Metal & Ceviz Mimari Bölücü Kitaplık',
+        name: 'Giorno Kitaplık & Bölücü',
         category: 'Kitaplık & Bölücü',
         xPct: 75,
         yPct: 30,
@@ -166,7 +166,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r1-avize',
         code: '05',
-        name: 'Bronz Halkalı Cam Küre Sarkıt Avize',
+        name: 'Giorno Aydınlatma',
         category: 'Aydınlatma',
         xPct: 46,
         yPct: 10,
@@ -182,12 +182,12 @@ export const DEMO_ROOMS: DemoRoom[] = [
   {
     id: 'room-02',
     number: '02',
-    shortTitle: 'Vizon & Ceviz',
-    title: 'Vizon & Ceviz Çıtalı Mimari Salon',
+    shortTitle: 'Moncloud',
+    title: 'Moncloud',
     subtitle: 'Karşılıklı vizon nubuk kanepeler, çapraz metal-ceviz orta sehpa ve açılı ahşap duvar paneli',
     styleTag: 'Mimari Monokrom',
     atmosphere:
-      'Açılı masif ceviz seperatör duvar önünde sakin vizon-adaçayı tonları ve net geometrik metal çizgileri bir araya getiren özel üretim konsepti.',
+      'Açılı masif ceviz seperatör duvar önünde sakin vizon-adaçayı tonları ve net geometrik metal çizgileri bir araya getiren özel üretim salon kurgusu.',
     areaEstimate: '32 – 42 m² salonlar için örnek yerleşim',
     mainImage: '/rooms/room-02-main.webp',
     angles: [
@@ -199,7 +199,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r2-sol-kanepe',
         code: '01',
-        name: 'Vizon Nubuk 3’lü Kanat Kollu Kanepe',
+        name: 'Moncloud 3’lü Koltuk',
         category: 'Oturma Grubu',
         xPct: 23,
         yPct: 61,
@@ -214,7 +214,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r2-sag-kanepe',
         code: '02',
-        name: 'Geniş Formlu Vizon Oturma Kanepesi',
+        name: 'Moncloud Oturma Kanepesi',
         category: 'Oturma Grubu',
         xPct: 76,
         yPct: 65,
@@ -229,7 +229,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r2-orta-sehpa',
         code: '03',
-        name: 'Çapraz Metal Ayaklı Ceviz Orta Sehpa',
+        name: 'Moncloud Orta Sehpa',
         category: 'Orta Sehpa',
         xPct: 49,
         yPct: 78,
@@ -243,7 +243,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r2-ahsap-panel',
         code: '04',
-        name: 'Asimetrik Masif Ceviz Duvar Seperatörü',
+        name: 'Moncloud Duvar Paneli',
         category: 'Mimari Duvar & Panel',
         xPct: 81,
         yPct: 27,
@@ -259,8 +259,8 @@ export const DEMO_ROOMS: DemoRoom[] = [
   {
     id: 'room-03',
     number: '03',
-    shortTitle: 'Konyak & Antrasit',
-    title: 'Konyak Deri & Antrasit Yaşam Alanı',
+    shortTitle: 'Gusto',
+    title: 'Gusto',
     subtitle: 'Konyak deri kanatlı koltuk, oval siyah yemek masası, kademeli sehpa ve tam duvar TV ünitesi',
     styleTag: 'Çağdaş Lüks',
     atmosphere:
@@ -276,7 +276,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r3-konyak-kanepe',
         code: '01',
-        name: 'Konyak Deri Kolçaklı Keten Kanepe',
+        name: 'Gusto Koltuk Takımı',
         category: 'Oturma Grubu',
         xPct: 24,
         yPct: 82,
@@ -295,7 +295,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r3-katmanli-sehpa',
         code: '02',
-        name: 'Kademeli Antrasit & Ceviz Orta Sehpa',
+        name: 'Gusto Orta Sehpa',
         category: 'Orta Sehpa',
         xPct: 57,
         yPct: 71,
@@ -309,7 +309,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r3-yemek-takimi',
         code: '03',
-        name: 'Oval Füme Meşe Yemek Masası & Sandalyeler',
+        name: 'Gusto Yemek Odası',
         category: 'Yemek Odası',
         xPct: 31,
         yPct: 56,
@@ -323,7 +323,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r3-tv-unitesi',
         code: '04',
-        name: 'Yivli Duvar Panelli TV & Vitrin Ünitesi',
+        name: 'Gusto TV Ünitesi',
         category: 'TV Ünitesi',
         xPct: 73,
         yPct: 42,
@@ -337,7 +337,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r3-avize',
         code: '05',
-        name: 'Kristal Dokulu Çoklu Cam Sarkıt Avize',
+        name: 'Gusto Aydınlatma',
         category: 'Aydınlatma',
         xPct: 55,
         yPct: 14,
@@ -353,12 +353,12 @@ export const DEMO_ROOMS: DemoRoom[] = [
   {
     id: 'room-04',
     number: '04',
-    shortTitle: 'Taba & Traverten',
-    title: 'Taba & Ekru Kavisli Salon & Yemek',
+    shortTitle: 'Gogan',
+    title: 'Gogan',
     subtitle: 'Taba organik kanepe, yuvarlatılmış krem yemek masası, ikili pirinç sehpa ve modüler TV duvarı',
     styleTag: 'Sıcak Akdeniz Modern',
     atmosphere:
-      'Toprak tonlu taba bukle oturma grubuyla krem lake-ceviz yemek takımını sıcak traverten dokular etrafında buluşturan konsept oda.',
+      'Toprak tonlu taba bukle oturma grubuyla krem lake-ceviz yemek takımını sıcak traverten dokular etrafında buluşturan showroom odası.',
     areaEstimate: '38 – 48 m² salon + yemek alanları',
     mainImage: '/rooms/room-04-main.webp',
     angles: [
@@ -370,7 +370,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r4-taba-kanepe',
         code: '01',
-        name: 'Organik Kavisli Taba Bukle Kanepe',
+        name: 'Gogan Koltuk Takımı',
         category: 'Oturma Grubu',
         xPct: 9,
         yPct: 86,
@@ -384,7 +384,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r4-yemek-masasi',
         code: '02',
-        name: 'Yuvarlatılmış Krem Yemek Masası & Sandalyeler',
+        name: 'Gogan Yemek Odası',
         category: 'Yemek Odası',
         xPct: 29,
         yPct: 60,
@@ -398,7 +398,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r4-sehpa-ikili',
         code: '03',
-        name: 'İkili Pirinç & Krem Lake Orta Sehpa',
+        name: 'Gogan Orta Sehpa',
         category: 'Orta Sehpa',
         xPct: 50,
         yPct: 72,
@@ -412,7 +412,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r4-tv-konsol',
         code: '04',
-        name: 'Modüler Krem Lake TV Ünitesi & Duvar Kitaplığı',
+        name: 'Gogan TV Ünitesi',
         category: 'TV Ünitesi',
         xPct: 74,
         yPct: 67,
@@ -426,7 +426,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r4-avize',
         code: '05',
-        name: 'Geometrik Bakır Altıgen Sarkıt Avize',
+        name: 'Gogan Aydınlatma',
         category: 'Aydınlatma',
         xPct: 46,
         yPct: 19,
@@ -442,8 +442,8 @@ export const DEMO_ROOMS: DemoRoom[] = [
   {
     id: 'room-05',
     number: '05',
-    shortTitle: 'Master Süit',
-    title: 'Antrasit & Bronz Master Yatak Odası',
+    shortTitle: 'Rocci Yatak Odası',
+    title: 'Rocci Yatak Odası',
     subtitle: 'Dikey dilimli kadife başlıklı karyola, kemer aynalı yivli makyaj ünitesi ve füme cam dolap',
     styleTag: 'Butik Otel Süit',
     atmosphere:
@@ -459,7 +459,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r5-karyola',
         code: '01',
-        name: 'Dikey Dilimli Kadife Başlıklı Master Karyola',
+        name: 'Rocci Karyola & Başlık',
         category: 'Yatak & Başlık',
         xPct: 82,
         yPct: 72,
@@ -473,7 +473,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r5-makyaj-masasi',
         code: '02',
-        name: 'Yivli Kemer Aynalı Makyaj Masası & Şifonyer',
+        name: 'Rocci Makyaj Masası',
         category: 'Makyaj & Depolama',
         xPct: 42,
         yPct: 60,
@@ -487,7 +487,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r5-berjer',
         code: '03',
-        name: 'Kapitone Deri Master Dinlenme Berjeri',
+        name: 'Rocci Berjer',
         category: 'Berjer',
         xPct: 22,
         yPct: 66,
@@ -502,7 +502,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r5-sehpa',
         code: '04',
-        name: 'Traverten Tablalı Siyah Silindir Sehpa',
+        name: 'Rocci Orta Sehpa',
         category: 'Orta Sehpa',
         xPct: 49,
         yPct: 88,
@@ -517,7 +517,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r5-avize',
         code: '05',
-        name: 'Rose-Bronz Geometrik Master Avize',
+        name: 'Rocci Yatak Odası Aydınlatma',
         category: 'Aydınlatma',
         xPct: 69,
         yPct: 16,
@@ -534,8 +534,8 @@ export const DEMO_ROOMS: DemoRoom[] = [
   {
     id: 'room-06',
     number: '06',
-    shortTitle: 'Zümrüt & Mermer',
-    title: 'Zümrüt & Mermer Şömineli Salon',
+    shortTitle: 'Rocci Takım',
+    title: 'Rocci Takım',
     subtitle: 'Calacatta mermer şömineli TV duvarı, sütunlu ceviz kitaplıklar ve zümrüt kadife köşe kanepe',
     styleTag: 'Klasik Çağdaş',
     atmosphere:
@@ -551,7 +551,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r6-tv-somine',
         code: '01',
-        name: 'Calacatta Mermer TV & Şömine Duvar Ünitesi',
+        name: 'Rocci TV & Şömine Ünitesi',
         category: 'TV & Şömine Ünitesi',
         xPct: 41,
         yPct: 43,
@@ -570,7 +570,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r6-ceviz-kitaplik',
         code: '02',
-        name: 'Yuvarlak Sütunlu Masif Ceviz Kitaplık',
+        name: 'Rocci Kitaplık',
         category: 'Kitaplık & Vitrin',
         xPct: 17,
         yPct: 48,
@@ -584,7 +584,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r6-zumrut-kanepe',
         code: '03',
-        name: 'Zümrüt Yeşili Kavisli Kadife Köşe Kanepe',
+        name: 'Rocci Köşe Koltuk',
         category: 'Oturma Grubu',
         xPct: 80,
         yPct: 66,
@@ -603,7 +603,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r6-sehpa-ikili',
         code: '04',
-        name: 'İkili Sanatsal Cam & Silindir Kaide Sehpa',
+        name: 'Rocci Orta Sehpa',
         category: 'Orta Sehpa',
         xPct: 53,
         yPct: 79,
@@ -622,7 +622,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r6-avize',
         code: '05',
-        name: 'Siyah Abajurlu Krom Çok Kollu Avize',
+        name: 'Rocci Aydınlatma',
         category: 'Aydınlatma',
         xPct: 72,
         yPct: 20,
@@ -638,16 +638,16 @@ export const DEMO_ROOMS: DemoRoom[] = [
   {
     id: 'room-07',
     number: '07',
-    shortTitle: 'Ceviz Kaide',
-    title: 'Krem & Antrasit Ceviz Kaide Salon',
-    subtitle: 'Kesintisiz masif ceviz kaideli çift tonlu kanepeler, organik ceviz sehpa ve filigre sarkıtlar',
+    shortTitle: 'Suma',
+    title: 'Suma',
+    subtitle: 'Kesintisiz masif ceviz bazalı çift tonlu kanepeler, organik ceviz sehpa ve filigre sarkıtlar',
     styleTag: 'Modern Ceviz',
     atmosphere:
       'Krem ve antrasit kadifeyi tek parça doğal ceviz baza çizgisiyle birleştiren; heykelsi ceviz sehpa ve lazer kesim filigre sarkıtlarla tamamlanan galeri odası.',
     areaEstimate: '34 – 44 m² salonlar için örnek yerleşim',
     mainImage: '/rooms/room-07-main.webp',
     angles: [
-      { id: 'r7-main', label: 'Ana Açı', caption: 'Kesintisiz ceviz kaideli krem & antrasit kanepeler, ceviz sehpa ve filigre avize', image: '/rooms/room-07-main.webp' },
+      { id: 'r7-main', label: 'Ana Açı', caption: 'Kesintisiz ceviz bazalı krem & antrasit kanepeler, ceviz sehpa ve filigre avize', image: '/rooms/room-07-main.webp' },
       { id: 'r7-alt1', label: 'Antrasit Kanepe & Pirinç', caption: 'Antrasit kadife kanepe, kahve deri bel yastığı ve pirinç çerçeveli aynalar', image: '/rooms/room-07-alt1.webp' },
       { id: 'r7-alt2', label: 'Geniş Kompozisyon', caption: 'Çift tonlu oturma grubu, elmas form filigre sarkıtlar ve botanik fon', image: '/rooms/room-07-alt2.webp' },
     ],
@@ -655,13 +655,13 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r7-krem-kanepe',
         code: '01',
-        name: 'Masif Ceviz Kaideli Krem Kadife Kanepe',
+        name: 'Suma Krem Koltuk',
         category: 'Oturma Grubu',
         xPct: 31,
         yPct: 81,
         zoomScale: 2.1,
         dimensionsCm: '260 × 100 × 80 cm',
-        materials: 'Krem ipek kadife döşeme, kesintisiz masif ceviz alt kaide, koyu kahve deri bel yastığı',
+        materials: 'Krem ipek kadife döşeme, kesintisiz masif ceviz alt baza, koyu kahve deri bel yastığı',
         leadTime: '25–35 iş günü',
         note: BESPOKE_NOTE,
         swatches: UPHOLSTERY_CREAM_SWATCHES,
@@ -669,7 +669,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r7-antrasit-kanepe',
         code: '02',
-        name: 'Masif Ceviz Kaideli Antrasit 3’lü Kanepe',
+        name: 'Suma Antrasit Koltuk',
         category: 'Oturma Grubu',
         xPct: 84,
         yPct: 78,
@@ -683,7 +683,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r7-ceviz-sehpa',
         code: '03',
-        name: 'Organik Formlu Masif Ceviz Orta Sehpa Takımı',
+        name: 'Suma Orta Sehpa',
         category: 'Orta Sehpa',
         xPct: 61,
         yPct: 92,
@@ -697,7 +697,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
       {
         id: 'r7-elmas-avize',
         code: '04',
-        name: 'Elmas Formlu Filigre Metal Sarkıt Avize',
+        name: 'Suma Aydınlatma',
         category: 'Aydınlatma',
         xPct: 67,
         yPct: 30,

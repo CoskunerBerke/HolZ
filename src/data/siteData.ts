@@ -2,8 +2,8 @@ export * from './products'
 import type { PillarItem, ReviewItem } from './products'
 
 export const SITE_INFO = {
-  brand: 'HOLZ CONCEPT',
-  tagline: 'Mimarlık · Üretim · Proje · Tasarım',
+  brand: 'HOLZ',
+  tagline: 'İç Mimari · Proje · Mobilya · Üretim',
   phoneDisplay: '(0312) 350 00 58',
   phoneCompact: '0312 350 00 58',
   phoneHref: 'tel:+903123500058',
@@ -11,7 +11,7 @@ export const SITE_INFO = {
   mobileHref: 'tel:+905326780827',
   whatsappNumber: '905326780827',
   whatsappHref:
-    'https://wa.me/905326780827?text=Merhaba%20Holz%20Concept%2C%20%C3%B6zel%20%C3%B6l%C3%A7%C3%BC%20mobilya%20%C3%BCretimi%20ve%20showroom%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.',
+    'https://wa.me/905326780827?text=Merhaba%20HOLZ%2C%20%C3%B6zel%20%C3%B6l%C3%A7%C3%BC%20mobilya%20%C3%BCretimi%20ve%20showroom%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.',
   instagramHandle: '@holzmobilya',
   instagramUrl: 'https://www.instagram.com/holzmobilya/',
   instagramReelsUrl: 'https://www.instagram.com/holzmobilya/reels/',
@@ -22,9 +22,13 @@ export const SITE_INFO = {
   googleRating: '4.8',
   googleReviewCount: 29,
   googleMapsUrl:
-    'https://www.google.com/maps/place/HOLZ/@39.9573779,32.8858599,15z/data=!4m13!1m3!2m2!1sHolz+Concept!6e6!3m8!1s0x14d34df12923750b:0x5bbae07d3c9c8720!8m2!3d39.9559305!4d32.9055805!9m1!1b1!15sCgxIb2x6IENvbmNlcHRaDiIMaG9seiBjb25jZXB0kgEQaG9tZV9nb29kc19zdG9yZeABAA!16s%2Fg%2F11g6nz1prd',
+    'https://www.google.com/maps/place/HOLZ/@39.9559305,32.9055805,17z/data=!3m1!4b1!4m6!3m5!1s0x14d34df12923750b:0x5bbae07d3c9c8720!8m2!3d39.9559305!4d32.9055805!16s%2Fg%2F11g6nz1prd',
   mapsEmbedUrl:
     'https://maps.google.com/maps?q=39.9559305,32.9055805&hl=tr&z=16&output=embed',
+  mapsSatelliteEmbedUrl:
+    'https://maps.google.com/maps?q=39.9559305,32.9055805&hl=tr&t=k&z=19&output=embed',
+  mapsStreetViewUrl:
+    'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=39.9559305,32.9055805',
   mapsDirectionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=39.9559305,32.9055805',
 } as const
@@ -107,14 +111,7 @@ export const GOOGLE_REVIEWS: ReviewItem[] = [
     author: 'H S',
     rating: 5,
     date: 'Google Haritalar · 8 yıl önce',
-    text: 'Holz Concept “Luxury Modern tarzda Kaliteye ulaşabileceğiniz, hayallerinizi evinize kuracak Ankara’daki adresiniz”',
-  },
-  {
-    id: 'gm-9',
-    author: 'yılmaz iloğlu',
-    rating: 5,
-    date: 'Google Haritalar · 7 yıl önce',
-    text: 'urun konsepti ve calisma sekli cok iyi. teslimattaki hizlari takdire şayan',
+    text: 'HOLZ “Luxury Modern tarzda Kaliteye ulaşabileceğiniz, hayallerinizi evinize kuracak Ankara’daki adresiniz”',
   },
   {
     id: 'gm-10',

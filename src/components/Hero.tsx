@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { SITE_INFO } from '../data/siteData'
 import { DEMO_ROOMS } from '../data/rooms'
 import { getRoomImageSrcSet, getRoomImageVariant } from '../lib/roomImages'
 import type { CinemaMotionKind } from '../data/products'
@@ -86,7 +85,7 @@ export function Hero({ onSelectRoom }: HeroProps) {
     <section
       id="top"
       ref={sectionRef}
-      aria-label="Holz Concept"
+      aria-label="HOLZ"
       className="min-h-svh-safe relative isolate flex flex-col justify-between overflow-hidden bg-[#100F0E] text-white"
     >
       {/* Full-bleed Native GPU Compositor Cinema Film across all 7 authentic showroom rooms + scroll depth parallax */}
@@ -150,7 +149,7 @@ export function Hero({ onSelectRoom }: HeroProps) {
           style={{ y: contentY, opacity: contentOpacity }}
           className="grid w-full grid-cols-1 items-end gap-10 lg:grid-cols-12 will-change-transform"
         >
-          <div className="lg:col-span-7" style={{ perspective: '1000px' }}>
+          <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -159,30 +158,38 @@ export function Hero({ onSelectRoom }: HeroProps) {
             >
               <span className="h-[1px] w-7 bg-[#C5A072] shrink-0 sm:w-9" aria-hidden="true" />
               <p className="text-[10.5px] font-medium tracking-[0.2em] uppercase text-[#C5A072] sm:text-[11.5px] sm:tracking-[0.24em]">
-                <span className="sm:hidden">Ankara Siteler · Özel Ölçü Mobilya</span>
-                <span className="hidden sm:inline">Ankara Siteler · {SITE_INFO.tagline}</span>
+                <span>İÇ MİMARİ · PROJE · MOBİLYA · ÜRETİM</span>
               </p>
             </motion.div>
 
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.08, ease: EASE }}
+              className="mt-4 font-display text-xl italic leading-snug text-white/85 sm:mt-5 sm:text-2xl lg:text-[1.75rem]"
+            >
+              En büyük amacımız;
+            </motion.p>
+
             <motion.h1
-              initial={{ opacity: 0, rotateX: 16, y: 24 }}
-              animate={{ opacity: 1, rotateX: 0, y: 0 }}
-              transition={{ duration: 0.95, ease: EASE }}
-              className="mt-4 font-display text-[2.55rem] font-medium leading-[1.06] tracking-[-0.015em] text-white sm:mt-6 sm:text-6xl lg:text-[5.25rem] 2xl:text-[6rem]"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, ease: EASE }}
+              className="mt-2 font-display text-[2.6rem] font-medium leading-[1.04] tracking-[-0.015em] text-white sm:mt-2.5 sm:text-6xl lg:text-[5.1rem] 2xl:text-[5.75rem]"
             >
               <BlurRevealText
                 as="span"
-                text="Siz hayal edin,"
+                text="Kalıcı bir estetiği"
                 immediate
-                delay={0.08}
+                delay={0.14}
                 stagger={0.055}
                 className="block"
               />
               <BlurRevealText
                 as="span"
-                text="biz ölçünüze göre üretelim."
+                text="miras bırakmak."
                 immediate
-                delay={0.28}
+                delay={0.32}
                 stagger={0.055}
                 className="block italic text-[#C5A072]"
               />
@@ -192,11 +199,11 @@ export function Hero({ onSelectRoom }: HeroProps) {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.5, ease: EASE }}
-              className="mt-5 max-w-xl text-[14px] leading-[1.68] text-white/85 sm:mt-7 sm:text-[15.5px] sm:leading-relaxed"
+              className="mt-5 max-w-xl text-[14px] leading-[1.68] text-white/85 sm:mt-6 sm:text-[15.5px] sm:leading-relaxed"
             >
-              Sabit katalog satmıyoruz — showroom’umuzdaki konsept odalar yalnızca ustalık
-              örneklerimizdir. Pinterest’ten beğendiğiniz bir tasarımı getirin ya da hayalinizdeki
-              odayı tarif edin; evinizin ölçüsüne göre sıfırdan üretelim.
+              Ankara Siteler atölyemizde masif ahşap, doğal taş ve rafine döşeme işçiliğini mimari
+              oranlarla buluşturuyor; showroom koleksiyonlarımızı ve hayalinizdeki özel tasarımları
+              evinizin gerçek ölçüsüne göre üretiyoruz.
             </motion.p>
 
             <motion.div
@@ -205,25 +212,25 @@ export function Hero({ onSelectRoom }: HeroProps) {
               transition={{ duration: 0.85, delay: 0.62, ease: EASE }}
               className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
             >
-              <div data-cursor="KEŞFET" className="w-full sm:w-auto">
+              <div className="w-full sm:w-auto">
                 <MagneticButton
                   href="#odalar"
                   shimmer
                   variant="custom"
                   className="w-full justify-center border border-[#F4F0EA] bg-[#F4F0EA] px-6 py-3.5 text-[#100F0E] hover:border-[#C5A072] hover:bg-[#C5A072] sm:w-auto sm:px-7 sm:py-4"
                 >
-                  <span>Konsept Odaları Keşfet</span>
+                  <span>Odaları Keşfet</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </MagneticButton>
               </div>
 
-              <div data-cursor="TASARLA" className="w-full sm:w-auto">
+              <div className="w-full sm:w-auto">
                 <MagneticButton
                   href="#ozel-uretim"
                   variant="ghost"
                   className="w-full justify-center px-6 py-3.5 backdrop-blur-xs sm:w-auto sm:py-4"
                 >
-                  <span>Pinterest ile Özel Üretim</span>
+                  <span>Özel Üretim Atölyesi</span>
                 </MagneticButton>
               </div>
             </motion.div>
@@ -239,17 +246,16 @@ export function Hero({ onSelectRoom }: HeroProps) {
             <button
               type="button"
               onClick={() => onSelectRoom(activeIdx)}
-              data-cursor="İNCELE"
               className="group relative block w-full max-w-[340px] cursor-pointer border border-white/20 bg-[#100F0E]/72 p-5 text-left backdrop-blur-md transition-colors hover:border-[#C5A072]/70"
             >
               <BorderBeam duration={5.5} borderWidth={2} />
               <div className="relative z-10 w-full">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="text-[10.5px] font-medium tracking-[0.22em] uppercase text-[#C5A072]">
-                    Konsept Demo · {activeRoom.styleTag}
+                    Showroom · {activeRoom.styleTag}
                   </span>
                   <span className="font-display text-lg italic text-white/95 tabular-nums whitespace-nowrap">
-                    KONSEPT {activeRoom.number}
+                    ODA {activeRoom.number}
                   </span>
                 </div>
                 <div className="mt-2 font-display text-2xl leading-snug text-white transition-colors group-hover:text-[#F4E4C8]">
@@ -273,8 +279,8 @@ export function Hero({ onSelectRoom }: HeroProps) {
 
       {/* Bottom Poliform-style architectural room datum rail + scroll cue (md+: avoids overlapping mobile QuickBar) */}
       <div className="relative z-10 hidden border-t border-white/12 bg-[#100F0E]/82 backdrop-blur-md md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8 2xl:max-w-[1560px]">
-          <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-1.5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8 2xl:max-w-[1560px]">
+          <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:gap-1.5">
             {DEMO_ROOMS.map((room, idx) => {
               const isCurrent = idx === activeIdx
               return (
@@ -282,8 +288,7 @@ export function Hero({ onSelectRoom }: HeroProps) {
                   key={room.id}
                   type="button"
                   onClick={() => onSelectRoom(idx)}
-                  data-cursor="KEŞFET"
-                  className={`group flex shrink-0 cursor-pointer items-center gap-1.5 border px-2 py-1.5 text-[10.5px] font-medium tracking-[0.09em] uppercase transition-colors whitespace-nowrap ${
+                  className={`group flex shrink-0 cursor-pointer items-center gap-1.5 border px-2 py-1.5 text-[10px] font-medium tracking-[0.07em] uppercase transition-colors whitespace-nowrap xl:px-2.5 xl:text-[10.5px] xl:tracking-[0.09em] ${
                     isCurrent
                       ? 'border-[#C5A072]/70 bg-white/10 text-white'
                       : 'border-transparent text-white/55 hover:border-white/15 hover:text-white'
@@ -296,7 +301,7 @@ export function Hero({ onSelectRoom }: HeroProps) {
                   >
                     {room.number}
                   </span>
-                  <span className="hidden xl:inline">{room.shortTitle}</span>
+                  <span className="hidden lg:inline">{room.shortTitle}</span>
                 </button>
               )
             })}
@@ -304,7 +309,6 @@ export function Hero({ onSelectRoom }: HeroProps) {
 
           <a
             href="#manifesto"
-            data-cursor="KEŞFET"
             className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-[10px] font-medium tracking-[0.18em] uppercase text-white/65 transition-colors hover:text-[#C5A072] sm:inline-flex"
           >
             <span>Keşfet</span>

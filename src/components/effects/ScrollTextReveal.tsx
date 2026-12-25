@@ -176,8 +176,8 @@ export function ScrollTextReveal({
           </p>
 
           <div className="mt-8 flex flex-col gap-1.5 border-t border-white/10 pt-5 text-[10.5px] uppercase tracking-[0.18em] text-stone-500 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:text-[11px] sm:tracking-[0.2em]">
-            <span>Holz Concept · Ankara Siteler</span>
-            <span className="text-[#C5A072]">Mimarlık · Üretim · Proje · Tasarım</span>
+            <span>HOLZ · Ankara Siteler</span>
+            <span className="text-[#C5A072]">İç Mimari · Proje · Mobilya · Üretim</span>
           </div>
         </div>
       </div>
