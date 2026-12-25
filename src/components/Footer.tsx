@@ -5,7 +5,7 @@ import { SITE_INFO } from '../data/siteData'
 const FOOTER_LINKS = [
   { label: 'Showroom Odaları', href: '#odalar' },
   { label: 'Katalog Koleksiyonu', href: '#katalog' },
-  { label: 'Özel Üretim', href: '#ozel-uretim' },
+  { label: 'Kişiselleştirme & Proje', href: '#ozel-uretim' },
   { label: 'Atölye & Ustalık', href: '#atolye' },
   { label: 'Google Yorumları', href: '#yorumlar' },
   { label: 'Galeri', href: '#galeri' },
@@ -22,12 +22,12 @@ export function Footer() {
               <BrandLogo light showSubtitle size="lg" />
             </a>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-zinc-400">
-              Ankara Siteler’de showroom odalarımızı, katalog seçkimizi ve hayalinizdeki özel
-              tasarımları evinizin ölçüsüne göre sıfırdan üretiyoruz.
+              Ankara Siteler showroom’umuzda zamansız mobilya koleksiyonlarımızı sergiliyor;
+              dilerseniz ölçü ve malzeme tercihlerinize göre evinize uyarlıyoruz.
             </p>
             <div className="mt-6 flex items-center gap-3 text-[11px] font-medium tracking-[0.2em] uppercase text-[#C5A072]">
               <span className="h-[1px] w-7 bg-[#B58E63]" aria-hidden="true" />
-              <span>Özel Ölçü · Siteler Atölye Üretimi</span>
+              <span>İç Mimari · Mobilya · Ankara Siteler</span>
             </div>
           </div>
 

@@ -98,8 +98,8 @@ export function ContactSection({
   const buildCurrentWhatsAppUrl = (inquiryId?: string, formattedPhone?: string) => {
     const lines: string[] = [
       inquiryId
-        ? `Merhaba HOLZ, özel üretim / randevu talebim (${inquiryId}):`
-        : 'Merhaba HOLZ, özel üretim / showroom randevusu hakkında bilgi almak istiyorum.',
+        ? `Merhaba HOLZ, showroom / bilgi talebim (${inquiryId}):`
+        : 'Merhaba HOLZ, showroom koleksiyonları ve randevu hakkında bilgi almak istiyorum.',
     ]
     if (name.trim()) lines.push(`Ad Soyad: ${name.trim()}`)
     if (formattedPhone || phone.trim()) lines.push(`Telefon: ${formattedPhone || phone.trim()}`)
@@ -219,8 +219,9 @@ export function ContactSection({
               <span className="italic text-[#7A5632]">projenizi planlayalım.</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-zinc-600">
-              Özel ölçü talepleriniz, kumaş ve ahşap kartela incelemesi veya iç mimari danışmanlık
-              için Ankara Siteler’deki showroom’umuzda sizi ağırlamaktan memnuniyet duyarız.
+              Koleksiyonlarımızı yakından görmek, kumaş ve Kastamonu kartelalarını incelemek veya
+              iç mimari danışmanlık almak için Ankara Siteler’deki showroom’umuzda sizi
+              ağırlamaktan memnuniyet duyarız.
             </p>
 
             <dl className="mt-9 divide-y divide-stone-200 border-y border-stone-200">
@@ -310,7 +311,7 @@ export function ContactSection({
             <div className="border border-black/10 bg-[#F4F0EA] p-5 sm:p-10">
               <div className="border-b border-black/10 pb-5">
                 <h3 className="font-display text-2xl font-medium tracking-tight text-zinc-950">
-                  Özel Üretim &amp; Showroom Randevu Formu
+                  Showroom Randevu &amp; Bilgi Formu
                 </h3>
                 <p className="mt-1 text-sm text-zinc-600">
                   İletişim bilgilerinizi ve ölçü/ilham notunuzu bırakın; mimar ekibimiz size aynı gün

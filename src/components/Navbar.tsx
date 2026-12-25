@@ -7,7 +7,7 @@ import { SITE_INFO } from '../data/siteData'
 const HOLZ_NAV_LINKS = [
   { no: '01', label: 'Odalar', href: '#odalar', id: 'odalar' },
   { no: '02', label: 'Katalog', href: '#katalog', id: 'katalog' },
-  { no: '03', label: 'Özel Üretim', href: '#ozel-uretim', id: 'ozel-uretim' },
+  { no: '03', label: 'Tasarım', href: '#ozel-uretim', id: 'ozel-uretim' },
   { no: '04', label: 'Atölye', href: '#atolye', id: 'atolye' },
   { no: '05', label: 'Yorumlar', href: '#yorumlar', id: 'yorumlar' },
   { no: '06', label: 'İletişim', href: '#iletisim', id: 'iletisim' },

@@ -18,8 +18,8 @@ const WORKSHOP_METRICS = [
     decimals: 0,
     prefix: '%',
     suffix: '',
-    label: 'Özel Ölçü Üretim',
-    detail: 'Sabit kalıp yerine mekâna özel',
+    label: 'Yerli Üretim',
+    detail: 'Ankara Siteler atölye kalitesi',
   },
   {
     no: '02',
@@ -84,10 +84,10 @@ export function AboutWorkshop() {
             />
 
             <p className="mt-7 max-w-xl text-base leading-relaxed text-zinc-600">
-              HOLZ, Ankara Siteler Karacakaya Caddesi’ndeki showroom’unda seçili koleksiyonlarını ve
-              özel showroom odalarını ustalık kalitesinin canlı birer örneği olarak sergiler; her
-              yaşam alanının ölçüsüne, ışığına ve karakterine uygun parçaları kendi atölyesinde
-              sıfırdan üretir.
+              HOLZ, Ankara Siteler Karacakaya Caddesi’ndeki showroom’unda oturma gruplarından yemek
+              odalarına, yatak odalarından tamamlayıcı sehpalara kadar seçkin koleksiyonlarını
+              sunar; dileyen müşterileri için ölçü ve malzeme uyarlamalarını kendi atölyesinde
+              gerçekleştirir.
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600">
               Masif ceviz bazalı koltuklardan heykelsi yemek masalarına, paylaştığınız özel tasarım

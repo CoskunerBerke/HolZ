@@ -246,26 +246,25 @@ export function BespokeAtelierStudio({ onSendToContact }: BespokeAtelierStudioPr
           <div className="flex items-center justify-center gap-3">
             <span className="h-[1px] w-8 bg-[#C5A072]" aria-hidden="true" />
             <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#C5A072]">
-              Özel Üretim · Hayalden Atölyeye
+              Kişiselleştirme &amp; Proje
             </span>
             <span className="h-[1px] w-8 bg-[#C5A072]" aria-hidden="true" />
           </div>
 
           <BlurRevealText
             as="h2"
-            text="Gördükleriniz Bir Başlangıçtır."
+            text="Evinize Göre Uyarlayalım."
             className="mt-5 font-display text-4xl font-medium leading-[1.08] tracking-[-0.015em] text-[#F4F0EA] sm:text-5xl lg:text-[4rem]"
           />
 
           <p className="mt-3 font-display text-2xl italic leading-snug text-[#C5A072] sm:text-3xl lg:text-[2.1rem]">
-            İlham aldığınız tasarımı getirin, evinizin ölçüsüne göre sıfırdan üretelim.
+            Koleksiyonlarımızı ölçünüze göre uyarlayabilir ya da kendi tasarımınızı paylaşabilirsiniz.
           </p>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-stone-300 sm:text-[15px]">
-            Showroom’umuzdaki seçili odalar ve katalog arşivimiz ustalık çizgimizin birer
-            yansımasıdır. Hayalinizdeki koltuğu, yemek masasını, karyolayı ya da duvar ünitesini
-            bir görsel veya bağlantıyla paylaşın — Ankara Siteler atölyemizde mekânınıza birebir
-            uyarlayalım.
+            Beğendiğiniz bir HOLZ modelinin ölçüsünü ve kumaşını değiştirmek ya da aklınızdaki
+            farklı bir tasarımı projelendirmek isterseniz, görselinizi veya notunuzu buradan
+            ekibimizle paylaşabilirsiniz.
           </p>
 
           <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.2em] text-stone-500">

@@ -109,7 +109,7 @@ function buildBespokeMessage(
   const kartelaPart = selectedKastamonu
     ? `, Kastamonu Vision Kartela seçimi: ${selectedKastamonu.code} ${selectedKastamonu.name} (${selectedKastamonu.surface})`
     : ''
-  return `Oda ${room.number} (${room.title}) içindeki "${hotspot.name}" parçasını (örnek ölçü: ${hotspot.dimensionsCm}${swatchPart}${kartelaPart}) kendi evimin ölçüsüne ve renk tercihime göre Ankara Siteler atölyenizde sıfırdan ürettirmek istiyorum.`
+  return `Oda ${room.number} (${room.title}) içindeki "${hotspot.name}" (${hotspot.dimensionsCm}${swatchPart}${kartelaPart}) ürünü hakkında bilgi ve ölçü seçeneklerini öğrenmek istiyorum.`
 }
 
 interface DetailCardBodyProps {
@@ -183,8 +183,7 @@ function HotspotDetailCard({
           <div className="flex min-w-0 items-center gap-2">
             <span className="h-[1px] w-3.5 shrink-0 bg-[#C5A072]" aria-hidden="true" />
             <span className="truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C5A072] sm:text-[9.5px] sm:tracking-[0.18em]">
-              <span className="sm:hidden">ODA {room.number} · ÖZEL ÖLÇÜ</span>
-              <span className="hidden sm:inline">ODA {room.number} · ÖRNEK İŞÇİLİK · ÖLÇÜNÜZE ÖZEL</span>
+              ODA {room.number} · {room.title}
             </span>
           </div>
 
@@ -421,11 +420,11 @@ function HotspotDetailCard({
           <div className="py-2">
             <dt className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-stone-400">
               <Ruler className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
-              <span>Örnek Ölçü</span>
+              <span>Ölçü</span>
             </dt>
             <dd className="mt-0.5 font-medium text-white tabular-nums">{hotspot.dimensionsCm}</dd>
             <dd className="text-[10.5px] text-stone-400">
-              Evinizin santimetresine göre birebir uyarlanır
+              İsteğe göre mekânınıza uyarlanabilir
             </dd>
           </div>
 
@@ -440,10 +439,10 @@ function HotspotDetailCard({
           <div className="flex items-end justify-between gap-3 py-2">
             <div>
               <dt className="text-[10px] uppercase tracking-[0.16em] text-stone-400">
-                Üretim Modeli
+                Koleksiyon
               </dt>
               <dd className="mt-0.5 text-[12px] font-medium text-[#F4E4C8]">
-                Ölçünüze Özel Atölye Üretimi
+                Showroom &amp; Kişiselleştirilebilir
               </dd>
             </div>
             <div className="text-right">
@@ -1264,7 +1263,7 @@ export function InteractiveRoomsExplorer({
 
   const handleRequestFullRoom = useCallback(() => {
     onRequestBespoke(
-      `Oda ${room.number} (${room.title}) showroom çizgisini beğendim. Kendi evimin ölçülerine ve malzeme/renk tercihime göre benzer bir özel üretim planı oluşturmak istiyorum.`
+      `Oda ${room.number} (${room.title}) koleksiyonu hakkında bilgi, ölçü ve kumaş seçeneklerini öğrenmek istiyorum.`
     )
   }, [onRequestBespoke, room])
 
@@ -1306,20 +1305,19 @@ export function InteractiveRoomsExplorer({
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-[#B58E63]" aria-hidden="true" />
               <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8C6740]">
-                Showroom Seçkisi · Gerçek Odalar
+                Showroom Koleksiyonları
               </span>
             </div>
 
             <BlurRevealText
               as="h2"
-              text="Showroom Odaları, Sınırsız Özel Üretim."
+              text="Showroom Odalarını Keşfedin."
               className="font-display text-3xl font-medium leading-[1.06] tracking-tight text-zinc-950 sm:text-5xl lg:text-[54px]"
             />
 
             <p className="max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-[15px]">
-              Showroom’umuzdaki seçili odalar, işçilik çizgimizin gerçek örnekleridir. Bir
-              mobilyaya tıklayarak 2.5K yakın planda dikiş, ölçü ve Kastamonu Vision kartela
-              tonlarını inceleyin; beğendiğiniz her parçayı evinize göre sıfırdan üretelim.
+              Ankara Siteler showroom’umuzdaki seçkin odaları inceleyin. Bir mobilyaya tıklayarak
+              yakın planda ölçü, malzeme ve Kastamonu Vision kartela renklerini keşfedebilirsiniz.
             </p>
           </div>
 
@@ -2194,7 +2192,7 @@ export function InteractiveRoomsExplorer({
               shimmer
               onClick={handleRequestFullRoom}
             >
-              <span>Bu Odayı Evime Göre Planla</span>
+              <span>Bu Oda İçin Bilgi Al</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" />
             </MagneticButton>
           </div>
@@ -2202,7 +2200,7 @@ export function InteractiveRoomsExplorer({
 
         {/* Clean Hairline-Bordered Room Furniture Inventory Strip (Horizontal luxury swipe on mobile, grid on sm+) */}
         <div className="mt-5 flex items-center justify-between text-[10.5px] font-medium uppercase tracking-[0.16em] text-zinc-500 sm:hidden">
-          <span>Odadaki Örnek Parçalar</span>
+          <span>Odadaki Parçalar</span>
           <span className="text-[#8C6740]">Kaydır →</span>
         </div>
         <div

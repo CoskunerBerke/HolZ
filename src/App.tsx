@@ -45,17 +45,17 @@ export interface InquiryAttachmentPayload {
 }
 
 const MANIFESTO_TEXT =
-  'En büyük amacımız; kalıcı bir estetiği miras bırakmak. Showroom odalarımızdan katalog seçkimize ve evinize özel çizimlere kadar her parçayı Ankara Siteler atölyemizde ölçü, doku ve ustalıkla sıfırdan üretiyoruz.'
+  'En büyük amacımız; kalıcı bir estetiği miras bırakmak. Ankara Siteler showroom’umuzda zamansız mobilya koleksiyonlarımızı sunuyor; dilediğiniz ölçülerde ve renklerde yaşam alanınıza uyarlıyoruz.'
 
 const MANIFESTO_HIGHLIGHTS = [
   'kalıcı bir estetiği miras bırakmak.',
-  'Showroom odalarımızdan katalog seçkimize',
-  'ölçü, doku ve ustalıkla sıfırdan üretiyoruz.',
+  'zamansız mobilya koleksiyonlarımızı sunuyor;',
+  'yaşam alanınıza uyarlıyoruz.',
 ] as const
 
 const VELOCITY_RIBBON_ROWS = [
-  'İç Mimari · Proje · Mobilya · Üretim · Özel Ölçü Tasarım',
-  'Showroom Seçkisi · Katalog Koleksiyonu · Kastamonu Vision Kartelası · Ankara Siteler',
+  'İç Mimari · Proje · Mobilya · Üretim',
+  'Showroom Koleksiyonları · Katalog Seçkisi · Kastamonu Vision Kartelası · Ankara Siteler',
 ] as const
 
 export function App() {
@@ -134,7 +134,7 @@ export function App() {
           <Hero onSelectRoom={(idx) => handleJumpToRoom(idx, 0)} />
           <div id="manifesto">
             <ScrollTextReveal
-              eyebrow="ÖZEL ÜRETİM MANİFESTOSU"
+              eyebrow="HOLZ YAKLAŞIMI"
               text={MANIFESTO_TEXT}
               highlightPhrases={MANIFESTO_HIGHLIGHTS}
             />

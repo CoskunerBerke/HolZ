@@ -46,7 +46,7 @@ function buildCatalogWhatsAppMessage(
   const kartelaPart = selectedDecor
     ? ` · Kastamonu Vision Kartela seçimi: ${selectedDecor.code} ${selectedDecor.name} (${selectedDecor.surface})`
     : ''
-  return `Merhaba HOLZ, Katalog No. ${item.number} — "${item.title}" (${item.categoryLabel}${kartelaPart}) modeli hakkında ölçü, kumaş seçenekleri ve özel üretim bilgisi almak istiyorum.`
+  return `Merhaba HOLZ, Katalog No. ${item.number} — "${item.title}" (${item.categoryLabel}${kartelaPart}) modeli hakkında bilgi, ölçü ve kumaş seçeneklerini öğrenmek istiyorum.`
 }
 
 function buildCatalogQuoteItem(
@@ -58,7 +58,7 @@ function buildCatalogQuoteItem(
     roomNumber: 'KATALOG',
     roomTitle: `No. ${item.number}`,
     name: item.title,
-    dimensionsCm: `${item.categoryLabel} · Ölçünüze Özel Üretim`,
+    dimensionsCm: `${item.categoryLabel} · Kumaş & Kartela Seçenekli`,
     swatchName: selectedDecor
       ? `Kastamonu ${selectedDecor.code} ${selectedDecor.name}`
       : 'Kumaş & Ahşap Kartelası',
@@ -734,7 +734,7 @@ export function CatalogShowcase({ onSelectCatalogPiece }: CatalogShowcaseProps) 
         : ''
       setLightboxItemId(null)
       onSelectCatalogPiece(
-        `Katalog No. ${item.number} (${item.title} — ${item.categoryLabel})${kartelaPart} modeli hakkında özel ölçü, kumaş kartelası ve teslimat bilgisi almak istiyorum.`,
+        `Katalog No. ${item.number} (${item.title} — ${item.categoryLabel})${kartelaPart} modeli hakkında bilgi, kumaş kartelası ve teslimat detaylarını öğrenmek istiyorum.`,
         {
           item: buildCatalogQuoteItem(item, activeDecor),
           scrollToForm: true,
@@ -769,9 +769,8 @@ export function CatalogShowcase({ onSelectCatalogPiece }: CatalogShowcaseProps) 
             />
 
             <p className="max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-[15px]">
-              Oturma gruplarından köşe koltuklara, heykelsi berjerlerden pirinç ve mermer
-              sehpalara uzanan stüdyo seçkimiz. Beğendiğiniz her model, evinizin ölçüsüne ve kumaş
-              tercihinize göre Ankara Siteler atölyemizde özel olarak üretilir.
+              Oturma gruplarından köşe koltuklara, heykelsi berjerlerden sehpalara uzanan HOLZ
+              katalog seçkisi. Tüm modellerde kumaş ve Kastamonu Vision kartela seçenekleri sunulur.
             </p>
           </div>
 

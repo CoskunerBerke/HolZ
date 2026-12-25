@@ -47,7 +47,7 @@ export interface DemoRoom {
 }
 
 const BESPOKE_NOTE =
-  'Örnek showroom parçasıdır — evinizin ölçüsüne, kumaşına, ahşap tonuna ve hayalinizdeki detaylara göre Ankara Siteler atölyemizde sıfırdan üretilir.'
+  'HOLZ Ankara Siteler showroom koleksiyonudur — dilediğiniz kumaş, ahşap tonu ve ölçüye göre hazırlanabilir.'
 
 const UPHOLSTERY_CREAM_SWATCHES: RoomSwatch[] = [
   { name: 'Krem Bukle', hex: '#E8E1D5', material: 'Ekru Bukle Kumaş' },
@@ -93,7 +93,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
     subtitle: 'Yumuşak kavisli modüler oturma grubu, füme cam sehpalar ve siyah metal mimari bölücü',
     styleTag: 'Organik Modern',
     atmosphere:
-      'Krem bukle dokunun sıcaklığını konik deri-cam sehpalar ve tavan yüksekliğinde metal-ceviz bölücü kitaplıkla dengeleyen çağdaş salon demosu.',
+      'Krem bukle dokunun sıcaklığını konik deri-cam sehpalar ve tavan yüksekliğinde metal-ceviz bölücü kitaplıkla dengeleyen çağdaş salon koleksiyonu.',
     areaEstimate: '36 – 45 m² salonlar için örnek yerleşim',
     mainImage: '/rooms/room-01-main.webp',
     angles: [
@@ -187,7 +187,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
     subtitle: 'Karşılıklı vizon nubuk kanepeler, çapraz metal-ceviz orta sehpa ve açılı ahşap duvar paneli',
     styleTag: 'Mimari Monokrom',
     atmosphere:
-      'Açılı masif ceviz seperatör duvar önünde sakin vizon-adaçayı tonları ve net geometrik metal çizgileri bir araya getiren özel üretim salon kurgusu.',
+      'Açılı masif ceviz seperatör duvar önünde sakin vizon-adaçayı tonları ve net geometrik metal çizgileri bir araya getiren modern salon koleksiyonu.',
     areaEstimate: '32 – 42 m² salonlar için örnek yerleşim',
     mainImage: '/rooms/room-02-main.webp',
     angles: [
@@ -264,7 +264,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
     subtitle: 'Konyak deri kanatlı koltuk, oval siyah yemek masası, kademeli sehpa ve tam duvar TV ünitesi',
     styleTag: 'Çağdaş Lüks',
     atmosphere:
-      'Açık plan salon ve yemek alanını tek mimari dilde birleştiren; antrasit lake, konyak deri ve dokulu cam sarkıtlarla kurgulanmış tam daire demosu.',
+      'Açık plan salon ve yemek alanını tek mimari dilde birleştiren; antrasit lake, konyak deri ve dokulu cam sarkıtlarla kurgulanmış çağdaş yaşam alanı.',
     areaEstimate: '40 – 52 m² açık salon + yemek alanları',
     mainImage: '/rooms/room-03-main.webp',
     angles: [
@@ -447,7 +447,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
     subtitle: 'Dikey dilimli kadife başlıklı karyola, kemer aynalı yivli makyaj ünitesi ve füme cam dolap',
     styleTag: 'Butik Otel Süit',
     atmosphere:
-      'Yüksek dilimli kadife başlık, özel CNC yivli makyaj masası, kapitone deri okuma berjeri ve füme cam giyinme duvarıyla tam master yatak odası demosu.',
+      'Yüksek dilimli kadife başlık, özel CNC yivli makyaj masası, kapitone deri okuma berjeri ve füme cam giyinme duvarıyla tam master yatak odası koleksiyonu.',
     areaEstimate: '24 – 36 m² ebeveyn yatak odaları',
     mainImage: '/rooms/room-05-main.webp',
     angles: [
@@ -539,7 +539,7 @@ export const DEMO_ROOMS: DemoRoom[] = [
     subtitle: 'Calacatta mermer şömineli TV duvarı, sütunlu ceviz kitaplıklar ve zümrüt kadife köşe kanepe',
     styleTag: 'Klasik Çağdaş',
     atmosphere:
-      'Damarlı mermer TV-şömine bloğunu iki yandan saran masif ceviz sütunlu kitaplıklar, zümrüt kadife oturma grubu ve sanat camı sehpalarla imza salon demosu.',
+      'Damarlı mermer TV-şömine bloğunu iki yandan saran masif ceviz sütunlu kitaplıklar, zümrüt kadife oturma grubu ve sanat camı sehpalarla imza salon koleksiyonu.',
     areaEstimate: '42 – 58 m² geniş salonlar için örnek yerleşim',
     mainImage: '/rooms/room-06-main.webp',
     angles: [
