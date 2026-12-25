@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Menu, Phone, X } from 'lucide-react'
+import { Instagram, Mail, Menu, Phone, X } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
 import { SITE_INFO } from '../data/siteData'
 
@@ -133,13 +133,27 @@ export function Navbar() {
 
         <div className="hidden md:flex items-center gap-2 xl:gap-3 shrink-0">
           <a
-            href={SITE_INFO.phoneHref}
+            href={SITE_INFO.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Instagram ${SITE_INFO.instagramHandle}`}
+            title={`Instagram ${SITE_INFO.instagramHandle}`}
+            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center border transition-colors ${
+              onDark
+                ? 'border-white/20 text-white/90 hover:border-[#C5A072] hover:text-[#C5A072]'
+                : 'border-black/15 text-zinc-700 hover:border-[#8C6740] hover:text-[#8C6740]'
+            }`}
+          >
+            <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+          <a
+            href={SITE_INFO.mobileHref}
             className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2 py-2.5 text-[12.5px] font-medium tabular-nums transition-colors hover:text-[#C5A072] xl:gap-2 xl:px-3 xl:text-[13px] ${
               onDark ? 'text-white/95' : 'text-zinc-800'
             }`}
           >
             <Phone className={`h-3.5 w-3.5 shrink-0 ${onDark ? 'text-[#C5A072]' : 'text-[#8C6740]'}`} />
-            <span className="whitespace-nowrap">{SITE_INFO.phoneCompact}</span>
+            <span className="whitespace-nowrap">{SITE_INFO.mobileDisplay}</span>
           </a>
           <a
             href="#iletisim"
@@ -199,20 +213,43 @@ export function Navbar() {
                 </a>
               ))}
             </nav>
-            <div className="mt-5 grid grid-cols-2 gap-3 border-t border-black/10 pt-4">
+            <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-black/10 pt-4">
               <a
-                href={SITE_INFO.phoneHref}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-black/20 bg-white px-3 py-3 text-xs font-medium tabular-nums text-zinc-900"
+                href={SITE_INFO.mobileHref}
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-black/20 bg-white px-3 py-3 text-xs font-semibold tabular-nums text-zinc-900"
               >
                 <Phone className="h-3.5 w-3.5 shrink-0 text-[#8C6740]" />
-                <span>{SITE_INFO.phoneCompact}</span>
+                <span>{SITE_INFO.mobileDisplay}</span>
+              </a>
+              <a
+                href={SITE_INFO.phoneHref}
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-black/20 bg-white px-3 py-3 text-xs font-semibold tabular-nums text-zinc-900"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#8C6740]" />
+                <span>{SITE_INFO.phoneDisplay}</span>
+              </a>
+              <a
+                href={SITE_INFO.emailHref}
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-black/15 bg-white/80 px-3 py-2.5 text-xs font-medium text-zinc-800"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#8C6740]" />
+                <span>{SITE_INFO.email}</span>
+              </a>
+              <a
+                href={SITE_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-black/15 bg-white/80 px-3 py-2.5 text-xs font-medium text-zinc-800"
+              >
+                <Instagram className="h-3.5 w-3.5 shrink-0 text-[#8C6740]" />
+                <span>{SITE_INFO.instagramHandle}</span>
               </a>
               <a
                 href="#iletisim"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center justify-center whitespace-nowrap bg-[#141413] px-3 py-3 text-xs font-semibold tracking-[0.1em] uppercase text-white"
+                className="col-span-2 inline-flex items-center justify-center whitespace-nowrap bg-[#141413] px-3 py-3 text-xs font-semibold tracking-[0.12em] uppercase text-white"
               >
-                Teklif Al
+                Teklif &amp; Randevu Al
               </a>
             </div>
           </div>

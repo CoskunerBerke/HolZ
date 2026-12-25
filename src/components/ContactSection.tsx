@@ -8,7 +8,9 @@ import {
   Clock,
   Compass,
   Image as ImageIcon,
+  Instagram,
   Loader2,
+  Mail,
   Map as MapIcon,
   MapPin,
   Maximize2,
@@ -239,23 +241,65 @@ export function ContactSection({
 
               <div className="flex items-start gap-4 py-5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5632]" />
-                <div>
+                <div className="w-full">
                   <dt className="text-[11px] font-semibold tracking-[0.16em] uppercase text-zinc-500">
                     Telefon &amp; WhatsApp
                   </dt>
-                  <dd className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <a
-                      href={SITE_INFO.phoneHref}
-                      className="font-sans text-[15px] font-semibold tracking-tight tabular-nums text-zinc-950 hover:text-[#7A5632] transition-colors"
-                    >
-                      {SITE_INFO.phoneDisplay}
-                    </a>
-                    <span className="text-zinc-300" aria-hidden="true">·</span>
+                  <dd className="mt-2 flex flex-col gap-2">
                     <a
                       href={SITE_INFO.mobileHref}
-                      className="font-sans text-[15px] font-semibold tracking-tight tabular-nums text-zinc-950 hover:text-[#7A5632] transition-colors"
+                      className="inline-flex items-baseline gap-2.5 font-sans text-[16px] font-semibold tracking-tight tabular-nums text-zinc-950 transition-colors hover:text-[#7A5632]"
                     >
-                      {SITE_INFO.mobileDisplay}
+                      <span>{SITE_INFO.mobileDisplay}</span>
+                      <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">
+                        Cep · WhatsApp
+                      </span>
+                    </a>
+                    <a
+                      href={SITE_INFO.phoneHref}
+                      className="inline-flex items-baseline gap-2.5 font-sans text-[16px] font-semibold tracking-tight tabular-nums text-zinc-950 transition-colors hover:text-[#7A5632]"
+                    >
+                      <span>{SITE_INFO.phoneDisplay}</span>
+                      <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">
+                        Showroom Sabit
+                      </span>
+                    </a>
+                  </dd>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 py-5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5632]" />
+                <div>
+                  <dt className="text-[11px] font-semibold tracking-[0.16em] uppercase text-zinc-500">
+                    E-Posta
+                  </dt>
+                  <dd className="mt-1">
+                    <a
+                      href={SITE_INFO.emailHref}
+                      className="font-sans text-[15px] font-semibold text-zinc-950 transition-colors hover:text-[#7A5632]"
+                    >
+                      {SITE_INFO.email}
+                    </a>
+                  </dd>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 py-5">
+                <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5632]" />
+                <div>
+                  <dt className="text-[11px] font-semibold tracking-[0.16em] uppercase text-zinc-500">
+                    Instagram
+                  </dt>
+                  <dd className="mt-1">
+                    <a
+                      href={SITE_INFO.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-sans text-[15px] font-semibold text-zinc-950 transition-colors hover:text-[#7A5632]"
+                    >
+                      <span>{SITE_INFO.instagramHandle}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#7A5632]" aria-hidden="true" />
                     </a>
                   </dd>
                 </div>

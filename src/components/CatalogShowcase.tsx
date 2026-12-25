@@ -785,7 +785,13 @@ export function CatalogShowcase({ onSelectCatalogPiece }: CatalogShowcaseProps) 
               <span>Bayiyi Ara · {SITE_INFO.phoneCompact}</span>
             </MagneticButton>
             <p className="text-xs text-zinc-500">
-              Ölçü, kumaş kartelası ve üretim bilgisi için doğrudan bayimize ulaşın.
+              <a href={SITE_INFO.mobileHref} className="font-semibold tabular-nums text-zinc-800 hover:text-[#8C6740]">
+                {SITE_INFO.mobileDisplay}
+              </a>
+              <span className="mx-1.5 text-zinc-300">·</span>
+              <a href={SITE_INFO.emailHref} className="font-medium text-zinc-700 hover:text-[#8C6740]">
+                {SITE_INFO.email}
+              </a>
             </p>
           </div>
         </div>

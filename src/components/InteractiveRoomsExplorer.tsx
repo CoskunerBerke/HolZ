@@ -486,7 +486,7 @@ function HotspotDetailCard({
             className="inline-flex w-full items-center justify-center gap-2 border border-white/25 bg-white/[0.06] px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-[#C5A072] hover:bg-white/10"
           >
             <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" />
-            <span>WhatsApp ile Bilgi Al</span>
+            <span className="whitespace-nowrap tabular-nums">WhatsApp · {SITE_INFO.mobileDisplay}</span>
             <ArrowRight className="h-3 w-3 shrink-0 text-[#C5A072]" />
           </a>
 

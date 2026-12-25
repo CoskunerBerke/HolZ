@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Instagram, Mail, Phone } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
 import { SITE_INFO } from '../data/siteData'
 
@@ -51,45 +51,62 @@ export function Footer() {
 
           <div className="md:col-span-4">
             <div className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#C5A072]">
-              Showroom &amp; Atölye
+              Showroom &amp; İletişim
             </div>
             <p className="mt-4 text-sm leading-relaxed text-zinc-300">{SITE_INFO.addressFull}</p>
-            <p className="mt-3">
-              <a
-                href={SITE_INFO.phoneHref}
-                className="font-sans text-sm font-semibold tabular-nums text-white transition-colors hover:text-[#C5A072]"
-              >
-                {SITE_INFO.phoneDisplay}
-              </a>
-              <span className="mx-2 text-zinc-600">·</span>
+
+            <div className="mt-4 flex flex-col gap-2">
               <a
                 href={SITE_INFO.mobileHref}
-                className="font-sans text-sm font-semibold tabular-nums text-white transition-colors hover:text-[#C5A072]"
+                className="inline-flex items-center gap-2.5 font-sans text-sm font-semibold tabular-nums text-white transition-colors hover:text-[#C5A072]"
               >
-                {SITE_INFO.mobileDisplay}
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
+                <span>{SITE_INFO.mobileDisplay}</span>
+                <span className="text-[10.5px] font-normal uppercase tracking-[0.14em] text-zinc-500">
+                  Cep · WhatsApp
+                </span>
               </a>
-            </p>
-            <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <a
+                href={SITE_INFO.phoneHref}
+                className="inline-flex items-center gap-2.5 font-sans text-sm font-semibold tabular-nums text-white transition-colors hover:text-[#C5A072]"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
+                <span>{SITE_INFO.phoneDisplay}</span>
+                <span className="text-[10.5px] font-normal uppercase tracking-[0.14em] text-zinc-500">
+                  Showroom
+                </span>
+              </a>
+              <a
+                href={SITE_INFO.emailHref}
+                className="inline-flex items-center gap-2.5 font-sans text-sm font-medium text-zinc-200 transition-colors hover:text-[#C5A072]"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
+                <span>{SITE_INFO.email}</span>
+              </a>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <a
                 href={SITE_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-zinc-300 transition-colors hover:text-[#C5A072]"
+                className="inline-flex items-center gap-2 border border-white/20 bg-white/[0.04] px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-[#C5A072] hover:text-[#C5A072]"
               >
-                <span>Instagram · {SITE_INFO.instagramHandle}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <Instagram className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
+                <span>{SITE_INFO.instagramHandle}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
               <a
                 href={SITE_INFO.mapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-zinc-300 transition-colors hover:text-[#C5A072]"
+                className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 transition-colors hover:text-[#C5A072]"
               >
                 <span>Yol Tarifi</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-            </p>
-            <p className="mt-3 text-xs text-zinc-500">
+            </div>
+            <p className="mt-4 text-xs text-zinc-500">
               {SITE_INFO.workingHoursWeekday} · {SITE_INFO.workingHoursSunday}
             </p>
           </div>

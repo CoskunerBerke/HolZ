@@ -4,11 +4,13 @@ import type { PillarItem, ReviewItem } from './products'
 export const SITE_INFO = {
   brand: 'HOLZ',
   tagline: 'İç Mimari · Proje · Mobilya · Üretim',
-  phoneDisplay: '(0312) 350 00 58',
+  phoneDisplay: '0312 350 00 58',
   phoneCompact: '0312 350 00 58',
   phoneHref: 'tel:+903123500058',
   mobileDisplay: '0532 678 08 27',
   mobileHref: 'tel:+905326780827',
+  email: 'info@holz.com.tr',
+  emailHref: 'mailto:info@holz.com.tr',
   whatsappNumber: '905326780827',
   whatsappHref:
     'https://wa.me/905326780827?text=Merhaba%20HOLZ%2C%20%C3%B6zel%20%C3%B6l%C3%A7%C3%BC%20mobilya%20%C3%BCretimi%20ve%20showroom%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.',

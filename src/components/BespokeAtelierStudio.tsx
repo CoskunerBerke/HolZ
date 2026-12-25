@@ -613,15 +613,27 @@ export function BespokeAtelierStudio({ onSendToContact }: BespokeAtelierStudioPr
                   </div>
 
                   <p className="mt-3 text-[11.5px] leading-relaxed text-zinc-500">
-                    Showroom danışma hattı:{' '}
+                    Danışma hatları:{' '}
                     <a
                       href={SITE_INFO.mobileHref}
                       className="font-semibold text-zinc-800 tabular-nums hover:text-[#8C6740]"
                     >
                       {SITE_INFO.mobileDisplay}
                     </a>{' '}
-                    · Mimari ekibimiz paylaştığınız görsele göre ölçü ve özel üretim planını aynı
-                    gün iletir.
+                    ·{' '}
+                    <a
+                      href={SITE_INFO.phoneHref}
+                      className="font-semibold text-zinc-800 tabular-nums hover:text-[#8C6740]"
+                    >
+                      {SITE_INFO.phoneDisplay}
+                    </a>{' '}
+                    ·{' '}
+                    <a
+                      href={SITE_INFO.emailHref}
+                      className="font-medium text-zinc-700 hover:text-[#8C6740]"
+                    >
+                      {SITE_INFO.email}
+                    </a>
                   </p>
                 </div>
               </div>
