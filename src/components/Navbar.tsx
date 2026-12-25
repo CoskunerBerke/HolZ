@@ -75,7 +75,7 @@ export function Navbar() {
             : 'border-white/10 bg-zinc-950/35 backdrop-blur-xs'
         }`}
       >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 md:h-[84px] lg:px-8 2xl:max-w-[1560px]">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 md:h-[92px] lg:px-8 2xl:max-w-[1560px]">
         <a
           href="#top"
           className="shrink-0 whitespace-nowrap"
@@ -193,7 +193,7 @@ export function Navbar() {
           />
           <div
             id="holz-mobile-menu"
-            className="fixed left-0 right-0 top-[calc(4.5rem+env(safe-area-inset-top))] z-50 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-black/10 bg-[#F4F0EA] px-5 py-5 shadow-2xl sm:px-6 md:top-[calc(5.25rem+env(safe-area-inset-top))] lg:hidden"
+            className="fixed left-0 right-0 top-[calc(4.75rem+env(safe-area-inset-top))] z-50 max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-b border-black/10 bg-[#F4F0EA] px-5 py-5 shadow-2xl sm:px-6 md:top-[calc(5.75rem+env(safe-area-inset-top))] lg:hidden"
           >
             <nav className="flex flex-col divide-y divide-black/10" aria-label="Mobil Menü">
               {HOLZ_NAV_LINKS.map((item) => (

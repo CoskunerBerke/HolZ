@@ -135,7 +135,7 @@ export function IntroSplash() {
         }}
       >
         {/* Authentic enlarged 360° HOLZ circular emblem SIDE-BY-SIDE with large HOLZ lettering */}
-        <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-7">
+        <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-8">
           <div
             style={{
               opacity: logoReady ? 1 : 0.25,
@@ -144,11 +144,11 @@ export function IntroSplash() {
                 'transform 1500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
-            <HolzEmblem light className="h-32 w-32 sm:h-40 sm:w-40" spinRing />
+            <HolzEmblem light className="h-40 w-40 sm:h-48 sm:w-48" spinRing />
           </div>
 
           {/* Large HOLZ wordmark illuminating smoothly from H to Z */}
-          <div className="relative font-sans text-[2.85rem] font-bold leading-none tracking-[0.3em] sm:text-[4.15rem]">
+          <div className="relative font-sans text-[3.25rem] font-bold leading-none tracking-[0.3em] sm:text-[4.6rem]">
             <span className="block text-white/20">HOLZ</span>
             <span
               aria-hidden="true"

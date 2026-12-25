@@ -8,24 +8,24 @@ export interface HolzEmblemProps {
 }
 
 const RING_SEGMENTS = [
-  { text: 'MİMARLIK', offset: '9.8%', isDash: false },
-  { text: '-', offset: '24.2%', isDash: true },
-  { text: 'ÜRETİM', offset: '36.1%', isDash: false },
-  { text: '-', offset: '48.0%', isDash: true },
-  { text: 'PROJE', offset: '58.6%', isDash: false },
-  { text: '-', offset: '69.3%', isDash: true },
-  { text: 'TASARIM', offset: '82.4%', isDash: false },
-  { text: '-', offset: '95.5%', isDash: true },
+  { text: 'MİMARLIK', offset: '10.95%', isDash: false },
+  { text: '-', offset: '25.55%', isDash: true },
+  { text: 'ÜRETİM', offset: '37.35%', isDash: false },
+  { text: '-', offset: '49.15%', isDash: true },
+  { text: 'PROJE', offset: '59.55%', isDash: false },
+  { text: '-', offset: '69.95%', isDash: true },
+  { text: 'TASARIM', offset: '83.15%', isDash: false },
+  { text: '-', offset: '96.35%', isDash: true },
 ] as const
 
 /**
  * Authentic HOLZ emblem:
  * - Stationary asymmetric 10-ring concentric wood cross-section mark (offset right)
- * - Outer 360° circular typographic ring: "MİMARLIK - ÜRETİM - PROJE - TASARIM -"
+ * - Prominent outer 360° circular typographic ring: "MİMARLIK - ÜRETİM - PROJE - TASARIM -"
  */
 export function HolzEmblem({
   light = false,
-  className = 'h-14 w-14',
+  className = 'h-16 w-16',
   spinRing = true,
   slowSpin = false,
 }: HolzEmblemProps) {
@@ -45,24 +45,24 @@ export function HolzEmblem({
         xmlns="http://www.w3.org/2000/svg"
         className="h-full w-full"
       >
-        <g stroke={ringStroke} strokeWidth="3.6" strokeLinecap="butt">
-          {/* 5 inner closed concentric growth rings (centered slightly right at cx=109, cy=100) */}
-          <circle cx="109" cy="100" r="4.4" />
-          <circle cx="109" cy="100" r="11.0" />
-          <circle cx="109" cy="100" r="17.6" />
-          <circle cx="109" cy="100" r="24.2" />
-          <circle cx="109" cy="100" r="30.8" />
+        <g stroke={ringStroke} strokeWidth="3.9" strokeLinecap="butt">
+          {/* 5 inner closed concentric growth rings (centered slightly right at cx=109.5, cy=100) */}
+          <circle cx="109.5" cy="100" r="4.6" />
+          <circle cx="109.5" cy="100" r="11.45" />
+          <circle cx="109.5" cy="100" r="18.3" />
+          <circle cx="109.5" cy="100" r="25.15" />
+          <circle cx="109.5" cy="100" r="32.0" />
 
           {/* 5 outer stepped concentric arcs open on the right — authentic HOLZ silhouette */}
-          <path d="M 138.47 123.03 A 37.4 37.4 0 1 1 138.47 76.97" />
-          <path d="M 136.09 134.67 A 44.0 44.0 0 1 1 136.09 65.33" />
-          <path d="M 129.58 146.23 A 50.6 50.6 0 1 1 129.58 53.77" />
-          <path d="M 117.95 156.50 A 57.2 57.2 0 1 1 117.95 43.50" />
-          <path d="M 100.12 163.18 A 63.8 63.8 0 0 1 100.12 36.82" />
+          <path d="M 140.11 123.92 A 38.85 38.85 0 1 1 140.11 76.08" />
+          <path d="M 137.64 136.01 A 45.7 45.7 0 1 1 137.64 63.99" />
+          <path d="M 130.87 148.01 A 52.55 52.55 0 1 1 130.87 51.99" />
+          <path d="M 118.79 158.67 A 59.4 59.4 0 1 1 118.79 41.33" />
+          <path d="M 100.28 165.61 A 66.25 66.25 0 0 1 100.28 34.39" />
         </g>
       </svg>
 
-      {/* Layer 2: 360° circular ring text — GPU-composited pure concentric orbit around (50%, 50%) */}
+      {/* Layer 2: Bold 360° circular ring text — GPU-composited pure concentric orbit */}
       <svg
         viewBox="0 0 200 200"
         fill="none"
@@ -72,18 +72,18 @@ export function HolzEmblem({
         }`}
       >
         <defs>
-          {/* Full clockwise 360° circle starting at 212° (just before MİMARLIK so no glyph crosses 0%/100%) */}
+          {/* Full clockwise 360° circle (r=87.5) starting at 212° so no word crosses 0%/100% */}
           <path
             id={pathId}
-            d="M 30.46 56.55 A 82 82 0 1 1 169.54 143.45 A 82 82 0 1 1 30.46 56.55"
+            d="M 25.80 53.63 A 87.5 87.5 0 1 1 174.20 146.37 A 87.5 87.5 0 1 1 25.80 53.63"
           />
         </defs>
         <text
           fill={textFill}
           fontFamily="var(--font-sans), Inter, -apple-system, BlinkMacSystemFont, sans-serif"
-          fontSize="14.2"
-          fontWeight="600"
-          letterSpacing="3.4"
+          fontSize="18"
+          fontWeight="700"
+          letterSpacing="2.8"
           dominantBaseline="central"
         >
           {RING_SEGMENTS.map((seg) => (
@@ -118,29 +118,34 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const markSize =
     size === 'xl'
-      ? 'h-28 w-28 sm:h-36 sm:w-36'
+      ? 'h-36 w-36 sm:h-44 sm:w-44'
       : size === 'lg'
-        ? 'h-20 w-20 sm:h-24 sm:w-24'
+        ? 'h-28 w-28 sm:h-32 sm:w-32'
         : size === 'sm'
-          ? 'h-12 w-12'
-          : 'h-14 w-14 xl:h-[60px] xl:w-[60px]'
+          ? 'h-14 w-14'
+          : 'h-16 w-16 xl:h-[72px] xl:w-[72px]'
 
   const wordmarkSize =
     size === 'xl'
-      ? 'text-[2.75rem] sm:text-[3.5rem] tracking-[0.3em]'
+      ? 'text-[3rem] sm:text-[4rem] tracking-[0.3em]'
       : size === 'lg'
-        ? 'text-[30px] sm:text-[34px] tracking-[0.28em]'
+        ? 'text-[34px] sm:text-[40px] tracking-[0.28em]'
         : size === 'sm'
-          ? 'text-[20px] tracking-[0.24em]'
-          : 'text-[24px] xl:text-[27px] tracking-[0.26em]'
+          ? 'text-[22px] tracking-[0.24em]'
+          : 'text-[26px] xl:text-[30px] tracking-[0.26em]'
 
-  const gapSize = size === 'xl' ? 'gap-5 sm:gap-7' : size === 'lg' ? 'gap-4' : 'gap-2.5 sm:gap-3'
+  const gapSize = size === 'xl' ? 'gap-6 sm:gap-8' : size === 'lg' ? 'gap-4 sm:gap-5' : 'gap-2.5 sm:gap-3.5'
 
   const textColor = light ? 'text-white' : 'text-zinc-950'
 
   return (
     <span className={`inline-flex items-center ${gapSize} select-none`}>
-      <HolzEmblem light={light} className={markSize} spinRing={spinRing} slowSpin={size === 'sm' || size === 'md'} />
+      <HolzEmblem
+        light={light}
+        className={markSize}
+        spinRing={spinRing}
+        slowSpin={size === 'sm' || size === 'md'}
+      />
 
       <span className="flex flex-col leading-none">
         <span className={`font-sans font-bold whitespace-nowrap ${wordmarkSize} ${textColor}`}>
@@ -148,7 +153,7 @@ export function BrandLogo({
         </span>
         {showSubtitle && (
           <span
-            className={`mt-2 text-[9.5px] tracking-[0.22em] uppercase whitespace-nowrap ${
+            className={`mt-2.5 text-[10px] tracking-[0.22em] uppercase whitespace-nowrap ${
               light ? 'text-[#C5A072]' : 'text-[#8C6740]'
             }`}
           >
