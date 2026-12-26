@@ -51,9 +51,22 @@ export function Footer() {
 
           <div className="min-w-0 lg:col-span-4">
             <div className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#C5A072]">
-              Showroom &amp; İletişim
+              Mağaza, Fabrika &amp; İletişim
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-300">{SITE_INFO.addressFull}</p>
+            <div className="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
+              <p>
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                  Mağaza / Showroom
+                </span>
+                {SITE_INFO.addressFull}
+              </p>
+              <p>
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                  Fabrika
+                </span>
+                {SITE_INFO.factoryAddressFull}
+              </p>
+            </div>
 
             <div className="mt-4 flex flex-col gap-2">
               <a

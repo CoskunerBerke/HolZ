@@ -195,22 +195,11 @@ export function Hero({ onSelectRoom }: HeroProps) {
               />
             </motion.h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.5, ease: EASE }}
-              className="mt-5 max-w-xl text-[14px] leading-[1.68] text-white/85 sm:mt-6 sm:text-[15.5px] sm:leading-relaxed"
-            >
-              Orman endüstri mühendisliği temeli, önce ergonomi yaklaşımı ve Modern Luxury
-              çizgimizle; Ankara Siteler showroom’umuzda ve kendi atölyemizde A’dan Z’ye doğal ahşap
-              mobilyalar üretiyoruz.
-            </motion.p>
-
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.62, ease: EASE }}
-              className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
+              transition={{ duration: 0.85, delay: 0.55, ease: EASE }}
+              className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
             >
               <div className="w-full sm:w-auto">
                 <MagneticButton

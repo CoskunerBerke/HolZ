@@ -175,10 +175,31 @@ export function ContactSection({
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5632]" />
                 <div>
                   <dt className="text-[11px] font-semibold tracking-[0.16em] uppercase text-zinc-500">
-                    Showroom Adresi
+                    Mağaza / Showroom Adresi
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-zinc-900">
                     {SITE_INFO.addressFull}
+                  </dd>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 py-5">
+                <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5632]" />
+                <div>
+                  <dt className="text-[11px] font-semibold tracking-[0.16em] uppercase text-zinc-500">
+                    Fabrika Adresi
+                  </dt>
+                  <dd className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-zinc-900">
+                    <span>{SITE_INFO.factoryAddressFull}</span>
+                    <a
+                      href={SITE_INFO.factoryMapsDirectionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7A5632] underline underline-offset-4 hover:text-zinc-950 whitespace-nowrap"
+                    >
+                      <span>Yol Tarifi</span>
+                      <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    </a>
                   </dd>
                 </div>
               </div>

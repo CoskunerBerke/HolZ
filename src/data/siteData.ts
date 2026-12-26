@@ -21,6 +21,10 @@ export const SITE_INFO = {
   instagramReelsUrl: 'https://www.instagram.com/holzmobilya/reels/',
   addressShort: 'Karacakaya Cd. No:174, Siteler / Ankara',
   addressFull: 'Altınpark, Karacakaya Cd. No:174, 06160 Altındağ / Ankara',
+  factoryAddressShort: 'Demirhendek Cd. No:20, Siteler / Ankara',
+  factoryAddressFull: 'Demirhendek Cd. No:20, Siteler / Altındağ / Ankara',
+  factoryMapsDirectionsUrl:
+    'https://www.google.com/maps/dir/?api=1&destination=Demirhendek+Cd.+No:20,+Siteler,+Altindag,+Ankara',
   workingHoursWeekday: 'Pazartesi – Cumartesi: 09:00 – 19:00',
   workingHoursSunday: 'Pazar: 12:00 – 18:00',
   googleRating: '4.8',
@@ -155,9 +159,9 @@ export interface FaqItem {
 
 export const HOLZ_FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'HOLZ Ankara Siteler showroom adresi ve çalışma saatleri nedir?',
+    question: 'HOLZ Ankara Siteler mağaza ve fabrika adresleri ile çalışma saatleri nedir?',
     answer:
-      'Showroom’umuz Altınpark, Karacakaya Cd. No:174, 06160 Altındağ / Ankara (Siteler) adresinde yer alır. Pazartesi – Cumartesi 09:00 – 19:00, Pazar 12:00 – 18:00 saatleri arasında hizmet veriyoruz.',
+      'Mağaza / Showroom’umuz Altınpark, Karacakaya Cd. No:174, 06160 Altındağ / Ankara adresinde; üretim fabrikamız ise Demirhendek Cd. No:20, Siteler / Altındağ / Ankara adresinde yer alır. Pazartesi – Cumartesi 09:00 – 19:00, Pazar 12:00 – 18:00 saatleri arasında hizmet veriyoruz.',
   },
   {
     question: 'Showroom koleksiyonlarını evimin ölçüsüne ve rengine göre uyarlayabilir miyim?',
