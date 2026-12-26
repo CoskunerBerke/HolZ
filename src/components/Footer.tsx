@@ -16,9 +16,9 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#100F0E] pb-[calc(5.25rem+env(safe-area-inset-bottom))] pt-14 text-zinc-400 sm:pt-16 md:pb-12">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <a href="#top" aria-label="HOLZ Yukarı Çık">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="min-w-0 sm:col-span-2 lg:col-span-5">
+            <a href="#top" aria-label="HOLZ Yukarı Çık" className="inline-flex max-w-full">
               <BrandLogo light showSubtitle size="lg" />
             </a>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-zinc-400">
@@ -26,12 +26,12 @@ export function Footer() {
               dilerseniz ölçü ve malzeme tercihlerinize göre evinize uyarlıyoruz.
             </p>
             <div className="mt-6 flex items-center gap-3 text-[11px] font-medium tracking-[0.2em] uppercase text-[#C5A072]">
-              <span className="h-[1px] w-7 bg-[#B58E63]" aria-hidden="true" />
+              <span className="h-[1px] w-7 shrink-0 bg-[#B58E63]" aria-hidden="true" />
               <span>İç Mimari · Mobilya · Ankara Siteler</span>
             </div>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <div className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#C5A072]">
               Keşfet
             </div>
@@ -49,7 +49,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="min-w-0 lg:col-span-4">
             <div className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#C5A072]">
               Showroom &amp; İletişim
             </div>
@@ -58,27 +58,31 @@ export function Footer() {
             <div className="mt-4 flex flex-col gap-2">
               <a
                 href={SITE_INFO.mobileHref}
-                className="inline-flex items-center gap-2.5 font-sans text-sm font-semibold tabular-nums text-white transition-colors hover:text-[#C5A072]"
+                className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-sans text-sm font-semibold tabular-nums text-white transition-colors hover:text-[#C5A072]"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
-                <span>{SITE_INFO.mobileDisplay}</span>
-                <span className="text-[10.5px] font-normal uppercase tracking-[0.14em] text-zinc-500">
+                <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
+                  <span>{SITE_INFO.mobileDisplay}</span>
+                </span>
+                <span className="whitespace-nowrap text-[10.5px] font-normal uppercase tracking-[0.14em] text-zinc-500">
                   Cep · WhatsApp
                 </span>
               </a>
               <a
                 href={SITE_INFO.phoneHref}
-                className="inline-flex items-center gap-2.5 font-sans text-sm font-semibold tabular-nums text-white transition-colors hover:text-[#C5A072]"
+                className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-sans text-sm font-semibold tabular-nums text-white transition-colors hover:text-[#C5A072]"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
-                <span>{SITE_INFO.phoneDisplay}</span>
-                <span className="text-[10.5px] font-normal uppercase tracking-[0.14em] text-zinc-500">
+                <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
+                  <span>{SITE_INFO.phoneDisplay}</span>
+                </span>
+                <span className="whitespace-nowrap text-[10.5px] font-normal uppercase tracking-[0.14em] text-zinc-500">
                   Showroom
                 </span>
               </a>
               <a
                 href={SITE_INFO.emailHref}
-                className="inline-flex items-center gap-2.5 font-sans text-sm font-medium text-zinc-200 transition-colors hover:text-[#C5A072]"
+                className="inline-flex items-center gap-2 whitespace-nowrap font-sans text-sm font-medium text-zinc-200 transition-colors hover:text-[#C5A072]"
               >
                 <Mail className="h-3.5 w-3.5 shrink-0 text-[#C5A072]" aria-hidden="true" />
                 <span>{SITE_INFO.email}</span>

@@ -120,7 +120,7 @@ export function BrandLogo({
     size === 'xl'
       ? 'h-36 w-36 sm:h-44 sm:w-44'
       : size === 'lg'
-        ? 'h-28 w-28 sm:h-32 sm:w-32'
+        ? 'h-20 w-20 sm:h-24 sm:w-24 xl:h-28 xl:w-28'
         : size === 'sm'
           ? 'h-14 w-14'
           : 'h-16 w-16 xl:h-[72px] xl:w-[72px]'
@@ -129,17 +129,17 @@ export function BrandLogo({
     size === 'xl'
       ? 'text-[3rem] sm:text-[4rem] tracking-[0.3em]'
       : size === 'lg'
-        ? 'text-[34px] sm:text-[40px] tracking-[0.28em]'
+        ? 'text-[30px] sm:text-[34px] xl:text-[38px] tracking-[0.26em]'
         : size === 'sm'
           ? 'text-[22px] tracking-[0.24em]'
           : 'text-[26px] xl:text-[30px] tracking-[0.26em]'
 
-  const gapSize = size === 'xl' ? 'gap-6 sm:gap-8' : size === 'lg' ? 'gap-4 sm:gap-5' : 'gap-2.5 sm:gap-3.5'
+  const gapSize = size === 'xl' ? 'gap-6 sm:gap-8' : size === 'lg' ? 'gap-3.5 sm:gap-4' : 'gap-2.5 sm:gap-3.5'
 
   const textColor = light ? 'text-white' : 'text-zinc-950'
 
   return (
-    <span className={`inline-flex items-center ${gapSize} select-none`}>
+    <span className={`inline-flex max-w-full items-center ${gapSize} select-none`}>
       <HolzEmblem
         light={light}
         className={markSize}
@@ -147,13 +147,13 @@ export function BrandLogo({
         slowSpin={size === 'sm' || size === 'md'}
       />
 
-      <span className="flex flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none">
         <span className={`font-sans font-bold whitespace-nowrap ${wordmarkSize} ${textColor}`}>
           HOLZ
         </span>
         {showSubtitle && (
           <span
-            className={`mt-2.5 text-[10px] tracking-[0.22em] uppercase whitespace-nowrap ${
+            className={`mt-2 text-[9.5px] leading-relaxed tracking-[0.16em] uppercase sm:text-[10px] sm:tracking-[0.18em] ${
               light ? 'text-[#C5A072]' : 'text-[#8C6740]'
             }`}
           >
