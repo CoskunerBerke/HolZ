@@ -71,6 +71,7 @@ function buildCatalogQuoteItem(
 interface CatalogCardProps {
   item: CatalogPhotoItem
   sizes: string
+  frameMode: 'wide' | 'poster'
   featured?: boolean
   onOpenLightbox: (item: CatalogPhotoItem) => void
   onRequestInfo: (item: CatalogPhotoItem) => void
@@ -79,26 +80,28 @@ interface CatalogCardProps {
 function CatalogCard({
   item,
   sizes,
+  frameMode,
   featured = false,
   onOpenLightbox,
   onRequestInfo,
 }: CatalogCardProps) {
-  const isWideFrame = featured || item.orientation === 'wide' || item.orientation === 'landscape'
-  const aspectPct = ((item.height / item.width) * 100).toFixed(4)
+  const isWideFrame = featured || frameMode === 'wide'
+  // Uniform architectural aspect ratios so every card in the same row has the exact same photo & card height
+  const uniformAspectPct = isWideFrame ? '56.25%' : '108%'
 
   return (
-    <article className="group flex flex-col border border-black/10 bg-white transition-colors duration-300 hover:border-[#B58E63]/80">
+    <article className="group flex h-full flex-col border border-black/10 bg-white transition-colors duration-300 hover:border-[#B58E63]/80">
       {/* Official HOLZ Architectural Poster Frame wrapping every catalog photograph cleanly */}
       <button
         type="button"
         onClick={() => onOpenLightbox(item)}
         aria-label={`Katalog No. ${item.number} ${item.title} fotoğrafını büyüt`}
-        className="relative block w-full cursor-pointer overflow-hidden bg-white p-0 text-left focus-visible:outline-2 focus-visible:outline-[#8C6740]"
+        className="relative block w-full shrink-0 cursor-pointer overflow-hidden bg-white p-0 text-left focus-visible:outline-2 focus-visible:outline-[#8C6740]"
       >
         <HolzPosterFrame variant={isWideFrame ? 'wide' : 'poster'}>
           <div
             className="relative h-0 w-full overflow-hidden bg-[#161514]"
-            style={{ paddingBottom: `${aspectPct}%` }}
+            style={{ paddingBottom: uniformAspectPct }}
           >
             <img
               src={featured || item.width <= 640 ? item.image : item.thumb}
@@ -109,7 +112,7 @@ function CatalogCard({
               alt={`HOLZ Katalog No. ${item.number} — ${item.title}`}
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 block h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className="absolute inset-0 block h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
 
             {/* Subtle hover-only expand indicator inside the inner photo corner */}
@@ -132,7 +135,7 @@ function CatalogCard({
             </span>
             <span>{item.categoryLabel}</span>
           </p>
-          <h3 className="mt-1.5 font-display text-[1.35rem] font-medium leading-snug text-zinc-950 transition-colors group-hover:text-[#7A5632] sm:text-2xl">
+          <h3 className="mt-1.5 line-clamp-2 font-display text-[1.28rem] font-medium leading-snug text-zinc-950 transition-colors group-hover:text-[#7A5632] sm:text-[1.42rem]">
             <button
               type="button"
               onClick={() => onOpenLightbox(item)}
@@ -146,7 +149,7 @@ function CatalogCard({
           </p>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-black/10 pt-3.5">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-black/10 pt-3.5">
           <button
             type="button"
             onClick={() => onOpenLightbox(item)}
@@ -685,14 +688,20 @@ export function CatalogShowcase({ onSelectCatalogPiece }: CatalogShowcaseProps) 
     return CATALOG_ITEMS.filter((item) => item.category === activeCategory)
   }, [activeCategory])
 
-  // Split panoramic studio spreads (1424x774) from square/portrait/landscape detail plates
-  // so every piece displays at its exact natural aspect ratio without clipping or grid holes
+  // Group all horizontal spreads (wide 1.84 & landscape 1.73) into uniform 16:9 2-column rows,
+  // and all portrait/square studio plates (0.82–1.00) into strictly equal-height 10:11 grid rows
   const wideItems = useMemo(
-    () => filteredItems.filter((item) => item.orientation === 'wide'),
+    () =>
+      filteredItems.filter(
+        (item) => item.orientation === 'wide' || item.orientation === 'landscape'
+      ),
     [filteredItems]
   )
   const studioItems = useMemo(
-    () => filteredItems.filter((item) => item.orientation !== 'wide'),
+    () =>
+      filteredItems.filter(
+        (item) => item.orientation !== 'wide' && item.orientation !== 'landscape'
+      ),
     [filteredItems]
   )
 
@@ -841,15 +850,16 @@ export function CatalogShowcase({ onSelectCatalogPiece }: CatalogShowcaseProps) 
           </div>
         </div>
 
-        {/* Tier 1: Panoramic Wide Studio Spreads (1424×774) */}
+        {/* Tier 1: Uniform 16:9 Horizontal Salon Spreads (equal-height 2-column rows) */}
         {wideItems.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
             {wideItems.map((item, idx) => {
               const isLeadFull = leadWideSpansFull && idx === 0
               return (
-                <div key={item.id} className={isLeadFull ? 'md:col-span-2' : ''}>
+                <div key={item.id} className={isLeadFull ? 'h-full md:col-span-2' : 'h-full'}>
                   <CatalogCard
                     item={item}
+                    frameMode="wide"
                     featured={isLeadFull}
                     sizes={
                       isLeadFull
@@ -865,34 +875,29 @@ export function CatalogShowcase({ onSelectCatalogPiece }: CatalogShowcaseProps) 
           </div>
         ) : null}
 
-        {/* Tier 2: Natural-Aspect Studio Plates (Portrait, Square & Landscape — zero clipping, zero empty gaps) */}
+        {/* Tier 2: Uniform 10:11 Portrait & Square Detail Plates (strict equal-height architectural grid) */}
         {studioItems.length > 0 ? (
-          studioItems.length <= 2 ? (
-            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {studioItems.map((item) => (
+          <div
+            className={`mt-6 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 ${
+              studioItems.length <= 2
+                ? ''
+                : studioItems.length <= 3
+                  ? 'lg:grid-cols-3'
+                  : 'lg:grid-cols-3 xl:grid-cols-4'
+            }`}
+          >
+            {studioItems.map((item) => (
+              <div key={item.id} className="h-full">
                 <CatalogCard
-                  key={item.id}
                   item={item}
-                  sizes="(max-width: 640px) 100vw, 640px"
+                  frameMode="poster"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 340px"
                   onOpenLightbox={handleOpenLightbox}
                   onRequestInfo={handleRequestPieceInfo}
                 />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-6 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
-              {studioItems.map((item) => (
-                <div key={item.id} className="break-inside-avoid">
-                  <CatalogCard
-                    item={item}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 460px"
-                    onOpenLightbox={handleOpenLightbox}
-                    onRequestInfo={handleRequestPieceInfo}
-                  />
-                </div>
-              ))}
-            </div>
-          )
+              </div>
+            ))}
+          </div>
         ) : null}
 
         {/* Bottom Subtle Dealer Prompt Strip */}
