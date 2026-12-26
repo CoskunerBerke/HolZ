@@ -4,13 +4,11 @@ import {
   AlertCircle,
   ArrowUpRight,
   Building2,
-  CheckCircle2,
   ChevronDown,
   Clock,
   Compass,
   Image as ImageIcon,
   Instagram,
-  Loader2,
   Mail,
   Map as MapIcon,
   MapPin,
@@ -41,9 +39,6 @@ interface ContactSectionProps {
 }
 
 interface SubmitResultState {
-  inquiryId: string
-  delivered: boolean
-  photoDelivered: boolean
   whatsappUrl: string
 }
 
@@ -61,9 +56,7 @@ export function ContactSection({
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [message, setMessage] = useState('')
-  const [honeypot, setHoneypot] = useState('')
   const [formError, setFormError] = useState<string | null>(null)
-  const [submitting, setSubmitting] = useState(false)
   const [submitResult, setSubmitResult] = useState<SubmitResultState | null>(null)
   const [mapMode, setMapMode] = useState<'satellite' | 'roadmap'>('satellite')
   const [buildingLightboxOpen, setBuildingLightboxOpen] = useState(false)
@@ -98,11 +91,9 @@ export function ContactSection({
     setSubmitResult(null)
   }, [prefilledNote, prefillVersion])
 
-  const buildCurrentWhatsAppUrl = (inquiryId?: string, formattedPhone?: string) => {
+  const buildCurrentWhatsAppUrl = (formattedPhone?: string) => {
     const lines: string[] = [
-      inquiryId
-        ? `Merhaba HOLZ, showroom / bilgi talebim (${inquiryId}):`
-        : 'Merhaba HOLZ, showroom koleksiyonları ve randevu hakkında bilgi almak istiyorum.',
+      'Merhaba HOLZ, showroom randevusu ve ürünler hakkında bilgi almak istiyorum.',
     ]
     if (name.trim()) lines.push(`Ad Soyad: ${name.trim()}`)
     if (formattedPhone || phone.trim()) lines.push(`Telefon: ${formattedPhone || phone.trim()}`)
@@ -117,10 +108,10 @@ export function ContactSection({
       lines.push(`İlham / Referans Bağlantısı: ${attachedReferenceUrl.trim()}`)
     }
     if (attachedPhoto) {
-      lines.push(`Referans Fotoğraf: "${attachedPhoto.name}"`)
+      lines.push(`Referans Fotoğraf: "${attachedPhoto.name}" (sohbette paylaşacağım)`)
     }
     if (message.trim()) {
-      lines.push(`Ölçü & Proje Notu: ${message.trim()}`)
+      lines.push(`Ölçü & Randevu Notu: ${message.trim()}`)
     }
     return buildWhatsAppUrl(lines.join('\n'))
   }
@@ -131,7 +122,7 @@ export function ContactSection({
     [name, phone, message, selectedItems, attachedPhoto, attachedReferenceUrl]
   )
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     setFormError(null)
 
@@ -147,73 +138,10 @@ export function ContactSection({
       return
     }
 
-    setSubmitting(true)
-    try {
-      const payload = JSON.stringify({
-        name: cleanName,
-        phone: phoneCheck.formatted,
-        message: message.trim(),
-        items: selectedItems.map(formatQuoteItemLine),
-        referenceUrl: attachedReferenceUrl.trim(),
-        referenceImageDataUrl: attachedPhoto?.dataUrl || '',
-        website: honeypot,
-      })
-
-      let resp = await fetch('/api/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: payload,
-      })
-
-      // Apache mod_rewrite devre dışıysa doğrudan /api/inquiry.php üzerinden dene
-      if (resp.status === 404 || resp.status === 405) {
-        const phpResp = await fetch('/api/inquiry.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: payload,
-        })
-        if (phpResp.status !== 404) {
-          resp = phpResp
-        }
-      }
-
-      const data = await resp.json().catch(() => null)
-
-      if (!resp.ok || !data?.ok) {
-        // Yerel önizleme (404) durumunda sahte onay göstermek yerine dürüst WhatsApp aktarımı sun
-        if (resp.status === 404) {
-          const fallbackId = `HLZ-${Date.now().toString(36).slice(-5).toUpperCase()}`
-          setSubmitResult({
-            inquiryId: fallbackId,
-            delivered: false,
-            photoDelivered: false,
-            whatsappUrl: buildCurrentWhatsAppUrl(fallbackId, phoneCheck.formatted),
-          })
-          return
-        }
-        setFormError(data?.error || 'Talep gönderilirken bir sorun oluştu. Lütfen tekrar deneyin.')
-        return
-      }
-
-      const id = String(data.inquiryId || '')
-      setPhone(phoneCheck.formatted)
-      setSubmitResult({
-        inquiryId: id,
-        delivered: Boolean(data.delivered),
-        photoDelivered: Boolean(data.photoDelivered),
-        whatsappUrl: buildCurrentWhatsAppUrl(id, phoneCheck.formatted),
-      })
-    } catch {
-      const fallbackId = `HLZ-${Date.now().toString(36).slice(-5).toUpperCase()}`
-      setSubmitResult({
-        inquiryId: fallbackId,
-        delivered: false,
-        photoDelivered: false,
-        whatsappUrl: buildCurrentWhatsAppUrl(fallbackId, phoneCheck.formatted),
-      })
-    } finally {
-      setSubmitting(false)
-    }
+    setPhone(phoneCheck.formatted)
+    const whatsappUrl = buildCurrentWhatsAppUrl(phoneCheck.formatted)
+    setSubmitResult({ whatsappUrl })
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
   }
 
   return (
@@ -374,8 +302,11 @@ export function ContactSection({
                   Showroom Randevu &amp; Bilgi Formu
                 </h3>
                 <p className="mt-1 text-sm text-zinc-600">
-                  İletişim bilgilerinizi ve ölçü/ilham notunuzu bırakın; mimar ekibimiz size aynı gün
-                  dönüş yapsın.
+                  Bilgilerinizi ve notunuzu yazın; mesajınız doğrudan WhatsApp hattımıza (
+                  <span className="font-semibold tabular-nums text-zinc-800">
+                    {SITE_INFO.mobileDisplay}
+                  </span>
+                  ) aktarılsın.
                 </p>
               </div>
 
@@ -482,44 +413,25 @@ export function ContactSection({
 
               {submitResult ? (
                 <div className="py-8 space-y-6">
-                  {submitResult.delivered ? (
-                    <div className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#7A5632]" />
-                      <div>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7A5632]">
-                          Talep No: {submitResult.inquiryId}
-                        </p>
-                        <h4 className="mt-1 font-display text-xl font-bold text-zinc-950">
-                          Talebiniz Atölyemize İletildi
-                        </h4>
-                        <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
-                          Teşekkürler <span className="font-medium text-zinc-900">{name}</span>.
-                          HOLZ ekibimiz{' '}
-                          <span className="font-medium text-zinc-900 tabular-nums">{phone}</span>{' '}
-                          numarası üzerinden dönüş yapacaktır.
-                          {submitResult.photoDelivered
-                            ? ' Referans fotoğrafınız da başarıyla eklendi.'
-                            : ''}
-                        </p>
-                      </div>
+                  <div className="flex items-start gap-3 border border-stone-300 bg-white p-5">
+                    <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#7A5632]" />
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7A5632] tabular-nums">
+                        WhatsApp · {SITE_INFO.mobileDisplay}
+                      </p>
+                      <h4 className="mt-1 font-display text-xl font-medium text-zinc-950">
+                        WhatsApp Sohbetiniz Hazır
+                      </h4>
+                      <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
+                        Mesajınız yeni sekmede WhatsApp’a yönlendirildi. Otomatik açılmadıysa
+                        aşağıdaki butona tıklayarak doğrudan{' '}
+                        <span className="font-semibold tabular-nums text-zinc-900">
+                          {SITE_INFO.mobileDisplay}
+                        </span>{' '}
+                        hattımıza gönderebilirsiniz.
+                      </p>
                     </div>
-                  ) : (
-                    <div className="flex items-start gap-3 border border-stone-300 bg-white p-4">
-                      <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#7A5632]" />
-                      <div>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7A5632]">
-                          Hazır Talep No: {submitResult.inquiryId}
-                        </p>
-                        <h4 className="mt-1 font-display text-lg font-bold text-zinc-950">
-                          Talebinizi Tek Tıkla WhatsApp’tan Gönderin
-                        </h4>
-                        <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
-                          Form özetiniz ve seçtiğiniz parçalar hazırlandı. En hızlı mimari dönüş için
-                          aşağıdaki düğmeyle WhatsApp hattımıza doğrudan iletebilirsiniz.
-                        </p>
-                      </div>
-                    </div>
-                  )}
+                  </div>
 
                   <div className="flex flex-wrap gap-3">
                     <a
@@ -529,15 +441,8 @@ export function ContactSection({
                       className="inline-flex items-center gap-2 bg-zinc-950 px-5 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-white hover:bg-zinc-800"
                     >
                       <MessageCircle className="h-3.5 w-3.5 text-[#C5A072]" />
-                      <span>WhatsApp’tan Gönder</span>
+                      <span>WhatsApp’ı Aç · {SITE_INFO.mobileDisplay}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                    <a
-                      href={SITE_INFO.phoneHref}
-                      className="inline-flex items-center gap-2 border border-stone-300 bg-white px-5 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-zinc-900 hover:border-zinc-950"
-                    >
-                      <Phone className="h-3.5 w-3.5 text-[#7A5632]" />
-                      <span>Ara: {SITE_INFO.phoneCompact}</span>
                     </a>
                     <button
                       type="button"
@@ -549,24 +454,12 @@ export function ContactSection({
                       }}
                       className="border border-stone-300 bg-transparent px-4 py-3 text-xs font-semibold tracking-[0.14em] uppercase text-zinc-700 hover:border-zinc-950 cursor-pointer"
                     >
-                      Yeni Talep
+                      Yeni Mesaj
                     </button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
-                  {/* Anti-spam honeypot field (hidden from real users) */}
-                  <input
-                    type="text"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={honeypot}
-                    onChange={(e) => setHoneypot(e.target.value)}
-                    aria-hidden="true"
-                    className="hidden"
-                  />
-
                   {formError && (
                     <div
                       role="alert"
@@ -633,32 +526,14 @@ export function ContactSection({
                     />
                   </div>
 
-                  <div className="flex flex-col gap-3 sm:flex-row">
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="inline-flex flex-1 items-center justify-center gap-2 bg-zinc-950 px-6 py-4 text-xs font-semibold tracking-[0.16em] uppercase text-white transition-colors duration-200 hover:bg-zinc-800 disabled:opacity-50 cursor-pointer"
-                    >
-                      {submitting ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                          <span>Gönderiliyor...</span>
-                        </>
-                      ) : (
-                        <span>Randevu &amp; Teklif Talebi Gönder</span>
-                      )}
-                    </button>
-
-                    <a
-                      href={directWhatsAppUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 border border-zinc-950 bg-white px-5 py-4 text-xs font-semibold tracking-[0.14em] uppercase text-zinc-950 transition-colors hover:bg-zinc-950 hover:text-white whitespace-nowrap"
-                    >
-                      <MessageCircle className="h-4 w-4 text-[#7A5632]" />
-                      <span>WhatsApp</span>
-                    </a>
-                  </div>
+                  <button
+                    type="submit"
+                    className="inline-flex w-full items-center justify-center gap-2.5 bg-zinc-950 px-6 py-4 text-xs font-semibold tracking-[0.15em] uppercase text-white transition-colors duration-200 hover:bg-[#7A5632] cursor-pointer"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0 text-[#C5A072]" />
+                    <span>WhatsApp ile Gönder · {SITE_INFO.mobileDisplay}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#C5A072]" />
+                  </button>
 
                   <p className="text-[11px] leading-relaxed text-zinc-500">
                     Bilgileriniz 6698 sayılı KVKK kapsamında yalnızca özel üretim teklifinizin
