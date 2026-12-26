@@ -1,57 +1,52 @@
 ===============================================================================
-HOLZ (https://www.holz.com.tr) — İSİMTESCİL + FİLEZİLLA YÜKLEME REHBERİ
+HOLZ (https://www.holz.com.tr) — İSİMTESCİL HYBRİD HOSTİNG (WINDOWS / IIS)
+FİLEZİLLA YÜKLEME REHBERİ
 ===============================================================================
 
-1) HANGİ DOSYALAR YÜKLENECEK?
-   Bu projedeki "dist" klasörünün KENDİSİNİ değil, İÇİNDEKİ TÜM DOSYA VE
-   KLASÖRLERİ FileZilla ile sunucudaki "public_html" klasörünün içine atın:
+1) FTP BİLGİLERİNİ NEREDEN ALACAKSIN?
+   İsimtescil Hybrid Hosting Panel ekranında:
+   - Ortadaki "Hosting Bilgilerim" butonuna tıkla (Panel ve FTP bilgilerin orada
+     yazar: FTP Sunucusu, Kullanıcı Adı, Şifre).
+   - Eğer FTP şifresi görünmüyorsa hemen yanındaki "FTP Yönetimi" sekmesinden
+     mevcut FTP şifreni yenileyebilir veya yeni FTP kullanıcısı oluşturabilirsin.
 
-   Kaynak (Bilgisayarınız):
-     C:\Users\berke\OneDrive\Masaüstü\Web sitesi\HolZ\dist\
+2) FİLEZİLLA İLE BAĞLANMA:
+   - Sunucu (Host): ftp.holz.com.tr (veya Hosting Bilgilerim'de yazan IP adresi)
+   - Kullanıcı Adı & Şifre: Hosting Bilgilerim / FTP Yönetimi'ndeki bilgilerin
+   - Kapı (Port): 21
+   - Hızlı Bağlan'a bas.
 
-   Hedef (İsimtescil cPanel FTP):
-     /public_html/
+3) HANGİ KLASÖRE NE YÜKLENECEK?
+   - Sağ tarafta (sunucuda) genellikle "httpdocs" veya "wwwroot" (hangisinin
+     içinde İsimtescil'in default.htm / index.htm sayfası varsa o) klasörüne gir.
+   - İçinde eski kurulumdan kalan default.htm / default.html / default.aspx /
+     index.htm varsa sil.
+   - Sol tarafta (bilgisayarında) şu klasörün İÇİNE gir:
+       C:\Users\berke\OneDrive\Masaüstü\Web sitesi\HolZ\dist\
+   - "dist" klasörünün KENDİSİNİ değil, İÇİNDEKİ TÜM DOSYA VE KLASÖRLERİ seç
+     (Ctrl+A) ve sağdaki "httpdocs" (veya "wwwroot") klasörünün içine sürükle:
+       * web.config         (Windows IIS HTTPS + www.holz.com.tr + WebP MIME + Güvenlik)
+       * index.html         (Ana sayfa + SEO + GEO Schema.org)
+       * robots.txt         (Google + ChatGPT/Claude/Perplexity/Gemini izinleri)
+       * sitemap.xml        (Google Görsel & Sayfa Site Haritası)
+       * llms.txt & llms-full.txt (Yapay Zeka GEO profili)
+       * site.webmanifest, og-holz-showroom.jpg, apple-touch-icon.png, favicon-32x32.png, icon-*.png
+       * showroom-building.webp, showroom-building-960w.webp
+       * api/ (inquiry.php), assets/, rooms/, catalog/, kartela/, textures/
 
-   Yüklenecek dosyalar arasında şunların mutlaka olduğuna emin olun:
-     - .htaccess          (HTTPS + www.holz.com.tr yönlendirme, hız & güvenlik)
-     - index.html         (Ana sayfa + SEO + GEO Schema.org)
-     - robots.txt         (Google + ChatGPT/Claude/Perplexity/Gemini izinleri)
-     - sitemap.xml        (Google Görsel & Sayfa Site Haritası)
-     - llms.txt           (Yapay Zeka GEO profili)
-     - llms-full.txt      (Yapay Zeka detaylı ürün/ölçü kataloğu)
-     - site.webmanifest   (Mobil uygulama/ikon manifesti)
-     - og-holz-showroom.jpg, apple-touch-icon.png, favicon-32x32.png, icon-*.png
-     - showroom-building.webp, showroom-building-960w.webp
-     - api/               (içinde inquiry.php — iletişim formunu info@holz.com.tr'ye yollar)
-     - assets/, rooms/, catalog/, kartela/, textures/
+4) HYBRİD PANELDE YAPILACAK 2 HIZLI AYAR:
+   a) E-Posta Yönetimi:
+      Paneldeki "E-Posta Yönetimi" butonundan "info@holz.com.tr" hesabını aç.
+   b) SSL (HTTPS):
+      İsimtescil müşteri panelinden "holz.com.tr" için SSL'in aktif olduğunu
+      doğrula. (SSL aktif değilse geçici olarak SSL açılana kadar tarayıcıda
+      güvenlik uyarısı görünebilir; SSL aktif olunca https://www.holz.com.tr
+      otomatik kilitli açılır.)
 
-2) FİLEZİLLA'DA ".htaccess" DOSYASININ GÖRÜNMESİ İÇİN:
-   - FileZilla üst menüsünden "Sunucu (Server)" > "Gizli dosyaları göstermeye zorla"
-     seçeneğini işaretleyin.
-   - "dist" içindeki ".htaccess" dosyasının "/public_html/.htaccess" olarak
-     karşıya geçtiğini mutlaka doğrulayın.
-   - Karşıda eski kurulumdan kalma "default.html" veya "index.php" varsa silin
-     (yalnızca bizim "index.html" ve ".htaccess" kalsın).
-
-3) İSİMTESCİL cPANEL'DE YAPILACAK 2 HIZLI AYAR:
-   a) Ücretsiz SSL (HTTPS):
-      cPanel > SSL/TLS Status (veya Let's Encrypt) kısmından "holz.com.tr" ve
-      "www.holz.com.tr" için SSL sertifikasının AKTİF olduğunu doğrulayın.
-      SSL aktif olduğunda .htaccess tüm ziyaretçileri otomatik olarak
-      https://www.holz.com.tr adresine yönlendirir.
-   b) E-Posta (info@holz.com.tr):
-      cPanel > E-posta Hesapları kısmından "info@holz.com.tr" hesabını oluşturun.
-      İletişim formundan gelen talepler ve yüklenen referans fotoğrafları
-      doğrudan info@holz.com.tr adresine düşer (ve müşteriye anında WhatsApp
-      0532 678 08 27 aktarım seçeneği de sunulur).
-
-4) YAYINDAN SONRA SEO & GEO KONTROLÜ (5 DAKİKA):
-   - https://www.holz.com.tr/                 (Site açılıyor mu?)
-   - https://www.holz.com.tr/robots.txt       (AI & Google kuralları görünüyor mu?)
-   - https://www.holz.com.tr/sitemap.xml      (Site haritası açılıyor mu?)
-   - https://www.holz.com.tr/llms.txt         (GEO AI profili açılıyor mu?)
-   - Google Search Console (search.google.com/search-console) üzerinden
-     "https://www.holz.com.tr" mülkünü doğrulayıp "sitemap.xml" dosyasını gönderin.
-   - Google İşletme Profili (Google Maps) kaydınızdaki web sitesi bağlantısını
-     "https://www.holz.com.tr" olarak güncelleyin.
+5) YAYINDAN SONRA KONTROL:
+   - https://www.holz.com.tr/
+   - https://www.holz.com.tr/robots.txt
+   - https://www.holz.com.tr/sitemap.xml
+   - https://www.holz.com.tr/llms.txt
+   - Google Search Console -> https://www.holz.com.tr/sitemap.xml gönder.
 ===============================================================================

@@ -286,8 +286,11 @@ function holz_send_email(
     }
 
     $headerStr = implode("\r\n", $headers);
-    $ok = @mail($to, $subject, $body, $headerStr, '-f' . $fromEmail);
-    if (!$ok) {
+    $isWindows = (DIRECTORY_SEPARATOR === '\\');
+    $ok = $isWindows
+        ? @mail($to, $subject, $body, $headerStr)
+        : @mail($to, $subject, $body, $headerStr, '-f' . $fromEmail);
+    if (!$ok && !$isWindows) {
         $ok = @mail($to, $subject, $body, $headerStr);
     }
     return (bool)$ok;
