@@ -365,9 +365,10 @@
       }
     </script>
   </head>
-  <body class="bg-[#F4F0EA] text-[#1C1B19] antialiased selection:bg-[#B58E63]/25">
-    <div id="root">
-      <!-- Arama motoru ve yapay zeka (GEO/AEO) tarayıcıları için anında okunabilir semantik içerik; tarayıcıda React yüklendiğinde yerini etkileşimli arayüze bırakır -->
+  <body class="bg-[#0B0A09] text-[#1C1B19] antialiased selection:bg-[#B58E63]/25">
+    <div id="root" style="min-height:100vh;background:#0B0A09;"></div>
+    <noscript>
+      <!-- JavaScript kapalı tarayıcılar ve JS çalıştırmayan arama/yapay zeka (GEO/AEO) botları için semantik içerik -->
       <main style="background:#0B0A09;color:#F4F0EA;min-height:100vh;padding:48px 24px;font-family:Inter,sans-serif;max-width:960px;margin:0 auto;">
         <header>
           <p>HOLZ — Mimarlık · Üretim · Proje · Tasarım</p>
@@ -416,7 +417,7 @@
           <p>Çalışma Saatleri: Pazartesi – Cumartesi 09:00 – 19:00 | Pazar 12:00 – 18:00</p>
         </section>
       </main>
-    </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
