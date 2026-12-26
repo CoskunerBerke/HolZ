@@ -201,9 +201,9 @@ export function Hero({ onSelectRoom }: HeroProps) {
               transition={{ duration: 0.85, delay: 0.5, ease: EASE }}
               className="mt-5 max-w-xl text-[14px] leading-[1.68] text-white/85 sm:mt-6 sm:text-[15.5px] sm:leading-relaxed"
             >
-              Ankara Siteler showroom’umuzda masif ahşap, doğal taş ve rafine döşeme işçiliğiyle
-              hazırlanan koleksiyonlarımızı keşfedin; dilerseniz evinizin ölçüsüne göre
-              kişiselleştirin.
+              Orman endüstri mühendisliği temeli, önce ergonomi yaklaşımı ve Modern Luxury
+              çizgimizle; Ankara Siteler showroom’umuzda ve kendi atölyemizde A’dan Z’ye doğal ahşap
+              mobilyalar üretiyoruz.
             </motion.p>
 
             <motion.div

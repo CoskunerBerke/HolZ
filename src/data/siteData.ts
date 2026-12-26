@@ -51,25 +51,25 @@ export const CORPORATE_PILLARS: PillarItem[] = [
     number: '01',
     title: 'Mimarlık',
     description:
-      'İç mimar ekibimizle mekanınızın ışık, aks ve ölçü dengesine uygun yerleşim planı çıkarıyor; mobilyayı mekanla bütünleştiriyoruz.',
+      'Bir mühendis gözüyle önce ergonomi gelir. İç mimar ekibimiz hayal gücünüzü bozmadan, mekânınıza en doğru ve yaşanabilir ölçüyü kazandırır.',
   },
   {
     number: '02',
     title: 'Üretim',
     description:
-      'Ankara Siteler’de üretim şeflerimizin kontrolünde masif ahşap, özel lake, metal ve döşeme işçiliğini birebir kendi atölyemizde yürütüyoruz.',
+      'İşin mutfağından gelen 10 yılı aşkın üretim müdürlüğü birikimiyle, bir evin A’dan Z’ye tüm mobilyalarını kendi Siteler atölyemizde imal ediyoruz.',
   },
   {
     number: '03',
     title: 'Proje',
     description:
-      'Koltuk takımından özel ölçü TV ünitesine, kitaplıktan balkon mobilyasına kadar hayalinizdeki tasarımı görselden birebir projelendiriyoruz.',
+      'Özel yaşam alanları ve giyinme odalarının yanı sıra otel, villa ve mimarlık ofisi projelerine teknik üretim ve corner desteği sağlıyoruz.',
   },
   {
     number: '04',
     title: 'Tasarım',
     description:
-      'Doğal ceviz, traverten taş, füme cam, pirinç ve yüksek yoğunluklu döşemelik kumaşlarla yıllar boyu formunu koruyan parçalar hazırlıyoruz.',
+      'Modern Luxury çizgimizi doğal masif ahşabın kalıcılığıyla buluşturuyor; satış öncesinden teslim sonrasına kadar süren şeffaf bir güven sunuyoruz.',
   },
 ]
 

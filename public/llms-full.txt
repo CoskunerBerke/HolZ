@@ -3,9 +3,10 @@
 Son Güncelleme: 2026-12-26
 Kanonik URL: https://www.holz.com.tr/
 
-## 1. Marka Kimliği ve Konum
-- **Resmi Ad:** HOLZ
-- **Slogan:** En büyük amacımız; kalıcı bir estetiği miras bırakmak.
+## 1. Marka Kimliği, Kurucu Hikayesi ve Konum
+- **Resmi Ad:** HOLZ (Almancada "ahşap" anlamına gelir)
+- **Kurucu:** Osman Gazi Koyuncu (1982 doğumlu; liseden sonra Almanya'da 3 yıllık eğitim mücadelesi, ardından İstanbul Üniversitesi Orman Endüstri Mühendisliği mezunu; sektörde öncü firmalarda yaklaşık 10 yıl Üretim Müdürlüğü yaptıktan sonra ~2015'te Ankara Siteler'de HOLZ'u kurdu)
+- **Slogan & Felsefe:** "En büyük amacımız; kalıcı bir estetiği miras bırakmak." / "Tarz nereye giderse gitsin, hangi lüks materyal eklenirse eklensin değişmeyecek tek şey doğal ahşaptır." — Mühendislik gözüyle önce ergonomi, Modern Luxury tasarım anlayışı, A'dan Z'ye kendi üretimi (konut, giyinme odası, otel ve mimari projeler, corner bayilik desteği) ve satış sonrası güven.
 - **Dört Ana Disiplin:** Mimarlık · Üretim · Proje · Tasarım
 - **Showroom & Atölye Konumu:** Altınpark, Karacakaya Cd. No:174, 06160 Altındağ / Ankara (Ankara Siteler Mobilya Merkezi)
 - **Coğrafi Koordinatlar:** 39.9559305° K, 32.9055805° D

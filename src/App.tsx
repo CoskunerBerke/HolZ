@@ -45,17 +45,17 @@ export interface InquiryAttachmentPayload {
 }
 
 const MANIFESTO_TEXT =
-  'En büyük amacımız; kalıcı bir estetiği miras bırakmak. Ankara Siteler showroom’umuzda zamansız mobilya koleksiyonlarımızı sunuyor; dilediğiniz ölçülerde ve renklerde yaşam alanınıza uyarlıyoruz.'
+  'Tarz nereye giderse gitsin, değişmeyecek tek şey doğal ahşaptır. Mühendislik disiplini ve ergonomiyle başlayan her HOLZ tasarımı; yalnızca bir eşya değil, kalıcı bir estetik ve yıllara yayılan güven olarak yaşam alanınıza yerleşir.'
 
 const MANIFESTO_HIGHLIGHTS = [
-  'kalıcı bir estetiği miras bırakmak.',
-  'zamansız mobilya koleksiyonlarımızı sunuyor;',
-  'yaşam alanınıza uyarlıyoruz.',
+  'değişmeyecek tek şey doğal ahşaptır.',
+  'Mühendislik disiplini ve ergonomiyle',
+  'kalıcı bir estetik ve yıllara yayılan güven',
 ] as const
 
 const VELOCITY_RIBBON_ROWS = [
-  'İç Mimari · Proje · Mobilya · Üretim',
-  'Showroom Koleksiyonları · Katalog Seçkisi · Kastamonu Vision Kartelası · Ankara Siteler',
+  'Mimarlık · Üretim · Proje · Tasarım — Doğal Ahşap · Modern Luxury',
+  'Önce Ergonomi · A’dan Z’ye Kendi Üretimimiz · Kastamonu Vision Kartelası · Ankara Siteler',
 ] as const
 
 export function App() {

@@ -54,10 +54,10 @@ const BESPOKE_STEPS: ReadonlyArray<BespokeStep> = [
   },
   {
     number: '02',
-    title: 'Mekân Ölçüsü & 3B Plan',
+    title: 'Ergonomi, Ölçü & 3B Plan',
     description:
-      'İç mimar ekibimiz odanızın gerçek ölçülerine, geçiş akslarına ve ışık yönüne göre teknik oranları yeniden kurgular.',
-    detail: 'Santimetre Hassasiyeti · İç Mimari Danışmanlık',
+      'Önce ergonomi ilkesiyle iç mimar ekibimiz hayal gücünüzü bozmadan odanızın gerçek ölçülerine, geçiş akslarına ve ışık yönüne en doğru teknik oranı kurgular.',
+    detail: 'Önce Ergonomi · Mühendislik & Mimari Plan',
   },
   {
     number: '03',
@@ -79,8 +79,9 @@ const ROOM_TYPES = [
   'Salon & Oturma',
   'Yemek Odası',
   'Yatak Odası',
+  'Giyinme Odası',
   'TV Ünitesi & Duvar',
-  'Balkon & Özel Parça',
+  'Otel & Mimari Proje',
 ] as const
 
 type RoomTypeOption = (typeof ROOM_TYPES)[number]

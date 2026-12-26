@@ -83,20 +83,21 @@ export function AboutWorkshop() {
 
             <BlurRevealText
               as="h2"
-              text="Doğal ahşabın sıcaklığı, mimari bir disiplinle."
+              text="Değişmeyecek tek şey, doğal ahşabın kendisidir."
               className="mt-5 font-display text-4xl font-medium leading-[1.06] tracking-[-0.01em] text-zinc-950 sm:text-5xl lg:text-6xl"
             />
 
             <p className="mt-7 max-w-xl text-base leading-relaxed text-zinc-600">
-              HOLZ, Ankara Siteler Karacakaya Caddesi’ndeki showroom’unda oturma gruplarından yemek
-              odalarına, yatak odalarından tamamlayıcı sehpalara kadar seçkin koleksiyonlarını
-              sunar; dileyen müşterileri için ölçü ve malzeme uyarlamalarını kendi atölyesinde
-              gerçekleştirir.
+              Almancada “ahşap” anlamına gelen HOLZ, mesleğimizin özünü taşır. Ankara Siteler
+              Karacakaya Caddesi’ndeki showroom’umuzda oturma gruplarından yemek ve yatak odalarına,
+              özel giyinme odalarından duvar boyu TV sistemlerine kadar bir evin içindeki tüm
+              mobilyaları kendi mimar ve üretim ekibimizle A’dan Z’ye imal ediyoruz.
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600">
-              Masif ceviz bazalı koltuklardan heykelsi yemek masalarına, paylaştığınız özel tasarım
-              referanslarından duvar boyu TV sistemlerine kadar tüm üretim imalattan doğrudan kontrol
-              edilen malzeme standartlarıyla yürütülür.
+              İtalyan tasarım kültürünü kendi özgün bakış açımızla harmanladığımız Modern Luxury
+              çizgimizde her zaman mühendislik ve ergonomi önce gelir. Çünkü mobilya yalnızca bir
+              madde değil; dokunularak seçilen, doğru iletişim ve satış sonrası güvenle yıllarca
+              yaşanan bir hizmettir.
             </p>
 
             {/* Real Material Swatches */}
@@ -187,6 +188,111 @@ export function AboutWorkshop() {
             </div>
           </motion.div>
         </div>
+
+        {/* Kurucu Hikayesi · Osman Gazi Koyuncu & HOLZ'un Doğuşu */}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.18 }}
+          transition={{ duration: 0.8, ease: EASE }}
+          className="mt-16 border border-black/15 bg-[#141312] p-6 text-[#F4F0EA] sm:mt-24 sm:p-10 lg:p-12"
+        >
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left: Founder manifesto & signature */}
+            <div className="flex flex-col justify-between gap-8 lg:col-span-5 lg:border-r lg:border-white/10 lg:pr-10">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="h-[1px] w-8 bg-[#C5A072]" aria-hidden="true" />
+                  <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#C5A072]">
+                    Kurucu Hikayesi · HOLZ’un Doğuşu
+                  </p>
+                </div>
+
+                <blockquote className="mt-6 font-display text-[1.75rem] font-medium leading-[1.2] tracking-[-0.01em] text-white sm:text-[2.15rem]">
+                  “Tarz nereye giderse gitsin, hangi lüks materyal eklenirse eklensin; değişmeyecek
+                  tek şey <span className="italic text-[#C5A072]">Holz</span> — doğal ahşabın,
+                  masifin kendisidir.”
+                </blockquote>
+
+                <p className="mt-5 text-sm leading-relaxed text-stone-300">
+                  İşin mutfağından vitrine uzanan bu yolculukta en büyük önceliğimiz ergonomiyi
+                  keyfi heveslerin önüne koymak; müşterilerimizin hayallerini bozmadan en doğru,
+                  sağlam ve yaşanabilir noktada buluşturmaktır.
+                </p>
+              </div>
+
+              <div className="border-t border-white/10 pt-5">
+                <div className="font-display text-2xl font-medium text-white">
+                  Osman Gazi Koyuncu
+                </div>
+                <div className="mt-1 text-[11px] font-medium tracking-[0.18em] uppercase text-[#C5A072]">
+                  Kurucu · Orman Endüstri Mühendisi
+                </div>
+              </div>
+            </div>
+
+            {/* Right: 4-Stage Authentic Journey Timeline */}
+            <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 lg:col-span-7">
+              <div className="border-t border-white/12 pt-5">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-display text-xl italic text-[#C5A072]">01</span>
+                  <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-white">
+                    Almanya Yılları
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-stone-300">
+                  1982 doğumlu Osman Gazi Koyuncu, liseden sonra sırtına çantasını alıp üniversite
+                  eğitimi için Almanya’ya gitti. Üç yıllık mücadelesinin ardından Türkiye’ye
+                  döndüğünde, markaya adını veren Almanca <em className="text-white">Holz</em>{' '}
+                  (ahşap) kelimesi bu yolculuğun kalıcı imzası oldu.
+                </p>
+              </div>
+
+              <div className="border-t border-white/12 pt-5">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-display text-xl italic text-[#C5A072]">02</span>
+                  <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-white">
+                    Mühendislik Temeli
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-stone-300">
+                  İstanbul Üniversitesi Orman Endüstri Mühendisliği’nden mezun olarak mobilya
+                  üretiminin bilimsel ve teknik temelini sağlam tuttu; ergonomiyi her tasarımın
+                  değişmez başlangıç noktası haline getirdi.
+                </p>
+              </div>
+
+              <div className="border-t border-white/12 pt-5">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-display text-xl italic text-[#C5A072]">03</span>
+                  <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-white">
+                    10 Yıl İşin Mutfağında
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-stone-300">
+                  Sektörün öncü mobilya firmalarında yaklaşık 10 yıl Üretim Müdürlüğü yaparak ham
+                  maddeden döşemeye, atölye disiplininden kalite sürekliliğine kadar tüm süreçleri
+                  bizzat sahada yönetti.
+                </p>
+              </div>
+
+              <div className="border-t border-white/12 pt-5">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-display text-xl italic text-[#C5A072]">04</span>
+                  <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-white">
+                    Ankara Siteler’de HOLZ
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-stone-300">
+                  Biriktirdiği tecrübe ve birlikte yürüdüğü usta-mimar kadrosuyla sektörün kalbi
+                  Ankara Siteler’de HOLZ’u kurdu. Bugün özel konutlardan giyinme odalarına, otel ve
+                  mimari projelere uzanan köklü bir üretim ve güven markası olarak yoluna devam
+                  ediyor.
+                </p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
         {/* Architectural NumberTicker Metrics Strip */}
         <div className="mt-14 grid grid-cols-2 border border-black/10 bg-[#FBF9F5] sm:mt-20 lg:grid-cols-4">
