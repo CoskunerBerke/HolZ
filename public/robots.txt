@@ -1,3 +1,73 @@
+# HOLZ (https://www.holz.com.tr) — Arama Motoru & Yapay Zeka (GEO/AEO) Tarayıcı İzinleri
+
 User-agent: *
 Allow: /
 Disallow: /api/
+
+# Google Arama & Google AI (AI Overviews / Gemini)
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+# Bing & Copilot
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+# OpenAI (ChatGPT Search & GPTBot)
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+# Anthropic (Claude)
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /api/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# Apple Intelligence, Meta AI, DuckDuckGo
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.holz.com.tr/sitemap.xml

@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   Building2,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Compass,
   Image as ImageIcon,
@@ -19,7 +20,7 @@ import {
   Satellite,
   X,
 } from 'lucide-react'
-import { SITE_INFO } from '../data/siteData'
+import { HOLZ_FAQ_ITEMS, SITE_INFO } from '../data/siteData'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import {
   buildWhatsAppUrl,
@@ -148,19 +149,34 @@ export function ContactSection({
 
     setSubmitting(true)
     try {
-      const resp = await fetch('/api/inquiry', {
+      const payload = JSON.stringify({
+        name: cleanName,
+        phone: phoneCheck.formatted,
+        message: message.trim(),
+        items: selectedItems.map(formatQuoteItemLine),
+        referenceUrl: attachedReferenceUrl.trim(),
+        referenceImageDataUrl: attachedPhoto?.dataUrl || '',
+        website: honeypot,
+      })
+
+      let resp = await fetch('/api/inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: cleanName,
-          phone: phoneCheck.formatted,
-          message: message.trim(),
-          items: selectedItems.map(formatQuoteItemLine),
-          referenceUrl: attachedReferenceUrl.trim(),
-          referenceImageDataUrl: attachedPhoto?.dataUrl || '',
-          website: honeypot,
-        }),
+        body: payload,
       })
+
+      // Apache mod_rewrite devre dışıysa doğrudan /api/inquiry.php üzerinden dene
+      if (resp.status === 404 || resp.status === 405) {
+        const phpResp = await fetch('/api/inquiry.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+        })
+        if (phpResp.status !== 404) {
+          resp = phpResp
+        }
+      }
+
       const data = await resp.json().catch(() => null)
 
       if (!resp.ok || !data?.ok) {
@@ -776,6 +792,49 @@ export function ContactSection({
               referrerPolicy="strict-origin-when-cross-origin"
               className="block min-h-[360px] w-full flex-1 border-0 sm:min-h-[450px]"
             />
+          </div>
+        </div>
+
+        {/* Sık Sorulan Sorular (SEO / GEO FAQPage görünür editoryal şeridi) */}
+        <div className="mt-16 border-t border-stone-200 pt-12 sm:mt-20 sm:pt-14">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#7A5632]">
+                Sık Sorulan Sorular
+              </p>
+              <h3 className="mt-2 font-display text-3xl font-medium tracking-tight text-zinc-950 sm:text-4xl">
+                Showroom, üretim ve teslimat hakkında.
+              </h3>
+            </div>
+            <p className="max-w-sm text-xs leading-relaxed text-zinc-500">
+              Ankara Siteler showroom’umuz, ölçü uyarlama süreci ve sevkiyat koşullarıyla ilgili en
+              çok merak edilenler.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-x-10 divide-y divide-stone-200 border-y border-stone-200 lg:grid-cols-2 lg:divide-y-0">
+            {HOLZ_FAQ_ITEMS.map((item, idx) => (
+              <details
+                key={item.question}
+                className="group border-stone-200 py-5 lg:border-b"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-left [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-baseline gap-3">
+                    <span className="shrink-0 font-display text-sm italic text-[#8C6740]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-sm font-medium leading-snug text-zinc-950 transition-colors group-hover:text-[#7A5632]">
+                      {item.question}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#8C6740] transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-3 pl-7 text-sm leading-relaxed text-zinc-600">{item.answer}</p>
+              </details>
+            ))}
           </div>
         </div>
       </div>

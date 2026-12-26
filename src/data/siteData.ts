@@ -3,7 +3,9 @@ import type { PillarItem, ReviewItem } from './products'
 
 export const SITE_INFO = {
   brand: 'HOLZ',
-  tagline: 'İç Mimari · Proje · Mobilya · Üretim',
+  tagline: 'Mimarlık · Üretim · Proje · Tasarım',
+  websiteUrl: 'https://www.holz.com.tr',
+  websiteDisplay: 'www.holz.com.tr',
   phoneDisplay: '0312 350 00 58',
   phoneCompact: '0312 350 00 58',
   phoneHref: 'tel:+903123500058',
@@ -145,4 +147,43 @@ export const GOOGLE_REVIEWS: ReviewItem[] = [
     translation: 'En kaliteli ürünlerin bulunduğu harika bir yer ve dünyanın her yerine sevkiyat mevcut.',
   },
 ]
+
+export interface FaqItem {
+  question: string
+  answer: string
+}
+
+export const HOLZ_FAQ_ITEMS: FaqItem[] = [
+  {
+    question: 'HOLZ Ankara Siteler showroom adresi ve çalışma saatleri nedir?',
+    answer:
+      'Showroom’umuz Altınpark, Karacakaya Cd. No:174, 06160 Altındağ / Ankara (Siteler) adresinde yer alır. Pazartesi – Cumartesi 09:00 – 19:00, Pazar 12:00 – 18:00 saatleri arasında hizmet veriyoruz.',
+  },
+  {
+    question: 'Showroom koleksiyonlarını evimin ölçüsüne ve rengine göre uyarlayabilir miyim?',
+    answer:
+      'Evet. Giorno, Moncloud, Gusto, Gogan, Rocci ve Suma koleksiyonlarımız ile 32 parçalık katalog seçkimizi kendi atölyemizde odanızın ölçüsüne, seçtiğiniz kumaşa ve 80 renkli Kastamonu Entegre Vision 2026 kartelasına göre uyarlıyoruz.',
+  },
+  {
+    question: 'Beğendiğim bir tasarım fotoğrafını göndersem üretebilir misiniz?',
+    answer:
+      'Evet. Sitemizdeki Tasarım & Proje alanından veya WhatsApp (0532 678 08 27) üzerinden görsel ve ölçülerinizi paylaştığınızda iç mimar ekibimiz aynı gün teknik değerlendirme ve üretim planını iletir.',
+  },
+  {
+    question: 'Üretim ve teslimat süresi ne kadar, Ankara dışına sevkiyat var mı?',
+    answer:
+      'Koleksiyon ve kişiselleştirme kapsamına göre üretim süresi ortalama 15–35 iş günüdür. Ankara içinde kendi ekibimizle kurulum yapıyor, Türkiye geneli ve yurt dışına güvenli sevkiyat gerçekleştiriyoruz.',
+  },
+  {
+    question: 'HOLZ mobilya fiyatlarını nasıl öğrenebilirim?',
+    answer:
+      'Fiyatlarımız seçilen ölçü, kumaş ve ahşap/mermer yüzeyine göre şekillendiği için güncel teklif bilgisini 0312 350 00 58, 0532 678 08 27 veya info@holz.com.tr üzerinden doğrudan paylaşıyoruz.',
+  },
+  {
+    question: 'HOLZ showroom’unda hangi malzeme ve yüzey seçenekleri sunuluyor?',
+    answer:
+      'Yağlı Amerikan cevizi, fırçalı füme meşe, doğal Roma traverteni, Calacatta damarlı porselen/mermer, temperli füme cam, ekru bukle/nubuk/ipek kadife kumaşlar ve 80 resmi Kastamonu Entegre Vision 2026 & Fantasy Colors yüzeyi sunulur.',
+  },
+]
+
 

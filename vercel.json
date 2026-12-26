@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|rooms/|textures/|assets/|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!api/|rooms/|catalog/|kartela/|textures/|assets/|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|site\\.webmanifest|og-holz-showroom\\.jpg|apple-touch-icon\\.png|icon-.*\\.png|favicon.*\\.png|showroom-building.*\\.webp).*)",
       "destination": "/index.html"
     }
   ],

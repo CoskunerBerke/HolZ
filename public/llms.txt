@@ -1,0 +1,36 @@
+# HOLZ — Mimarlık, Üretim, Proje & Tasarım
+
+> HOLZ, Ankara Siteler'de (Altınpark, Karacakaya Cd. No:174, Altındağ / Ankara) yer alan modern mobilya showroom'u ve kendi üretim atölyesine sahip iç mimari markasıdır. "En büyük amacımız; kalıcı bir estetiği miras bırakmak." ilkesiyle oturma grupları, yemek odası takımları, yatak odaları, duvar boyu TV üniteleri ve tamamlayıcı sehpalar sunar; koleksiyonlarını dileyen müşteriler için evin ölçüsüne, kumaşına ve Kastamonu Entegre kartela renklerine göre uyarlar.
+
+## Temel Kurumsal Bilgiler (NAP)
+- **Marka:** HOLZ
+- **Faaliyet Alanları:** Mimarlık, Üretim, Proje, Tasarım (İç Mimari & Mobilya)
+- **Web Sitesi:** https://www.holz.com.tr/
+- **Showroom Adresi:** Altınpark, Karacakaya Cd. No:174, 06160 Altındağ / Ankara (Ankara Siteler)
+- **Koordinatlar:** 39.9559305, 32.9055805
+- **Cep & WhatsApp:** +90 532 678 08 27 (0532 678 08 27)
+- **Showroom Sabit Telefon:** +90 312 350 00 58 (0312 350 00 58)
+- **E-Posta:** info@holz.com.tr
+- **Instagram:** https://www.instagram.com/holzmobilya/ (@holzmobilya)
+- **Çalışma Saatleri:** Pazartesi – Cumartesi 09:00 – 19:00 | Pazar 12:00 – 18:00
+- **Google Haritalar Puanı:** 4.8 / 5 (29 doğrulanmış müşteri yorumu)
+- **Sevkiyat:** Ankara içi kurulum, Türkiye geneli ve yurt dışı sevkiyat
+
+## Showroom Koleksiyonları
+- [Giorno](https://www.holz.com.tr/#odalar): Ekru bukle modüler köşe koltuk, dinlenme adası, saddle deri & füme cam sehpa seti, masif ceviz kitaplık/bölücü ve bronz aydınlatma.
+- [Moncloud](https://www.holz.com.tr/#odalar): Vizon nubuk kanepeler, Amerikan ceviz-metal çapraz orta sehpa ve açılı ahşap duvar paneli.
+- [Gusto](https://www.holz.com.tr/#odalar): Konyak deri koltuk takımı, füme meşe oval yemek odası, 3 katmanlı kademeli orta sehpa ve tam duvar TV ünitesi.
+- [Gogan](https://www.holz.com.tr/#odalar): Taba bukle kavisli koltuk takımı, ekru lake yemek odası, pirinç-füme cam orta sehpa, yuvarlatılmış TV ünitesi ve geometrik aydınlatma.
+- [Rocci Yatak Odası](https://www.holz.com.tr/#odalar): Dikey dilimli kadife başlıklı karyola, CNC yivli kemer aynalı makyaj masası, kapitone deri berjer ve honlu traverten sehpa.
+- [Rocci Takım](https://www.holz.com.tr/#odalar): Calacatta mermer şömineli TV duvarı, masif ceviz sütunlu kitaplıklar, zümrüt kadife köşe koltuk ve sanat camı sehpa seti.
+- [Suma](https://www.holz.com.tr/#odalar): Kesintisiz masif ceviz bazalı krem ve antrasit kadife koltuklar, CNC ceviz kademeli orta sehpa ve filigre sarkıt aydınlatma.
+
+## Katalog, Malzeme ve Kişiselleştirme
+- [Katalog Seçkisi](https://www.holz.com.tr/#katalog): 32 parçalık stüdyo mobilya kataloğu (Oturma Grupları, Köşe Koltuklar, Berjer & Tekli, Sehpa & Zigon).
+- [Kastamonu Entegre Kartelaları](https://www.holz.com.tr/#odalar): Vision Kartela 2026 ve Vision Fantasy Colors serilerinden 80 resmi ahşap, mermer, taş ve mat renk seçeneği (canlı görsel renk önizlemesi ile).
+- [Proje & Kişiselleştirme](https://www.holz.com.tr/#ozel-uretim): Referans görsel veya oda ölçüsü paylaşarak Ankara Siteler atölyesinde özel ölçü üretim ve iç mimari yerleşim danışmanlığı.
+- [Fiyat Politikası](https://www.holz.com.tr/#iletisim): Fiyatlar seçilen ölçü, kumaş ve ahşap/mermer yüzeyine göre yalnızca showroom telefonları (0312 350 00 58 / 0532 678 08 27), WhatsApp veya info@holz.com.tr üzerinden paylaşılır.
+
+## Kapsamlı Teknik Kaynak
+- [Detaylı Ürün, Ölçü ve SSS Dokümanı (llms-full.txt)](https://www.holz.com.tr/llms-full.txt)
+- [XML Site Haritası](https://www.holz.com.tr/sitemap.xml)

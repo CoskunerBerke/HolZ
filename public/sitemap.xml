@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://www.holz.com.tr/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+    <image:image>
+      <image:loc>https://www.holz.com.tr/showroom-building.webp</image:loc>
+      <image:title>HOLZ Ankara Siteler Showroom Binası</image:title>
+      <image:caption>Altınpark, Karacakaya Caddesi No:174, Altındağ / Ankara adresindeki HOLZ mobilya ve iç mimari showroom cephesi</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://www.holz.com.tr/rooms/room-01-main.webp</image:loc>
+      <image:title>HOLZ Giorno Oturma Grubu ve Salon Koleksiyonu</image:title>
+      <image:caption>Giorno ekru bukle köşe koltuk, dinlenme adası, füme cam sehpalar ve masif ceviz kitaplık</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://www.holz.com.tr/rooms/room-02-main.webp</image:loc>
+      <image:title>HOLZ Moncloud Oturma Grubu ve Mimari Salon</image:title>
+      <image:caption>Moncloud vizon nubuk koltuk takımı, Amerikan ceviz orta sehpa ve mimari ahşap duvar paneli</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://www.holz.com.tr/rooms/room-03-main.webp</image:loc>
+      <image:title>HOLZ Gusto Koltuk, Yemek Odası ve TV Ünitesi</image:title>
+      <image:caption>Gusto konyak deri koltuk takımı, füme meşe oval yemek odası, kademeli orta sehpa ve duvar boyu TV ünitesi</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://www.holz.com.tr/rooms/room-04-main.webp</image:loc>
+      <image:title>HOLZ Gogan Oturma Grubu ve Yemek Odası Koleksiyonu</image:title>
+      <image:caption>Gogan taba bukle koltuk takımı, ekru lake yemek odası, pirinç sehpa, TV ünitesi ve geometrik aydınlatma</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://www.holz.com.tr/rooms/room-05-main.webp</image:loc>
+      <image:title>HOLZ Rocci Yatak Odası Koleksiyonu</image:title>
+      <image:caption>Rocci dikey dilimli kadife başlıklı karyola, CNC yivli makyaj masası, kapitone berjer ve traverten sehpa</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://www.holz.com.tr/rooms/room-06-main.webp</image:loc>
+      <image:title>HOLZ Rocci Takım Salon ve Şömineli TV Duvarı</image:title>
+      <image:caption>Rocci Calacatta mermer TV ve şömine ünitesi, sütunlu ceviz kitaplık ve zümrüt kadife köşe koltuk</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://www.holz.com.tr/rooms/room-07-main.webp</image:loc>
+      <image:title>HOLZ Suma Masif Ceviz Oturma Grubu</image:title>
+      <image:caption>Suma kesintisiz masif ceviz bazalı krem ve antrasit kadife koltuklar, kademeli ceviz orta sehpa</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://www.holz.com.tr/og-holz-showroom.jpg</image:loc>
+      <image:title>HOLZ — Mimarlık, Üretim, Proje ve Tasarım</image:title>
+      <image:caption>HOLZ Ankara Siteler modern mobilya showroom ve özel üretim atölyesi</image:caption>
+    </image:image>
+  </url>
+</urlset>
